@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC</title>
+<title>{% if pagina == 'index' %}Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC{% elif pagina == 'cupons' %}Cupons — Preço Histórico Games{% else %}Ofertas {{ rotulo_pagina }} — Preço Histórico Games{% endif %}</title>
 <meta name="description" content="Promoções de jogos conferidas todo dia: Nintendo Switch, PlayStation, Xbox e PC, com desconto, loja e data da conferência.">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
   <div class="container topo-interno">
-    <a class="marca" href="#">🏷️ Preço Histórico <span>Games</span></a>
-    <nav>
-      <a href="#ofertas">Ofertas</a>
-      <a href="#cupons">Cupons</a>
-      <a href="#sobre">Como funciona</a>
+    <a class="marca" href="index.html">🏷️ Preço Histórico <span>Games</span></a>
+    <nav aria-label="Áreas do site">
+      {% for slug, rotulo, _ in areas %}
+      <a href="{{ slug }}.html"{% if slug == pagina %} aria-current="page" class="atual"{% endif %}>{{ rotulo }}</a>
+      {% endfor %}
+      <a href="index.html#sobre">Como funciona</a>
     </nav>
   </div>
 </header>
 
+{% if pagina == 'index' %}
 <section class="hero">
   <div class="container">
     <h1>Jogo bom não precisa custar caro.</h1>
-    <p>Eu confiro promoções de <strong>Nintendo, PlayStation, Xbox e PC</strong> todo dia e posto aqui só o que vale a pena — com preço, desconto, loja e a data em que conferi.</p>
+    <p>Eu confiro promoções de <strong>Nintendo, PlayStation, Xbox e PC</strong> todo dia e posto aqui só o que vale a pena — com preço, desconto, loja e a data em que conferi. Passa o mouse num card pra ver o trailer. 🎬</p>
     <p class="hero-meta">{{ total_ofertas }} ofertas no ar · página gerada em {{ gerado_em }}</p>
     <div class="hero-botoes">
       <a class="botao botao-youtube" href="{{ links.youtube }}" target="_blank" rel="noopener">▶ YouTube</a>
@@ -31,17 +33,85 @@
     </div>
   </div>
 </section>
+{% else %}
+<section class="hero hero-area">
+  <div class="container">
+    <p class="voltar"><a href="index.html">← Voltar pros destaques</a></p>
+    <h1>{% if pagina == 'cupons' %}Cupons ativos{% else %}Ofertas {{ rotulo_pagina }}{% endif %}</h1>
+    <p class="hero-meta">{{ ofertas|length if pagina != 'cupons' else cupons|length }} {{ 'cupons' if pagina == 'cupons' else 'ofertas' }} · página gerada em {{ gerado_em }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% macro card_oferta(oferta) %}
+<article class="card" data-plataforma="{{ oferta.plataforma }}"
+         data-titulo="{{ oferta.titulo|lower }}"
+         data-preco="{{ oferta.preco_novo }}"
+         data-desconto="{{ oferta.desconto_pct or 0 }}"
+         data-historico="{{ 1 if oferta.historico else 0 }}">
+  <figure class="midia midia-{{ oferta.plataforma|lower }}"{% if oferta.video %} data-video="{{ oferta.video }}" tabindex="0" role="button" aria-label="Ver prévia de {{ oferta.titulo }}"{% endif %}>
+    {% if oferta.imagem %}
+    <img src="{{ oferta.imagem }}" alt="Capa de {{ oferta.titulo }}" loading="lazy"{% if oferta.imagem_reserva %} onerror="this.onerror=null;this.src='{{ oferta.imagem_reserva }}'"{% endif %}>
+    {% else %}
+    <span class="arte-fallback" aria-hidden="true">{{ oferta.iniciais }}</span>
+    {% endif %}
+    {% if oferta.video %}<span class="selo-play" aria-hidden="true">▶ prévia</span>{% endif %}
+  </figure>
+  <div class="card-topo">
+    <span class="selo-plataforma selo-{{ oferta.plataforma|lower }}">{{ oferta.plataforma }}</span>
+    {% if oferta.desconto_pct %}<span class="selo-desconto">-{{ oferta.desconto_pct }}%</span>{% endif %}
+    {% if oferta.historico %}<span class="selo-historico">🏷️ preço histórico</span>{% endif %}
+  </div>
+  <h3>{{ oferta.titulo }}</h3>
+  <p class="loja">{{ oferta.loja }}</p>
+  <p class="precos">
+    {% if oferta.preco_antigo_formatado %}<s>{{ oferta.preco_antigo_formatado }}</s>{% endif %}
+    <strong>{{ oferta.preco_formatado }}</strong>
+  </p>
+  {% if oferta.nota %}<p class="nota">{{ oferta.nota }}</p>{% endif %}
+  <p class="meta">Conferido em {{ oferta.conferido_em.strftime('%d/%m/%Y') }}{% if oferta.validade %} · até {{ oferta.validade.strftime('%d/%m/%Y') }}{% endif %}{% if oferta.fonte %} · via {{ oferta.fonte }}{% endif %}</p>
+  {% if oferta.link %}
+  <a class="botao botao-comprar" href="{{ oferta.link }}" target="_blank" rel="noopener sponsored">Ver na loja</a>
+  {% else %}
+  <span class="sem-link">Confira direto na {{ oferta.loja }}</span>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{% macro grade_cupons() %}
+{% if cupons %}
+<div class="grade grade-cupons">
+  {% for cupom in cupons %}
+  <article class="card card-cupom">
+    <p class="cupom-codigo">{{ cupom.codigo }}</p>
+    <p class="loja">{{ cupom.loja }}</p>
+    <p>{{ cupom.descricao }}</p>
+    <p class="meta">Conferido em {{ cupom.conferido_em.strftime('%d/%m/%Y') }}{% if cupom.validade %} · até {{ cupom.validade.strftime('%d/%m/%Y') }}{% endif %}</p>
+    <button class="botao botao-copiar" data-codigo="{{ cupom.codigo }}">Copiar cupom</button>
+    {% if cupom.link %}<a class="botao botao-comprar" href="{{ cupom.link }}" target="_blank" rel="noopener sponsored">Usar na loja</a>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="vazio">Nenhum cupom ativo conferido hoje. Quando aparecer um que preste, ele entra aqui.</p>
+{% endif %}
+{% endmacro %}
 
 <main class="container">
+  {% if pagina != 'cupons' %}
   <section id="ofertas">
-    <h2>Ofertas de hoje</h2>
+    {% if pagina == 'index' %}
+    <div class="abas" role="tablist" aria-label="Áreas de ofertas">
+      <button class="aba ativa" role="tab" aria-selected="true" data-aba="destaques">⭐ Destaques</button>
+      {% for plataforma in plataformas %}
+      <button class="aba" role="tab" aria-selected="false" data-aba="{{ plataforma }}">{{ plataforma }}</button>
+      {% endfor %}
+      <button class="aba" role="tab" aria-selected="false" data-aba="cupons">🎟️ Cupons</button>
+    </div>
+    {% else %}
+    <h2>Ofertas {{ rotulo_pagina }} de hoje</h2>
+    {% endif %}
     <div class="controles">
-      <div class="filtros" role="group" aria-label="Filtrar por plataforma">
-        <button class="filtro ativo" data-plataforma="Todas">Todas</button>
-        {% for plataforma in plataformas %}
-        <button class="filtro" data-plataforma="{{ plataforma }}">{{ plataforma }}</button>
-        {% endfor %}
-      </div>
       <input id="busca" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo">
       <select id="ordenar" aria-label="Ordenar ofertas">
         <option value="desconto">Maior desconto</option>
@@ -50,60 +120,30 @@
     </div>
 
     <div class="grade" id="grade">
-      {% for oferta in ofertas %}
-      <article class="card" data-plataforma="{{ oferta.plataforma }}"
-               data-titulo="{{ oferta.titulo|lower }}"
-               data-preco="{{ oferta.preco_novo }}"
-               data-desconto="{{ oferta.desconto_pct or 0 }}">
-        <div class="card-topo">
-          <span class="selo-plataforma selo-{{ oferta.plataforma|lower }}">{{ oferta.plataforma }}</span>
-          {% if oferta.desconto_pct %}<span class="selo-desconto">-{{ oferta.desconto_pct }}%</span>{% endif %}
-          {% if oferta.historico %}<span class="selo-historico">🏷️ preço histórico</span>{% endif %}
-        </div>
-        <h3>{{ oferta.titulo }}</h3>
-        <p class="loja">{{ oferta.loja }}</p>
-        <p class="precos">
-          {% if oferta.preco_antigo_formatado %}<s>{{ oferta.preco_antigo_formatado }}</s>{% endif %}
-          <strong>{{ oferta.preco_formatado }}</strong>
-        </p>
-        {% if oferta.nota %}<p class="nota">{{ oferta.nota }}</p>{% endif %}
-        <p class="meta">Conferido em {{ oferta.conferido_em.strftime('%d/%m/%Y') }}{% if oferta.validade %} · até {{ oferta.validade.strftime('%d/%m/%Y') }}{% endif %}</p>
-        {% if oferta.link %}
-        <a class="botao botao-comprar" href="{{ oferta.link }}" target="_blank" rel="noopener sponsored">Ver na loja</a>
-        {% else %}
-        <span class="sem-link">Confira direto na {{ oferta.loja }}</span>
-        {% endif %}
-      </article>
-      {% endfor %}
+      {% for oferta in ofertas %}{{ card_oferta(oferta) }}{% endfor %}
     </div>
-    <p id="vazio" class="vazio" hidden>Nenhuma oferta nessa plataforma por enquanto — amanhã eu confiro de novo. 👀</p>
-  </section>
-
-  <section id="cupons">
-    <h2>Cupons ativos</h2>
-    {% if cupons %}
-    <div class="grade grade-cupons">
-      {% for cupom in cupons %}
-      <article class="card card-cupom">
-        <p class="cupom-codigo">{{ cupom.codigo }}</p>
-        <p class="loja">{{ cupom.loja }}</p>
-        <p>{{ cupom.descricao }}</p>
-        <p class="meta">Conferido em {{ cupom.conferido_em.strftime('%d/%m/%Y') }}{% if cupom.validade %} · até {{ cupom.validade.strftime('%d/%m/%Y') }}{% endif %}</p>
-        <button class="botao botao-copiar" data-codigo="{{ cupom.codigo }}">Copiar cupom</button>
-        {% if cupom.link %}<a class="botao botao-comprar" href="{{ cupom.link }}" target="_blank" rel="noopener sponsored">Usar na loja</a>{% endif %}
-      </article>
-      {% endfor %}
-    </div>
-    {% else %}
-    <p class="vazio">Nenhum cupom ativo conferido hoje. Quando aparecer um que preste, ele entra aqui.</p>
+    <p id="vazio" class="vazio" hidden>Nenhuma oferta nessa área por enquanto — amanhã eu confiro de novo. 👀</p>
+    {% if pagina == 'index' %}
+    <p class="areas-links">Área completa:
+      {% for slug, rotulo, plataforma in areas if plataforma %}<a href="{{ slug }}.html">{{ rotulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+      · <a href="cupons.html">Cupons</a>
+    </p>
     {% endif %}
   </section>
+  {% endif %}
 
+  <section id="cupons"{% if pagina == 'index' %} hidden{% endif %}>
+    <h2>Cupons ativos</h2>
+    {{ grade_cupons() }}
+  </section>
+
+  {% if pagina == 'index' %}
   <section id="sobre">
     <h2>Como funciona</h2>
-    <p>Todo dia eu varro as lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon), comparo com o preço cheio e só posto desconto de verdade. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
-    <p>O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
+    <p>Todo dia eu varro as lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto da API oficial da Steam, em reais, marcado como “via Steam API” no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
+    <p>O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </section>
+  {% endif %}
 
   <aside class="disclosure">
     <strong>#publi</strong> — alguns links deste site são de afiliado: se tu comprar por eles, eu ganho uma comissão sem custo extra pra ti, e isso ajuda a manter o canal no ar. Como associado da Amazon, eu ganho com compras qualificadas.
@@ -118,7 +158,7 @@
       <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> ·
       <a href="{{ links.instagram }}" target="_blank" rel="noopener">Instagram @precohistoricogames</a>
     </p>
-    <p class="meta">Preços conferidos nas datas de cada card e sujeitos a mudança pelas lojas.</p>
+    <p class="meta">Preços conferidos nas datas de cada card e sujeitos a mudança pelas lojas. Capas e trailers são material oficial dos respectivos jogos.</p>
   </div>
 </footer>
 <script src="app.js"></script>
