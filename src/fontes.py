@@ -60,6 +60,25 @@ Como eu alimento o site, em ordem de confiança:
 Amazon PA-API fica de fora por enquanto: ela exige conta de afiliado
 com vendas qualificadas recentes para liberar acesso, então hoje meus
 links da Amazon são os que eu gero manualmente no painel.
+
+9. **Físicos/hardware/periféricos (automático, KaBuM em reais).** Card
+   de "buscar na Amazon" ninguém clica, então essas áreas vêm do
+   catálogo público que o próprio site da KaBuM usa
+   (`servicespub.prod.api.aws.grupokabum.com.br/catalog/v2/
+   products-by-category/<categoria>`, sem login): produto real, foto,
+   preço em **R$** (o destaque é o preço no Pix, `price_with_discount`;
+   o preço cheio/cartão vai como preço antigo e na nota), desconto
+   calculado dos dois preços e link direto do produto. Classifico pelo
+   `menu` que a fonte informa (console/controle/jogo físico/mouse/
+   teclado/headset/monitor/cadeira/mousepad/webcam-microfone/SSD),
+   só entra disponível, sem pré-venda e com desconto de pelo menos 5%,
+   com teto por categoria. Cache em `data/cache/fisicos-auto.json`;
+   sem rede, o build usa o último cache e, sem cache, os cards de
+   busca curados. Testei as outras lojas em 21/12/2026 e elas barram
+   leitura automática sem login — não contorno bloqueio: TerabyteShop
+   (Cloudflare 403), Pichau (403), Magazine Luiza e Casas Bahia
+   (Akamai 403), Shopee (403 pedindo login) e Americanas (produtos só
+   no cliente, sem API pública utilizável).
 """
 from __future__ import annotations
 
@@ -76,7 +95,7 @@ from typing import Callable
 
 from dataclasses import replace
 
-from src.modelos import Oferta, OfertaInvalida
+from src.modelos import ItemFisico, Oferta, OfertaInvalida
 
 ITAD_URL = "https://api.isthereanydeal.com/deals/v2?limit=20&sort=-cut"
 STEAM_CATEGORIAS_URL = (
@@ -1363,6 +1382,213 @@ def ofertas_xbox(raiz, buscar_pagina=_pagina_xbox, buscar=buscar_json):
         return ofertas_xbox_cache(raiz)
 
 
+# ------------------------------------------------- Físicos (KaBuM)
+# Catálogo público do site da KaBuM, sem login. Categorias amplas com
+# classificação pelo `menu` de cada produto; páginas de 100 por
+# relevância (most_searched), pausa entre chamadas.
+KABUM_URL = (
+    "https://servicespub.prod.api.aws.grupokabum.com.br/catalog/v2/"
+    "products-by-category/{categoria}?page_number={pagina}"
+    "&page_size=100&sort=most_searched"
+)
+KABUM_CATEGORIAS = (  # (slug na API, páginas)
+    ("gamer", 2),         # console, controle, jogo físico, acessório
+    ("perifericos", 2),   # mouse, teclado, headset, mousepad, streamer
+    ("computadores", 1),  # monitor (menu Computadores/Monitores)
+    ("cadeiras", 1),      # cadeira gamer
+    ("hardware", 1),      # SSD
+)
+KABUM_DESCONTO_MIN = 5  # % no Pix pra entrar como promoção
+KABUM_TETO_CATEGORIA = {
+    "Console": 8, "Controle": 10, "Jogo físico": 16, "Acessório": 8,
+    "SSD": 8, "Mouse": 10, "Teclado": 10, "Headset": 10, "Monitor": 8,
+    "Cadeira": 6, "Mousepad": 6, "Webcam/Microfone": 6,
+}
+
+
+def _classificar_kabum(menu: str) -> tuple[str, str] | None:
+    """(categoria, plataforma) a partir do menu que a KaBuM informa."""
+    partes = [p.strip() for p in (menu or "").split("/") if p.strip()]
+    if len(partes) < 2:
+        return None
+    topo, segundo = partes[0], partes[1]
+    if topo == "Games":
+        plataforma = {"Playstation": "PlayStation", "Nintendo": "Nintendo",
+                      "Xbox": "Xbox"}.get(segundo, "PC")
+        resto = " ".join(partes[1:]).lower()
+        if "console" in resto:
+            return "Console", plataforma
+        if "controle" in resto or "joystick" in resto:
+            return "Controle", plataforma
+        if "jogo" in resto:
+            return "Jogo físico", plataforma
+        if "acessório" in resto or "simulador" in resto:
+            return "Acessório", plataforma
+        return None
+    if topo == "Periféricos":
+        mapa = {
+            "Mouse Gamer": "Mouse", "Teclado Gamer": "Teclado",
+            "Headset Gamer": "Headset", "Headsets": "Headset",
+            "Mouse Pad": "Mousepad", "Webcam e Videoconferência": "Webcam/Microfone",
+        }
+        if segundo in mapa:
+            return mapa[segundo], "PC"
+        if segundo == "Streamer" and "microfone" in " ".join(partes).lower():
+            return "Webcam/Microfone", "PC"
+        if segundo == "Teclado e Mouse":
+            resto = " ".join(partes[2:]).lower()
+            if "mouse" in resto and "teclado" not in resto:
+                return "Mouse", "PC"
+            if "teclado" in resto and "mouse" not in resto:
+                return "Teclado", "PC"
+        return None
+    if segundo == "Monitores":
+        return "Monitor", "PC"
+    if "Cadeiras" in segundo:
+        return "Cadeira", "PC"
+    if topo == "Hardware" and segundo == "SSD":
+        return "SSD", "PC"
+    return None
+
+
+def _item_kabum(bruto: dict) -> dict | None:
+    """Produto da KaBuM -> dict de ItemFisico, ou None se não é promo."""
+    atributos = bruto.get("attributes") or {}
+    if not atributos.get("available") or atributos.get("is_pre_order"):
+        return None
+    if atributos.get("is_openbox"):
+        return None
+    estoque = atributos.get("stock")
+    if isinstance(estoque, (int, float)) and estoque <= 0:
+        return None
+    preco = atributos.get("price_with_discount")
+    cheio = atributos.get("price")
+    if not isinstance(preco, (int, float)) or preco <= 0:
+        return None
+    if not isinstance(cheio, (int, float)) or cheio <= preco:
+        return None
+    desconto = round((1 - preco / cheio) * 100)
+    if desconto < KABUM_DESCONTO_MIN:
+        return None
+    titulo = str(atributos.get("title") or "").strip()
+    slug = str(atributos.get("product_link") or "").strip()
+    if not titulo or not slug or not bruto.get("id"):
+        return None
+    classificacao = _classificar_kabum(str(atributos.get("menu") or ""))
+    if classificacao is None:
+        return None
+    categoria, plataforma = classificacao
+    # A KaBuM arquiva DualSense na prateleira de consoles: título manda.
+    if titulo.lower().startswith("controle"):
+        categoria = "Controle"
+    if categoria == "Acessório" and titulo.lower().startswith("suporte"):
+        return None
+    fotos = (atributos.get("photos") or {}).get("g") or atributos.get("images") or []
+    imagem = fotos[0] if fotos and str(fotos[0]).startswith("http") else None
+    if not imagem:
+        return None
+    return {
+        "titulo": titulo,
+        "categoria": categoria,
+        "plataforma": plataforma,
+        "loja": "KaBuM",
+        "preco_novo": float(preco),
+        "preco_antigo": float(cheio),
+        "desconto_pct": desconto,
+        "link": f"https://www.kabum.com.br/produto/{bruto['id']}/{slug}",
+        "imagem": imagem,
+        "nota": "Preço no Pix na KaBuM; no cartão sai o valor riscado.",
+        "fonte": "Catálogo público da KaBuM",
+    }
+
+
+def coletar_kabum(buscar=buscar_json, dormir=time.sleep) -> list[dict]:
+    """Varre as categorias e devolve os itens já classificados/tetados."""
+    por_categoria: dict[str, list[dict]] = {}
+    vistos: set[str] = set()
+    for slug, paginas in KABUM_CATEGORIAS:
+        for pagina in range(1, paginas + 1):
+            dados = buscar(KABUM_URL.format(categoria=slug, pagina=pagina))
+            for bruto in (dados or {}).get("data") or []:
+                item = _item_kabum(bruto)
+                if item is None:
+                    continue
+                chave = item["link"]
+                if chave in vistos:
+                    continue
+                vistos.add(chave)
+                por_categoria.setdefault(item["categoria"], []).append(item)
+            dormir(1)  # rate limit respeitoso entre páginas
+    itens: list[dict] = []
+    for categoria, teto in KABUM_TETO_CATEGORIA.items():
+        candidatos = por_categoria.get(categoria, [])
+        # Maior desconto primeiro; empate fica com o mais barato.
+        candidatos.sort(key=lambda i: (-i["desconto_pct"], i["preco_novo"]))
+        itens.extend(candidatos[:teto])
+    return itens
+
+
+def converter_kabum(itens, conferido_em: date) -> list[ItemFisico]:
+    resultado = []
+    for item in itens or []:
+        try:
+            resultado.append(ItemFisico.de_dict(
+                {**item, "conferido_em": conferido_em.isoformat()}))
+        except OfertaInvalida:
+            continue
+    return resultado
+
+
+def atualizar_cache_fisicos_auto(raiz, buscar=buscar_json, dormir=time.sleep):
+    itens = coletar_kabum(buscar, dormir)
+    if not itens:
+        raise RuntimeError("KaBuM não retornou promoção física confirmada")
+    cache = raiz / "data" / "cache" / "fisicos-auto.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    agora = datetime.now(timezone.utc)
+    cache.write_text(json.dumps(
+        {"coletado_em": agora.isoformat(), "fonte": "KaBuM", "itens": itens},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return converter_kabum(itens, agora.date())
+
+
+def fisicos_auto_cache(raiz) -> list[ItemFisico]:
+    """Lê o cache commitado (build offline); data do card = coleta."""
+    cache = raiz / "data" / "cache" / "fisicos-auto.json"
+    if not cache.exists():
+        return []
+    try:
+        dados = json.loads(cache.read_text(encoding="utf-8"))
+        coletado = datetime.fromisoformat(dados["coletado_em"]).date()
+    except (ValueError, KeyError, TypeError):
+        return []
+    return converter_kabum(dados.get("itens") or [], coletado)
+
+
+def fisicos_auto(raiz, buscar=buscar_json, dormir=time.sleep):
+    """Atualiza da KaBuM; sem rede/bloqueio, cai pro último cache."""
+    try:
+        return atualizar_cache_fisicos_auto(raiz, buscar, dormir)
+    except Exception:
+        return fisicos_auto_cache(raiz)
+
+
+def mesclar_fisicos(curados: list[ItemFisico],
+                    automaticos: list[ItemFisico]) -> list[ItemFisico]:
+    """Automático manda; curado só fica se tiver link de produto real.
+
+    Card de busca genérica sai quando há promoção real pra mostrar —
+    ninguém clica pra buscar. Sem coleta nenhuma, a curadoria volta
+    inteira como fallback.
+    """
+    if not automaticos:
+        return list(curados)
+    titulos = {i.titulo.lower() for i in automaticos}
+    extras = [i for i in curados
+              if not i.eh_busca and i.titulo.lower() not in titulos]
+    return list(automaticos) + extras
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza caches das fontes")
     parser.add_argument("--atualizar-steam", action="store_true",
@@ -1377,8 +1603,10 @@ def main() -> int:
                         help="coleta promoções da PS Store BR p/ data/cache/playstation.json")
     parser.add_argument("--atualizar-xbox", action="store_true",
                         help="coleta promoções da Xbox Store BR p/ data/cache/xbox.json")
+    parser.add_argument("--atualizar-fisicos", action="store_true",
+                        help="coleta físicos/hardware/periféricos da KaBuM p/ data/cache/fisicos-auto.json")
     parser.add_argument("--atualizar-tudo", action="store_true",
-                        help="Steam + GOG + Epic + eShop + PlayStation + Xbox")
+                        help="Steam + GOG + Epic + eShop + PlayStation + Xbox + físicos KaBuM")
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent.parent
     fez = False
@@ -1399,6 +1627,9 @@ def main() -> int:
         fez = True
     if args.atualizar_xbox or args.atualizar_tudo:
         print(f"Xbox: {len(atualizar_cache_xbox(raiz))} ofertas")
+        fez = True
+    if args.atualizar_fisicos or args.atualizar_tudo:
+        print(f"Físicos KaBuM: {len(atualizar_cache_fisicos_auto(raiz))} itens")
         fez = True
     if fez:
         return 0

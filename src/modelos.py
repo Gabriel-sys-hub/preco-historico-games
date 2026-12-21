@@ -225,7 +225,13 @@ def carregar_cupons(caminho: Path) -> list[Cupom]:
 
 
 CATEGORIAS_FISICOS = (
-    "Console", "Controle", "Jogo físico", "Acessório",
+    "Console", "Controle", "Jogo físico", "Acessório", "SSD",
+    "Mouse", "Teclado", "Headset", "Monitor", "Cadeira",
+    "Mousepad", "Webcam/Microfone",
+)
+
+# Áreas do site: físicos/hardware x periféricos (setup)
+CATEGORIAS_PERIFERICOS = (
     "Mouse", "Teclado", "Headset", "Monitor", "Cadeira",
     "Mousepad", "Webcam/Microfone",
 )
@@ -233,11 +239,14 @@ CATEGORIAS_FISICOS = (
 
 @dataclass(frozen=True)
 class ItemFisico:
-    """Mídia física/hardware com link de afiliado Amazon.
+    """Mídia física/hardware/periférico com produto e preço reais.
 
-    Preço só entra com loja e data de conferência. Sem URL de produto
-    registrada, o botão é busca na Amazon com minha tag — rotulado como
-    busca, sem preço inventado ("ver preço na Amazon").
+    A fonte principal é automática (catálogo público da KaBuM, ver
+    src/fontes.py): produto real, foto, preço em reais e link direto.
+    Preço só entra com loja e data de conferência. Card de busca na
+    Amazon (sem URL de produto registrada) só sobra como fallback
+    quando a coleta automática não traz nada — rotulado como busca,
+    sem preço inventado.
     """
 
     titulo: str
@@ -329,6 +338,7 @@ class ItemFisico:
             "Controle": "🎮",
             "Jogo físico": "💿",
             "Acessório": "🎧",
+            "SSD": "💾",
             "Mouse": "🖱️",
             "Teclado": "⌨️",
             "Headset": "🎧",

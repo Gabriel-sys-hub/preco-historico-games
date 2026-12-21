@@ -23,7 +23,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from src.fontes import (  # noqa: E402
+    fisicos_auto,
+    fisicos_auto_cache,
     mesclar,
+    mesclar_fisicos,
     ofertas_epic,
     ofertas_eshop,
     ofertas_eshop_cache,
@@ -40,6 +43,7 @@ from src.fontes import (  # noqa: E402
 )
 from src.midia import carregar_cache  # noqa: E402
 from src.modelos import (
+    CATEGORIAS_PERIFERICOS,
     PLATAFORMAS,
     Oferta,
     carregar_cupons,
@@ -108,16 +112,20 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         for c in carregar_cupons(raiz / "data" / "cupons.json")
         if c.validade is None or c.validade >= hoje
     ]
-    fisicos = [
+    # Físicos/hardware/periféricos: promoção real automática da KaBuM
+    # (cache no build offline); card de busca curado só como fallback.
+    automaticos = fisicos_auto(raiz) if com_apis else fisicos_auto_cache(raiz)
+    curados = [
         i
         for i in carregar_fisicos(raiz / "data" / "fisicos.json")
+        + carregar_fisicos(raiz / "data" / "perifericos.json")
         if i.validade is None or i.validade >= hoje
     ]
-    perifericos = [
-        i
-        for i in carregar_fisicos(raiz / "data" / "perifericos.json")
-        if i.validade is None or i.validade >= hoje
-    ]
+    itens_fisicos = mesclar_fisicos(curados, automaticos)
+    fisicos = [i for i in itens_fisicos
+               if i.categoria not in CATEGORIAS_PERIFERICOS]
+    perifericos = [i for i in itens_fisicos
+                   if i.categoria in CATEGORIAS_PERIFERICOS]
     # Maior desconto primeiro; sem desconto conhecido vai pro fim.
     ofertas.sort(key=lambda o: (-(o.desconto_pct or 0), o.preco_novo))
     env = Environment(
@@ -197,7 +205,7 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="varredura Steam+GOG+eShop+Epic+PS Store+Xbox em reais (ITAD BRL se ITAD_API_KEY existir)",
+        help="varredura Steam+GOG+eShop+Epic+PS Store+Xbox+físicos KaBuM em reais (ITAD BRL se ITAD_API_KEY existir)",
     )
     args = parser.parse_args()
     if args.check:
@@ -211,12 +219,14 @@ def main() -> int:
         playstation = ofertas_playstation_cache(RAIZ)
         xbox = ofertas_xbox_cache(RAIZ)
         perifericos = carregar_fisicos(RAIZ / "data" / "perifericos.json")
+        automaticos = fisicos_auto_cache(RAIZ)
         print(
             f"OK: {len(ofertas)} curadas + {len(steam)} Steam + {len(gog)} GOG "
             f"+ {len(eshop)} eShop + {len(epic)} Epic "
             f"+ {len(playstation)} PS Store + {len(xbox)} Xbox (cache), "
             f"{len(cupons)} cupons, "
-            f"{len(fisicos)} físicos/hardware, {len(perifericos)} periféricos"
+            f"{len(automaticos)} físicos/hardware/periféricos automáticos KaBuM (cache), "
+            f"{len(fisicos)} físicos/hardware e {len(perifericos)} periféricos curados (fallback)"
         )
         return 0
     saida = gerar(com_apis=args.com_apis)
