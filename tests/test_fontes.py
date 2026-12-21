@@ -304,3 +304,160 @@ def test_generos_normalizados_das_fontes():
                                {"label": "Corrida"}, {"slug": "horror"},
                                {"slug": "platformer"}, "desconhecido"]) == [
         "RPG", "Ação", "Corrida", "Terror", "Plataforma"]
+
+
+def _produto_ps(nome, pid, base, desconto, classificacao="FULL_GAME", **extra):
+    preco = {
+        "basePrice": base, "discountedPrice": desconto,
+        "discountText": "-75%" if desconto != base else None,
+        "isFree": False, "isExclusive": False, "isTiedToSubscription": False,
+    }
+    preco.update(extra)
+    return {
+        "id": pid, "name": nome, "platforms": ["PS4", "PS5"],
+        "storeDisplayClassification": classificacao, "price": preco,
+        "media": [
+            {"type": "IMAGE", "role": "GAMEHUB_COVER_ART",
+             "url": "https://image.api.playstation.com/capa.jpg"},
+            {"type": "VIDEO", "role": "PREVIEW", "url": "https://x/v.mp4"},
+        ],
+    }
+
+
+def test_playstation_grade_so_jogo_completo_em_reais_com_desconto():
+    from src.fontes import coletar_playstation, converter_playstation
+
+    produtos = [
+        _produto_ps("Jogo PS", "UP1-PPSA1_00-JOGO", "R$200,00", "R$50,00"),
+        # mesma versão PS4 mais cara: dedupe por título fica o menor preço
+        _produto_ps("Jogo PS", "UP1-CUSA1_00-JOGO", "R$200,00", "R$60,00"),
+        _produto_ps("Sem Desconto", "UP2", "R$100,00", "R$100,00"),
+        _produto_ps("DLC", "UP3", "R$100,00", "R$25,00",
+                    classificacao="ADD-ON_PACK"),
+        _produto_ps("Só Plus", "UP4", "R$100,00", "R$25,00",
+                    isTiedToSubscription=True),
+        _produto_ps("Dólar", "UP5", "$59.99", "$14.99"),
+    ]
+
+    def pagina(offset, filtros, tamanho=100):
+        if any(f.startswith("productGenres:") for f in filtros):
+            if "productGenres:ACTION" in filtros:
+                return {"products": [produtos[0]],
+                        "pageInfo": {"isLast": True}}
+            return {"products": [], "pageInfo": {"isLast": True}}
+        assert "storeDisplayClassification:FULL_GAME" in filtros
+        return {"products": produtos if offset == 0 else [],
+                "pageInfo": {"isLast": True}}
+
+    itens = coletar_playstation(pagina, dormir=lambda _: None)
+    assert [i["nome"] for i in itens] == ["Jogo PS"]
+    ofertas = converter_playstation(itens, HOJE)
+    assert ofertas[0].plataforma == "PlayStation"
+    assert ofertas[0].loja == "PS Store" and ofertas[0].fonte == "PS Store API"
+    assert ofertas[0].preco_formatado == "R$ 50,00"
+    assert ofertas[0].desconto_pct == 75
+    assert ofertas[0].validade is None  # grade não informa validade
+    assert ofertas[0].generos == ("Ação",)
+    assert ofertas[0].link == (
+        "https://store.playstation.com/pt-br/product/UP1-PPSA1_00-JOGO")
+
+
+def test_playstation_cache_e_fallback_offline(tmp_path):
+    from src.fontes import (
+        atualizar_cache_playstation, ofertas_playstation,
+        ofertas_playstation_cache,
+    )
+
+    def pagina(offset, filtros, tamanho=100):
+        if any(f.startswith("productGenres:") for f in filtros):
+            return {"products": [], "pageInfo": {"isLast": True}}
+        return {"products": [_produto_ps("Jogo PS", "UP1", "R$100,00", "R$25,00")],
+                "pageInfo": {"isLast": True}}
+
+    assert len(atualizar_cache_playstation(tmp_path, pagina)) == 1
+    assert len(ofertas_playstation_cache(tmp_path)) == 1
+
+    def sem_rede(offset, filtros, tamanho=100):
+        raise OSError("offline")
+
+    assert len(ofertas_playstation(tmp_path, sem_rede)) == 1  # cai pro cache
+
+
+def _produto_xbox(pid, tipo="Game", moeda="BRL", final=50.0, antigo=200.0,
+                  fim="2099-01-07T09:59:59.0000000Z"):
+    return {
+        "ProductId": pid, "ProductType": tipo,
+        "LocalizedProperties": [{
+            "ProductTitle": f"Jogo {pid}",
+            "Images": [{"ImagePurpose": "Poster",
+                        "Uri": "//store-images.s-microsoft.com/capa.jpg"}],
+        }],
+        "Properties": {"Category": "Shooter"},
+        "DisplaySkuAvailabilities": [{"Availabilities": [{
+            "Actions": ["Details", "Purchase"],
+            "Conditions": {"EndDate": fim},
+            "OrderManagementData": {"Price": {
+                "CurrencyCode": moeda, "ListPrice": final, "MSRP": antigo}},
+        }]}],
+    }
+
+
+def test_xbox_lista_catalogo_preco_confirmado_em_brl():
+    from src.fontes import coletar_xbox, converter_xbox
+
+    cards = [
+        {"productId": "9aaaa0000001", "title": "Jogo 9AAAA0000001",
+         "preOrder": False,
+         "pdpUri": "https://www.microsoft.com/pt-br/p/jogo/9aaaa0000001",
+         "image": {"uri": "https://store-images.s-microsoft.com/card.jpg"}},
+        {"productId": "9bbbb0000002", "title": "Pré-venda", "preOrder": True,
+         "pdpUri": "https://www.microsoft.com/pt-br/p/pre/9bbbb0000002"},
+        {"productId": "9cccc0000003", "title": "Add-on", "preOrder": False,
+         "pdpUri": "https://www.microsoft.com/pt-br/p/addon/9cccc0000003"},
+        {"productId": "9dddd0000004", "title": "Dólar", "preOrder": False,
+         "pdpUri": "https://www.microsoft.com/pt-br/p/usd/9dddd0000004"},
+    ]
+
+    def pagina(offset):
+        return cards if offset == 0 else []
+
+    def catalogo(url):
+        assert "market=BR" in url and "languages=pt-br" in url
+        return {"Products": [
+            _produto_xbox("9AAAA0000001"),
+            _produto_xbox("9CCCC0000003", tipo="Durable"),
+            _produto_xbox("9DDDD0000004", moeda="USD"),
+        ]}
+
+    itens = coletar_xbox(pagina, catalogo, dormir=lambda _: None)
+    assert [i["nome"] for i in itens] == ["Jogo 9AAAA0000001"]
+    ofertas = converter_xbox(itens, HOJE)
+    assert ofertas[0].plataforma == "Xbox"
+    assert ofertas[0].loja == "Xbox Store" and ofertas[0].fonte == "Xbox Store API"
+    assert ofertas[0].preco_formatado == "R$ 50,00"
+    assert ofertas[0].desconto_pct == 75
+    assert ofertas[0].validade.isoformat() == "2099-01-07"  # EndDate da fonte
+    assert ofertas[0].generos == ("Tiro",)
+    assert ofertas[0].imagem == "https://store-images.s-microsoft.com/capa.jpg"
+
+
+def test_xbox_cache_e_fallback_offline(tmp_path):
+    from src.fontes import atualizar_cache_xbox, ofertas_xbox, ofertas_xbox_cache
+
+    def pagina(offset):
+        if offset:
+            return []
+        return [{"productId": "9aaaa0000001", "title": "Jogo",
+                 "preOrder": False,
+                 "pdpUri": "https://www.microsoft.com/pt-br/p/jogo/9aaaa0000001"}]
+
+    def catalogo(url):
+        return {"Products": [_produto_xbox("9AAAA0000001")]}
+
+    assert len(atualizar_cache_xbox(tmp_path, pagina, catalogo)) == 1
+    assert len(ofertas_xbox_cache(tmp_path)) == 1
+
+    def sem_rede(offset):
+        raise OSError("offline")
+
+    assert len(ofertas_xbox(tmp_path, sem_rede, catalogo)) == 1
