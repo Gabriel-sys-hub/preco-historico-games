@@ -111,7 +111,7 @@ def test_steam_coleta_vitrine_e_busca_em_reais():
     assert hades.moeda == "BRL" and hades.preco_formatado == "R$ 18,49"
     assert hades.loja == "Steam" and hades.fonte == "Steam API"
     assert hades.link == "https://store.steampowered.com/app/1145360/"
-    assert hades.imagem.endswith("header.jpg?t=1") and hades.imagem_reserva  # capa real da Steam, não URL montada
+    assert hades.imagem.endswith("header.jpg") and hades.imagem_reserva.endswith("capsule_sm_120.jpg")  # capa grande + logo oficial de reserva
     assert hades.historico is False  # histórico da Steam eu não conheço
     assert cyber.validade is not None  # prazo veio da própria Steam
 
@@ -175,3 +175,82 @@ def test_itad_em_dolar_fica_fora():
     fixture = json.loads(json.dumps(ITAD_FIXTURE))
     fixture["list"][0]["deal"]["price"]["currency"] = "USD"
     assert converter_itad(fixture, HOJE) == []  # site só em reais
+
+
+def test_steam_pagina_busca_e_confirma_em_lote():
+    from src.fontes import coletar_steam
+
+    paginas = {0: [1, 2], 50: [3], 100: [3]}  # última repete: para
+    chamadas = []
+
+    def buscar(url):
+        chamadas.append(url)
+        if "featuredcategories" in url:
+            return {"specials": {"items": []}}
+        if "search/results" in url:
+            start = int(url.split("start=")[1].split("&")[0])
+            return {"items": [
+                {"name": f"Jogo {i}",
+                 "logo": f"https://cdn.steam/apps/{i}/capsule_sm_120.jpg"}
+                for i in paginas.get(start, [])]}
+        if "appdetails" in url:
+            ids = url.split("appids=")[1].split("&")[0].split(",")
+            return {i: {"success": True, "data": {"price_overview": {
+                "currency": "BRL", "initial": 10000, "final": 2500,
+                "discount_percent": 75}}} for i in ids}
+        raise OSError(url)
+
+    itens = coletar_steam(buscar=buscar, dormir=lambda _: None)
+    assert [i["appid"] for i in itens] == [1, 2, 3]
+    # Preço confirmado em UMA chamada em lote, não uma por jogo
+    assert sum("appdetails" in u for u in chamadas) == 1
+    assert itens[0]["imagem"].endswith("header.jpg")
+    assert itens[0]["imagem_reserva"].endswith("capsule_sm_120.jpg")
+
+
+GOG_FIXTURE = {"products": [
+    {"id": "1", "title": "Jogo GOG", "storeLink": "https://www.gog.com/en/game/jogo",
+     "coverHorizontal": "https://images.gog/capa.png",
+     "price": {"discount": "-80%",
+               "finalMoney": {"amount": "9.99", "currency": "BRL"},
+               "baseMoney": {"amount": "49.95", "currency": "BRL"}}},
+    {"id": "2", "title": "Jogo Dólar", "storeLink": "https://www.gog.com/en/game/usd",
+     "price": {"discount": "-50%",
+               "finalMoney": {"amount": "5.00", "currency": "USD"},
+               "baseMoney": {"amount": "10.00", "currency": "USD"}}},
+]}
+
+
+def test_gog_so_entra_brl_com_cache(tmp_path):
+    from src.fontes import atualizar_cache_gog, coletar_gog, ofertas_gog_cache
+
+    paginas = iter([GOG_FIXTURE, {"products": []}])
+    itens = coletar_gog(buscar=lambda url: next(paginas), dormir=lambda _: None)
+    assert [i["nome"] for i in itens] == ["Jogo GOG"]  # dólar fora
+    ofertas = atualizar_cache_gog(
+        tmp_path, buscar=lambda url: GOG_FIXTURE if "page=1" in url else {"products": []})
+    assert len(ofertas) == 1
+    assert ofertas[0].loja == "GOG" and ofertas[0].fonte == "GOG API"
+    assert ofertas[0].preco_formatado == "R$ 9,99"
+    assert len(ofertas_gog_cache(tmp_path)) == 1
+
+
+def test_epic_so_oferta_paga_em_brl():
+    from src.fontes import coletar_epic, converter_epic
+
+    fixture = {"data": {"Catalog": {"searchStore": {"elements": [
+        {"title": "Pago", "productSlug": "pago", "keyImages": [],
+         "price": {"totalPrice": {"discountPrice": 1999, "originalPrice": 9995,
+                                  "currencyCode": "BRL"}}},
+        {"title": "Grátis", "productSlug": "gratis", "keyImages": [],
+         "price": {"totalPrice": {"discountPrice": 0, "originalPrice": 0,
+                                  "currencyCode": "BRL"}}},
+        {"title": "Dólar", "productSlug": "usd", "keyImages": [],
+         "price": {"totalPrice": {"discountPrice": 500, "originalPrice": 1000,
+                                  "currencyCode": "USD"}}},
+    ]}}}}
+    itens = coletar_epic(buscar=lambda url: fixture)
+    ofertas = converter_epic(itens, HOJE)
+    assert [o.titulo for o in ofertas] == ["Pago"]
+    assert ofertas[0].loja == "Epic Games Store"
+    assert ofertas[0].link == "https://store.epicgames.com/pt-BR/p/pago"

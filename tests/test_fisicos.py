@@ -105,3 +105,24 @@ def test_hover_expande_e_volta_capa():
     assert 'classList.remove("expandido")' in app
     assert "mouseleave" in app and "video.pause()" in app
     assert "currentTime = 0" in app
+
+
+def test_perifericos_carregam_e_tem_pagina():
+    itens = carregar_fisicos(RAIZ / "data" / "perifericos.json")
+    assert len(itens) >= 10
+    categorias = {i.categoria for i in itens}
+    for esperada in ["Mouse", "Teclado", "Headset", "Monitor", "Cadeira",
+                     "Controle", "Mousepad", "Webcam/Microfone"]:
+        assert esperada in categorias, esperada
+    for item in itens:
+        assert "tag=precohistoric-20" in item.link_final
+        assert "/dp/" not in item.link_final  # nenhum ASIN inventado
+        assert item.preco_novo is None  # sem conferência atual, sem preço
+    gerar(RAIZ, hoje=date(2026, 12, 21))
+    pagina = (RAIZ / "dist" / "perifericos.html").read_text(encoding="utf-8")
+    for trecho in ["Periféricos", "Redragon King Pro", "TGT Sherman",
+                   "Ver preço na Amazon", "#publi"]:
+        assert trecho in pagina, trecho
+    home = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
+    assert 'data-aba="perifericos"' in home
+    assert 'href="perifericos.html"' in home
