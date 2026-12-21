@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"  # 9h em Brasília: republica com Steam fresca
+    - cron: "17 * * * *"  # de hora em hora: varre preços e republica
 
 permissions:
   contents: read
