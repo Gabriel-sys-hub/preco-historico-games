@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-21T13:54:13.268867+00:00",
+ "coletado_em": "2026-12-21T14:00:13.350090+00:00",
  "itens": [
   {
    "id": "1948839141",
@@ -10,7 +10,11 @@
    "imagem": "https://images.gog-statics.com/0a342a76ed1894f65d74ffbed39e2a8e27a72d34c80c85a2d7701a04a172a43c.png",
    "imagem_reserva": "https://images.gog-statics.com/ef30b0c39085b00fc998adc9fad66a5514eb9225d589c8a5d3c948c7ea88ab36.jpg",
    "link": "https://www.gog.com/en/game/apocalipsis_wormwood_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "2130069707",
@@ -21,7 +25,11 @@
    "imagem": "https://images.gog-statics.com/0969f4c9d8bc1960d8cfde6ad4618ac22cb90919e26efc37fd41ebab5afe5d15.png",
    "imagem_reserva": "https://images.gog-statics.com/f36faa4c112940da55d76754ab7235d1704c223a2073c8f9b329bfd1de3981c1.jpg",
    "link": "https://www.gog.com/en/game/as_long_as_she_forgot",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1211776926",
@@ -32,7 +40,11 @@
    "imagem": "https://images.gog-statics.com/5a4a5c397cdce1d6336ff3676f7f0272200c2b7beb2682a4650538994ccba82d.png",
    "imagem_reserva": "https://images.gog-statics.com/0bea7fb20fa9e1ed62cd7878c984a2462dd83b894b9408097f45dedfc99ad032.jpg",
    "link": "https://www.gog.com/en/game/dead_age_1_2_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Terror"
+   ]
   },
   {
    "id": "1091409855",
@@ -43,7 +55,10 @@
    "imagem": "https://images.gog-statics.com/7c4cd2e23abe549391b2a009eba3bc45c6096cb7c46a9d297c1054da64f2acb1.png",
    "imagem_reserva": "https://images.gog-statics.com/694f7a235b6e90cfc600cef9dd900945d1196938ccd63b251a7da20937070e2f.jpg",
    "link": "https://www.gog.com/en/game/outward_definitive_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1810099340",
@@ -54,7 +69,11 @@
    "imagem": "https://images.gog-statics.com/12543a169e884194c7ae45725c1efd53dd54e727631793fd112af463c3f64d0b.png",
    "imagem_reserva": "https://images.gog-statics.com/40de94a33379ece6a580762f77c19d3dbed826ae9b691ae8b32351065d99e3d2.jpg",
    "link": "https://www.gog.com/en/game/space_accident",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1254210921",
@@ -65,7 +84,12 @@
    "imagem": "https://images.gog-statics.com/262b0d8e8b804ce84f62db51e51ad336db43a54ba68f008fc03de7c90ba3683b.png",
    "imagem_reserva": "https://images.gog-statics.com/4914d8f246853a93c91bac7c2365a7d0350aba25de9e6a06d352ae9c13f0e602.jpg",
    "link": "https://www.gog.com/en/game/the_black_within",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "2137859649",
@@ -76,7 +100,11 @@
    "imagem": "https://images.gog-statics.com/c0f4edbee6827b4b9533f63fa86562b55e206f24743015e103ea433154d9a7c3.png",
    "imagem_reserva": "https://images.gog-statics.com/9dcd7feac39f62e4142f7d9706137bfd58eddcee989280b2406f86250a89de73.jpg",
    "link": "https://www.gog.com/en/game/the_green_light",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1116827902",
@@ -87,7 +115,10 @@
    "imagem": "https://images.gog-statics.com/2eb4df3a485da22503f23f2fd888027b862be6bcb2e4efbe92f9832bb907c8cc.png",
    "imagem_reserva": "https://images.gog-statics.com/1be4bb03adb59f33848518b76f4c3d7f8616e96a42660cad06603a17f9293fcc.jpg",
    "link": "https://www.gog.com/en/game/war_hospital",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1107586789",
@@ -98,7 +129,10 @@
    "imagem": "https://images.gog-statics.com/9d9e16fd760738d3ee3f610d69a31ac239a2e9b52cabd1415cee42c86b521b49.png",
    "imagem_reserva": "https://images.gog-statics.com/32ae736cfd24ee56740c1916dea47e25bd1f2b5f09cdd4d66d0ddc62c84398d5.jpg",
    "link": "https://www.gog.com/en/game/war_hospital_supporter_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1599346921",
@@ -109,7 +143,11 @@
    "imagem": "https://images.gog-statics.com/f131a2e5b1b6f5586bc940dbf942d2d22bcbc8cb5515444554089459249a28a6.png",
    "imagem_reserva": "https://images.gog-statics.com/18a4f1df9c7ac24f3631940aeecdc38414585822062f4e6b3b83668d33f89dd2.jpg",
    "link": "https://www.gog.com/en/game/warhammer_chaosbane",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Ação"
+   ]
   },
   {
    "id": "1428305992",
@@ -120,7 +158,11 @@
    "imagem": "https://images.gog-statics.com/674c50f72e5aef21a0b04868390f7d74fb4dc68ccf9cb355f6cb9ff7d8b2533e.png",
    "imagem_reserva": "https://images.gog-statics.com/94f68fe51074860c9c77f0b4508fe1e86087028d8c394cab05bc6fc320e787f5.jpg",
    "link": "https://www.gog.com/en/game/warhammer_chaosbane_slayer_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Ação"
+   ]
   },
   {
    "id": "1318083561",
@@ -131,7 +173,11 @@
    "imagem": "https://images.gog-statics.com/52f7d25a23970dbdaad859fb6fa3192a25b15a71ebf3322d863a5272e63bc172.png",
    "imagem_reserva": "https://images.gog-statics.com/239328fdf76399f861da0ef48b2eb83ae555f94736733fe109672cb21f8987d6.jpg",
    "link": "https://www.gog.com/en/game/whale_rock_all_games_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1184250115",
@@ -142,7 +188,11 @@
    "imagem": "https://images.gog-statics.com/3bb603d791e04010038a588a41c7b1f7e34a5b1d5ab26d5c4927d05c33efd471.png",
    "imagem_reserva": "https://images.gog-statics.com/e2aa76c5b5231c6f0050ac49110fb8db2482729e80d1c895cd1c07fd403f9eed.jpg",
    "link": "https://www.gog.com/en/game/whale_rock_games_immersive_puzzles_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1922431071",
@@ -153,7 +203,13 @@
    "imagem": "https://images.gog-statics.com/b15fcd85a172f13f137ab3c46290ca2e9fe86de17c64124b82e2db3e2c344805.png",
    "imagem_reserva": "https://images.gog-statics.com/402a5a26bc1410087c37ec8b0e51338ef995bdec79491c859fecc01a45024c87.jpg",
    "link": "https://www.gog.com/en/game/white_shadows",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Plataforma",
+    "Aventura",
+    "Quebra-cabeça",
+    "Terror"
+   ]
   },
   {
    "id": "1462182139",
@@ -164,7 +220,11 @@
    "imagem": "https://images.gog-statics.com/eab19dfa2c4bb8fa0dfa0b97dbd9d0cb710884c8dfdc4c23a479d82841ed8ccf.png",
    "imagem_reserva": "https://images.gog-statics.com/b159844fd3b1bf5a0708731c91a9ec535c6a060d843ac5f78c2bd42327599198.jpg",
    "link": "https://www.gog.com/en/game/euphoria_supreme_mechanics",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1207667163",
@@ -175,7 +235,12 @@
    "imagem": "https://images.gog-statics.com/4f6c3d9fc73ac9cdad653ee0603d5f80dc11a9e74f12919dc238f6779e146998.png",
    "imagem_reserva": "https://images.gog-statics.com/7b59ecd95c04a435e27f10ed78fa5abcb8bf5c76360848d9b67dfb0dfa1adc95.jpg",
    "link": "https://www.gog.com/en/game/the_way",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Plataforma",
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1638321975",
@@ -186,7 +251,11 @@
    "imagem": "https://images.gog-statics.com/500e5247642a9d27fc73a09db334e14461d6c0165c9af8917e8b855694bb2d94.png",
    "imagem_reserva": "https://images.gog-statics.com/f808555ec5c7a51fd863c6b4ed4e8d26c540a7032a62b4316f741eaf67ca53e1.jpg",
    "link": "https://www.gog.com/en/game/cyberpunk_sfx",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1321737474",
@@ -197,7 +266,10 @@
    "imagem": "https://images.gog-statics.com/6d18c97f714710995d79d7dd187b0342dd1c680e260a31fa075f0c4fd9466094.png",
    "imagem_reserva": "https://images.gog-statics.com/ff9694255562872cfaaef40786b8c82138b6b2ec87bf3e3e3ee31483a0eb3ef8.jpg",
    "link": "https://www.gog.com/en/game/hell_division",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1323998332",
@@ -208,7 +280,11 @@
    "imagem": "https://images.gog-statics.com/b23d224dd8bec299e3c18e423297c2f7a5610613db511d42306e11fc71bbbe9b.png",
    "imagem_reserva": "https://images.gog-statics.com/ab1a251ecae2b46b18f5d4365a075cbfa6bfa682f289f5694d4ab64c50ba4026.jpg",
    "link": "https://www.gog.com/en/game/inquisitors_heart_and_soul",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1848744423",
@@ -219,7 +295,10 @@
    "imagem": "https://images.gog-statics.com/883e6d09daaf73b4ed7fa623273204c4af18d8a408ae31b556920cd6c0459ed0.png",
    "imagem_reserva": "https://images.gog-statics.com/53a9a9ad36158360f29af6a4bb411b7526379dc1e04acf25b3a35daee2ba64c9.jpg",
    "link": "https://www.gog.com/en/game/mordheim_city_of_the_damned",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1613568205",
@@ -230,7 +309,11 @@
    "imagem": "https://images.gog-statics.com/edb847b211fdf1c66fab2cb91267c7ef24aa0928e530477e43680fdfb86ff42c.png",
    "imagem_reserva": "https://images.gog-statics.com/9e4655e80418c5128908f1f50cef3a0309a5a6f10876ec4249aaa0b48cbb6546.jpg",
    "link": "https://www.gog.com/en/game/onde",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Arcade",
+    "Aventura"
+   ]
   },
   {
    "id": "1249359495",
@@ -241,7 +324,11 @@
    "imagem": "https://images.gog-statics.com/da3dfdd6592fb6068907abe93ce54a6382c4c0899abe074e12631d05eab02175.png",
    "imagem_reserva": "https://images.gog-statics.com/0e93155d3b2da0ec32a750c83f3941859ebf87320268c04855e25777066e7904.jpg",
    "link": "https://www.gog.com/en/game/polyclassic_wild",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Ação"
+   ]
   },
   {
    "id": "1497661846",
@@ -252,7 +339,11 @@
    "imagem": "https://images.gog-statics.com/a5db61a811a0f10475f8f728071e70fca45d4bf508ec6f9bbf4e0321bfde6a00.png",
    "imagem_reserva": "https://images.gog-statics.com/169920bb5bf568f0ab2e7b6468a94d9d96a423b06ddc10a26453030c4bbaf099.jpg",
    "link": "https://www.gog.com/en/game/roguebook",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura"
+   ]
   },
   {
    "id": "1877761297",
@@ -263,7 +354,10 @@
    "imagem": "https://images.gog-statics.com/cc211b50d0f88e710258cc17c2229fe612f2e041da08bd340b6a4d8eeb6682e5.png",
    "imagem_reserva": "https://images.gog-statics.com/f5184204ec9152e7b2d60c73182bcd6b9faabf5de1b075db07a17c2b8fb8ce84.jpg",
    "link": "https://www.gog.com/en/game/the_wraith_of_the_galaxy",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1115004086",
@@ -274,7 +368,11 @@
    "imagem": "https://images.gog-statics.com/f3fc5110844e065535913fe2e32a78076d4339cc83edaa8735837d2120602c85.png",
    "imagem_reserva": "https://images.gog-statics.com/d5c819a4acdac59773429d30b9d86916a5b6d4c195929fdeca8196b5aeda2c96.jpg",
    "link": "https://www.gog.com/en/game/we_are_the_dwarves",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1170675521",
@@ -285,7 +383,11 @@
    "imagem": "https://images.gog-statics.com/19a75d19f7bef65cc300e89a11b7061e2e9f13d8bbb2376a1a88f825a6ca6a1f.png",
    "imagem_reserva": "https://images.gog-statics.com/6fbccb82cc221f1afa693e613ba6d498b6d64b52c43e345f971718966c621621.jpg",
    "link": "https://www.gog.com/en/game/alice_vr",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1153735119",
@@ -296,7 +398,10 @@
    "imagem": "https://images.gog-statics.com/3ba6b0d6efb3fd19eb52756e15aa99c01fa5f2eeecc1c038cb2c6dea57e649f4.png",
    "imagem_reserva": "https://images.gog-statics.com/bc1309043c2c58b53fb2bc93a5b06c6d0fb67da756231235984de7d41fe4278c.jpg",
    "link": "https://www.gog.com/en/game/attentat_1942",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1464526060",
@@ -307,7 +412,11 @@
    "imagem": "https://images.gog-statics.com/c753621e4ad80f0c4a016f8a58daa39d6bd277ce1e66876b27c468bbe8c64d41.png",
    "imagem_reserva": "https://images.gog-statics.com/49100e98391e86d2e4e0b77e3505e4d9324f8253a9043c3f890e4e3486e5a71d.jpg",
    "link": "https://www.gog.com/en/game/endzone_a_world_apart",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Estratégia"
+   ]
   },
   {
    "id": "1084856569",
@@ -318,7 +427,12 @@
    "imagem": "https://images.gog-statics.com/32abf667d00a0b88304344e7ec35aad85a595af569ed28ec1190a97286c3e4d9.png",
    "imagem_reserva": "https://images.gog-statics.com/8b6cc2bfe061c7710ec4c4eb5b0ab50529f7a7bb948a65a524cd2c34e111a4c1.jpg",
    "link": "https://www.gog.com/en/game/jet_kave_adventure",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Plataforma"
+   ]
   },
   {
    "id": "1765360308",
@@ -329,7 +443,12 @@
    "imagem": "https://images.gog-statics.com/a9a9be996196a743591fe777c471b4c765dc07c5b3c34ee5352b10d4113c2018.png",
    "imagem_reserva": "https://images.gog-statics.com/72e7a5432724564924e0eaad1f1bd352bc49c9a88f5095c7b0e92764ff44382b.jpg",
    "link": "https://www.gog.com/en/game/orbital_bullet_the_360_roguelite",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Plataforma"
+   ]
   },
   {
    "id": "1329677183",
@@ -340,7 +459,12 @@
    "imagem": "https://images.gog-statics.com/980ab8a71d277b68d187f73227fa27b36446d4ac2d9e14b2eda8e072e18e9f81.png",
    "imagem_reserva": "https://images.gog-statics.com/36b6ecf806369605fcaa28b1c53cf5a7ee72f140cec5e1b406e8c43055cd23d6.jpg",
    "link": "https://www.gog.com/en/game/the_coma_recut_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1295082534",
@@ -351,7 +475,12 @@
    "imagem": "https://images.gog-statics.com/91ecc7fafb05fabdd1f11dbb119985193cd31957e5efba672a1c45bb4382dccc.png",
    "imagem_reserva": "https://images.gog-statics.com/5abdb5c41b415d4861511afd2ef4927684f4a60437bd76ce91478405f359999b.jpg",
    "link": "https://www.gog.com/en/game/the_tarnishing_of_juxtia",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Plataforma",
+    "RPG"
+   ]
   },
   {
    "id": "1207658958",
@@ -362,7 +491,11 @@
    "imagem": "https://images.gog-statics.com/0077048ad2213a74fe61f19e94621be5e409365951483c1fe60e71110002c596.png",
    "imagem_reserva": "https://images.gog-statics.com/e0845ce6fe4d0fe65b8e15d45c8cf184c65bb0fa9a42780460072a10d738ff55.jpg",
    "link": "https://www.gog.com/en/game/atlantis_3_the_new_world",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1294416884",
@@ -373,7 +506,11 @@
    "imagem": "https://images.gog-statics.com/82880d053bec582c86e51c33fbb8d6954b0af5b102061dc2e886b060576461af.png",
    "imagem_reserva": "https://images.gog-statics.com/1bbbd361d87aba3b696dd3d0d5690714c9d423066d3cd85916cfddefde2ad085.jpg",
    "link": "https://www.gog.com/en/game/atlantis_evolution",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1293657067",
@@ -384,7 +521,10 @@
    "imagem": "https://images.gog-statics.com/73c4c5270ff04dd934b965331036238a6b0aa0e52649a96f423fff4ed75da60f.png",
    "imagem_reserva": "https://images.gog-statics.com/2439fd47955cf1194fba57e30c42eda46df056d03bc834c20d257f8de37e8273.jpg",
    "link": "https://www.gog.com/en/game/cybernetic_fault",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "2078420771",
@@ -395,7 +535,12 @@
    "imagem": "https://images.gog-statics.com/41575f066ec29658ff1fb2517adad8af83eb9975f142cea2d8d3ec5b0171ed7e.png",
    "imagem_reserva": "https://images.gog-statics.com/e3f257d4023e4339c143c4f9d21d1a11253b36234352029efe56b7e910bc0796.jpg",
    "link": "https://www.gog.com/en/game/distraint_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1275526091",
@@ -406,7 +551,11 @@
    "imagem": "https://images.gog-statics.com/eac730856660ad259edd942f1facb9063cc542eeef0f0ede436292972752987f.png",
    "imagem_reserva": "https://images.gog-statics.com/e9faa2acebf7aeec4123889de303ebba710392354b033e01b6091d4cf398d8f7.jpg",
    "link": "https://www.gog.com/en/game/middleearth_the_shadow_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1823168521",
@@ -417,7 +566,11 @@
    "imagem": "https://images.gog-statics.com/9b1e39387e561fd9c5fae5cadfe6d8ab87ef3d09c116b0694a0035dd5c6d3dd5.png",
    "imagem_reserva": "https://images.gog-statics.com/bef032abcf52779e271ef33a736cf4f3b6d5e14638cdd2a18d7438a0218814a3.jpg",
    "link": "https://www.gog.com/en/game/scarlet_hood_and_the_wicked_wood_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1813724401",
@@ -428,7 +581,12 @@
    "imagem": "https://images.gog-statics.com/987f9ebdcfbb27761eccb10ae76ba5ab1a0bfe393fa3d9a57c2d41025cee4200.png",
    "imagem_reserva": "https://images.gog-statics.com/58e6f35b1051a8b288254d0a476d7af73092e8895901d87336dbb0780fb1dce9.jpg",
    "link": "https://www.gog.com/en/game/the_coma_2_vicious_sisters_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1520361304",
@@ -439,7 +597,10 @@
    "imagem": "https://images.gog-statics.com/2039eb6c42bd533330a24a2c1064c15fefc6154472cd48b094ed8e77888c377f.png",
    "imagem_reserva": "https://images.gog-statics.com/f5687d69b2ad5e6668042178797e5aa697a65a0186c464f21b423746444849cf.jpg",
    "link": "https://www.gog.com/en/game/tower_hunter_erzas_trial",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1207661333",
@@ -450,7 +611,11 @@
    "imagem": "https://images.gog-statics.com/005222a9a49b3b47993b4e73f9b4a4c1d8306039a6ea205a437b23b2e73506d0.png",
    "imagem_reserva": "https://images.gog-statics.com/875c6c523080c4da4a5eb1041f3b8c76835bf949ae2f5783f2c2b5cec33a74ff.jpg",
    "link": "https://www.gog.com/en/game/1954_alcatraz",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1442910587",
@@ -461,7 +626,11 @@
    "imagem": "https://images.gog-statics.com/a46ca721f2c477e1f13353b2040a2c089da4ed052a7ffc896a022e9fa665a291.png",
    "imagem_reserva": "https://images.gog-statics.com/769599098b53c4b6f05731258c09989a7e4f1817bb9f2cb19d389a0c35003be9.jpg",
    "link": "https://www.gog.com/en/game/a_fistful_of_gun",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Ação"
+   ]
   },
   {
    "id": "1207666213",
@@ -472,7 +641,10 @@
    "imagem": "https://images.gog-statics.com/6b8617b8cd6ce994130c16175140871089fceaa15772e0951a8f9e02655fa6c2.png",
    "imagem_reserva": "https://images.gog-statics.com/26a77485b5b4a36aec33996c5da51f36725fccf3b20697534169ebb63435a451.jpg",
    "link": "https://www.gog.com/en/game/a_golden_wake",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1268895261",
@@ -483,7 +655,11 @@
    "imagem": "https://images.gog-statics.com/687c5fd448042d89676a4e79eefc24aab3a6df64052a221dec2d57ab14ad1034.png",
    "imagem_reserva": "https://images.gog-statics.com/3ecaefec67867f6ee9b1742cf18a703218f48062de5d8b3a739610f28181492c.jpg",
    "link": "https://www.gog.com/en/game/a_jugglers_tale",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1299400354",
@@ -494,7 +670,11 @@
    "imagem": "https://images.gog-statics.com/f94ab5337e4fc663ff17cc8020da362dbd0c7dac8093107d79f50b42a9a1d5c4.png",
    "imagem_reserva": "https://images.gog-statics.com/f664244ba4c115312b501c3dca78ba3bf241da3fd1a6ac3948f6dab826705f4c.jpg",
    "link": "https://www.gog.com/en/game/a_jugglers_tale_collectors_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1207659150",
@@ -505,7 +685,10 @@
    "imagem": "https://images.gog-statics.com/89b5917e554aa64633003fe9da2f8f9425a2cfdc9cb4972a61b4ee57ed09a8ed.png",
    "imagem_reserva": "https://images.gog-statics.com/f5f0f5ab12a2a8bcac014aa59f4d4ab22dd08794ccaabdfea507d2e5201b0c20.jpg",
    "link": "https://www.gog.com/en/game/a_new_beginning",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1901367087",
@@ -516,7 +699,12 @@
    "imagem": "https://images.gog-statics.com/3987d42ccbd6c61f8a4881f3f48e40913f75e0254ed794653f6b8972d964b6dc.png",
    "imagem_reserva": "https://images.gog-statics.com/10426b33fb6a31774a3fe82203697375b3b135571e0fdb5fd48b6c7130bfca76.jpg",
    "link": "https://www.gog.com/en/game/a_plague_tale_innocence",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1795196666",
@@ -527,7 +715,11 @@
    "imagem": "https://images.gog-statics.com/6292a3b6ce1fa0825b7dcb278d7c2c5ce19de454e448f7a3964c669bb7f23514.png",
    "imagem_reserva": "https://images.gog-statics.com/0e455d7bb4f0bf3ec2f83ec4c6b6ae2c0b2943cac6a4e330244af6faab2c3bde.jpg",
    "link": "https://www.gog.com/en/game/about_a_boy",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1481695755",
@@ -538,7 +730,11 @@
    "imagem": "https://images.gog-statics.com/433a6e945667321499a07f12173480afbefe8af8516f2d364850a7ccac5faac8.png",
    "imagem_reserva": "https://images.gog-statics.com/69110cfc955c4cec2cdb9a9649938af510a28969f37e0de648a036cc47c17bd6.jpg",
    "link": "https://www.gog.com/en/game/about_a_boy_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1816205133",
@@ -549,7 +745,11 @@
    "imagem": "https://images.gog-statics.com/bf84cd495169f05f9e4fbea1536fbdeb3c8b77fdfacda4d10a09a027daca4886.png",
    "imagem_reserva": "https://images.gog-statics.com/93ce93d2a29a4d3a0c14ba7a5f6aa32c1f95731a74a4a55e0909bc40c1dd32d3.jpg",
    "link": "https://www.gog.com/en/game/absolver",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1153685570",
@@ -560,7 +760,11 @@
    "imagem": "https://images.gog-statics.com/0fc8c5c8544d920a07326f23d58157d0ab52f3cd0523f63a6c802342e0170156.png",
    "imagem_reserva": "https://images.gog-statics.com/ff47b17e52e684bca49e1bd0edb81c977ee4982d7eff02cb7281b68f5fedcc1a.jpg",
    "link": "https://www.gog.com/en/game/ad_infinitum",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1919221653",
@@ -571,7 +775,11 @@
    "imagem": "https://images.gog-statics.com/50457b543aaf0be9eaa7e57612a96e15c8b688098086e6ce62fdf5c989c5f856.png",
    "imagem_reserva": "https://images.gog-statics.com/c81ffe4b9eff3d4f3cfab3410b9116ae2a9edc1f986d60eaef40d123cc0b9682.jpg",
    "link": "https://www.gog.com/en/game/ad_infinitum_supporter_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1509324336",
@@ -582,7 +790,11 @@
    "imagem": "https://images.gog-statics.com/7e0d433d56c82dffa8157acc4dee5a7c8d00dda84be6ac45a6c293d28a991166.png",
    "imagem_reserva": "https://images.gog-statics.com/8caa8ebad3cec92e7742df19c033340bd6b57b499a3cfc286e984e035829417c.jpg",
    "link": "https://www.gog.com/en/game/aer",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1308284027",
@@ -593,7 +805,10 @@
    "imagem": "https://images.gog-statics.com/0ef6495cf92a7d90b8624c8c0f4832d58854f5a2c9e779fbc3e90c537a57fb3b.png",
    "imagem_reserva": "https://images.gog-statics.com/258efc7b150e008816ce5c1c63d6865c47e39bc3671a325f7e18ebd6b29e22d6.jpg",
    "link": "https://www.gog.com/en/game/agatha_christie_hercule_poirot_the_first_cases",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1138549039",
@@ -604,7 +819,10 @@
    "imagem": "https://images.gog-statics.com/5260e35d8313a581f5298a9aa1137eed9b0f921170537ea7bb4897c2f15fc650.png",
    "imagem_reserva": "https://images.gog-statics.com/1b6b7fbdf252073fadec4f7456bd08d7d1df09eee974dd9fb2a7c9eae0d22613.jpg",
    "link": "https://www.gog.com/en/game/agatha_christie_hercule_poirot_the_london_case",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1452691186",
@@ -615,7 +833,10 @@
    "imagem": "https://images.gog-statics.com/e5baf3559d50a76f6667353ca17f654a63628a67c77e7fa5d623110412e2e265.png",
    "imagem_reserva": "https://images.gog-statics.com/077831c8715b105f255f5b93ff02e9fb7e6f17a1d6f61d1b697d8642c0833920.jpg",
    "link": "https://www.gog.com/en/game/agatha_christie_the_abc_murders",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1243209140",
@@ -626,7 +847,10 @@
    "imagem": "https://images.gog-statics.com/0bbdab84ab40ac305e97283f9949060663e71dce00b116a285475fe548a60f1d.png",
    "imagem_reserva": "https://images.gog-statics.com/0084cb3035015db7ee8f17e965c26d7e5d6c5f66b42e07b9c993d4e145ee2cf6.jpg",
    "link": "https://www.gog.com/en/game/agent_a_a_puzzle_in_disguise",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1173472993",
@@ -637,7 +861,12 @@
    "imagem": "https://images.gog-statics.com/ee4c45474dd9957bdf5eb9c042fc3acc6e6e76dc7a9f9ddc2f2dba491bdee462.png",
    "imagem_reserva": "https://images.gog-statics.com/b669768e786da0a272e028c347fad23acf852066b0ff2b01709eba04b25f1b88.jpg",
    "link": "https://www.gog.com/en/game/akimbot",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Ação",
+    "Plataforma"
+   ]
   },
   {
    "id": "1901829422",
@@ -648,7 +877,12 @@
    "imagem": "https://images.gog-statics.com/7afa8bdeb6b3df9be397fd48af4444e110b973a6b602c628a6b3a8b8a206f77f.png",
    "imagem_reserva": "https://images.gog-statics.com/3c9afdee289b45c4e52633e55c8c13e57b7f0993b864ff821b7fa813129f1c90.jpg",
    "link": "https://www.gog.com/en/game/alien_breed_trilogy",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1133833550",
@@ -659,7 +893,12 @@
    "imagem": "https://images.gog-statics.com/65313809f3a41e6b778508c0b98fb01f8247014bc6162c94e1d643b77e09a2d0.png",
    "imagem_reserva": "https://images.gog-statics.com/fdc58c1c29edc0ebd68637923114eae1962a0d31908eff88721bbda33d2daf52.jpg",
    "link": "https://www.gog.com/en/game/alien_earth",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1604204642",
@@ -670,7 +909,10 @@
    "imagem": "https://images.gog-statics.com/ba651599b7f1e4f57b11ddb3efc6e5fe5e739079c2eeeefc7013293a6f9e6649.png",
    "imagem_reserva": "https://images.gog-statics.com/9d372f230c5637f050d9881f8ebf41178606b0b482e3af7a98527053a0a05d05.jpg",
    "link": "https://www.gog.com/en/game/along_the_edge",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1434460532",
@@ -681,7 +923,12 @@
    "imagem": "https://images.gog-statics.com/248fcfe9a1e4070de8ea98353f10330d9e6037fa915c775455ee2e53f276f4b2.png",
    "imagem_reserva": "https://images.gog-statics.com/4f15c1927dc261c73a9788842bff0ad83e62932df43b4d7c999b907538757369.jpg",
    "link": "https://www.gog.com/en/game/annas_quest",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça",
+    "Terror"
+   ]
   },
   {
    "id": "1207667123",
@@ -692,7 +939,11 @@
    "imagem": "https://images.gog-statics.com/e3f54b2d0d8ac2348181f669331fcfa91a60de6c4684c9ab41c138c3fc02093c.png",
    "imagem_reserva": "https://images.gog-statics.com/271afef24691d877a3da51ae66d96a0a253a9c6c60ece66295bc3ca872a99fe9.jpg",
    "link": "https://www.gog.com/en/game/anomaly_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1207664863",
@@ -703,7 +954,11 @@
    "imagem": "https://images.gog-statics.com/94097d91dcf5c58fc403a69b50127436ef867737291b2c36d46722173e2dc6f0.png",
    "imagem_reserva": "https://images.gog-statics.com/0511ecc2a5704fe6a705423a2c113e61e0bb2b6d8085b77c9c35bdda4905daf3.jpg",
    "link": "https://www.gog.com/en/game/anomaly_defenders",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1207659035",
@@ -714,7 +969,11 @@
    "imagem": "https://images.gog-statics.com/a58fb41c7d426ce7e440d10d4debfec79da78bfad76d5b35951dfc3bafb06d53.png",
    "imagem_reserva": "https://images.gog-statics.com/252a55bf3acee182e72528764dcf81dbd96d5e5e4c3cfcc0c73579ae17a9ee13.jpg",
    "link": "https://www.gog.com/en/game/anomaly_warzone_earth",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1308673515",
@@ -725,7 +984,11 @@
    "imagem": "https://images.gog-statics.com/f02894d88825cf03d0ae36af02be48197b2f2e0dbd0593ff9e3541f42b4b4a90.png",
    "imagem_reserva": "https://images.gog-statics.com/38bc1389b0c8e0804d771e1df2f7a6db9f75d32be4ad04250312d554fba24ee9.jpg",
    "link": "https://www.gog.com/en/game/are_you_smarter_than_a_5th_grader",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1630907432",
@@ -736,7 +999,11 @@
    "imagem": "https://images.gog-statics.com/7f26ad92b27dbc7104ceb707561d7513ef3f752226e25d57202adb500f00470a.png",
    "imagem_reserva": "https://images.gog-statics.com/d86f4562687eece90297b91a1da0fe2f4727217e5b60f7756b48224e82384a64.jpg",
    "link": "https://www.gog.com/en/game/arkanoid_eternal_battle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Arcade"
+   ]
   },
   {
    "id": "2048672492",
@@ -747,7 +1014,10 @@
    "imagem": "https://images.gog-statics.com/69ee1f1ab26e423209016ffd25d479078559c8765b939b47257ef576655c4b2d.png",
    "imagem_reserva": "https://images.gog-statics.com/695829e81a84d9670ce98cd5e1b6275663f988b694c9a1999a1c761b2005bd96.jpg",
    "link": "https://www.gog.com/en/game/ashwalkers",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1651633788",
@@ -758,7 +1028,11 @@
    "imagem": "https://images.gog-statics.com/205309283cedb47b366ac49eb7912c10659cc8a9ce3b03cf7e48d18ae262611f.png",
    "imagem_reserva": "https://images.gog-statics.com/8608e0ee46fbc63e4bab406c7381c0ce86eb632e183e782dd465d026a341957d.jpg",
    "link": "https://www.gog.com/en/game/asterix_obelix_xxl_romastered",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1256332929",
@@ -769,7 +1043,11 @@
    "imagem": "https://images.gog-statics.com/aa7820a52b1037ea4b862b244bc42452c688a300f5a22e518102871eaf4f22f8.png",
    "imagem_reserva": "https://images.gog-statics.com/d5f7cfdcddc777c5847e7e7ff0d583397a9144a074c7a8c8d6d4307cf9ff1ff7.jpg",
    "link": "https://www.gog.com/en/game/astria_ascending",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1466150453",
@@ -780,7 +1058,11 @@
    "imagem": "https://images.gog-statics.com/8822abcd9d856c305f74ac803a2e4a9aefe37f1334098c737a573d93d94b57ee.png",
    "imagem_reserva": "https://images.gog-statics.com/10d5691af8943f4209674468cf482314afd2ec87fbbe5ed23dc7aac90992130f.jpg",
    "link": "https://www.gog.com/en/game/astria_ascending_digital_collectors_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1207658944",
@@ -791,7 +1073,11 @@
    "imagem": "https://images.gog-statics.com/1947f35aeea790355353ceeece81298f516ddad32936dbe14c7d0a07ffdbb19a.png",
    "imagem_reserva": "https://images.gog-statics.com/b1768e26b5acb0075a5a16806ee00eaf590d333199d2042f2f0de854e565b683.jpg",
    "link": "https://www.gog.com/en/game/atlantis_the_lost_tales",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "2049669635",
@@ -802,7 +1088,11 @@
    "imagem": "https://images.gog-statics.com/8504090b2dd04c031588de3754b848f04828dcd567c5688e31a559afcae0b659.png",
    "imagem_reserva": "https://images.gog-statics.com/67996336d8393bc58bf31db07e63106b83de829d1880a15a03dce861b0a3c10b.jpg",
    "link": "https://www.gog.com/en/game/away_journey_to_the_unexpected",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1193138771",
@@ -813,7 +1103,11 @@
    "imagem": "https://images.gog-statics.com/b856312b625fa947fa031d864f59028e70cd4cb8fdd5737a62270aa51407253d.png",
    "imagem_reserva": "https://images.gog-statics.com/31fc275a042c88a424a2401fc6ae918b6193b83440844a0195f9ff7f6a270432.jpg",
    "link": "https://www.gog.com/en/game/baby_storm",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Simulação"
+   ]
   },
   {
    "id": "1297501772",
@@ -824,7 +1118,11 @@
    "imagem": "https://images.gog-statics.com/b232f1356a845450ba784c3ed0142be7d7084e0fac1f46cc43d7d921c78e6bc6.png",
    "imagem_reserva": "https://images.gog-statics.com/22abed89360cda9278642d93bdd99d842104dacc1f422b9ddab68b0e5bea2c6b.jpg",
    "link": "https://www.gog.com/en/game/bad_dream_fever",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1207664623",
@@ -835,7 +1133,12 @@
    "imagem": "https://images.gog-statics.com/bac24e0826cb3c5ef97333da65628421841bb7d33e77ac6bfc95f86ad95957c4.png",
    "imagem_reserva": "https://images.gog-statics.com/0ee128dac59a6edc9e1f03060e9f1a40a5953e58763f4367cbcd5a1c2ec7fca4.jpg",
    "link": "https://www.gog.com/en/game/bad_mojo_redux",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1673878699",
@@ -846,7 +1149,12 @@
    "imagem": "https://images.gog-statics.com/b7367ea4861912e0691d311e3b636eea6538734ed8a1e23de3540bb416c50c0a.png",
    "imagem_reserva": "https://images.gog-statics.com/a136b694d0a7d3d22d896b51b57ac458d8009fec1de3af9aa5acd3e2df739fb6.jpg",
    "link": "https://www.gog.com/en/game/batora_lost_haven",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG",
+    "Luta"
+   ]
   },
   {
    "id": "1674268355",
@@ -857,7 +1165,12 @@
    "imagem": "https://images.gog-statics.com/ef8d7f75aaa80d54f91f98623f0575bfc31ccb833c475d2b5d6d4be6a0d7f83d.png",
    "imagem_reserva": "https://images.gog-statics.com/fc7824c6960d877bd79916ea7429256d2f16c08c8ecf86c04fa22e9912eae9ec.jpg",
    "link": "https://www.gog.com/en/game/batora_lost_haven_digital_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG",
+    "Luta"
+   ]
   },
   {
    "id": "1641905012",
@@ -868,7 +1181,10 @@
    "imagem": "https://images.gog-statics.com/209112ace4faebe8d929b07a3bc80d713f1fbde9ea6560e9324f32c27aa52b15.png",
    "imagem_reserva": "https://images.gog-statics.com/c1b18f1c7def95e9321ca8faf9665df02506050f2240ca7d09ec0cfc8d268a56.jpg",
    "link": "https://www.gog.com/en/game/battlefleet_gothic_armada_1",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1577750719",
@@ -879,7 +1195,12 @@
    "imagem": "https://images.gog-statics.com/bde4b66e9bf8511839c50307b4eac0b3ee0bf0bc5c659c2a2b628768163419ff.png",
    "imagem_reserva": "https://images.gog-statics.com/a2c4af130ecea5bd45721f81ab75e9abc0fe7371c42868a18da3018a33ec40d6.jpg",
    "link": "https://www.gog.com/en/game/bears_in_space",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Plataforma",
+    "Aventura"
+   ]
   },
   {
    "id": "1584866499",
@@ -890,7 +1211,11 @@
    "imagem": "https://images.gog-statics.com/eba9cabe9464b7c7f40476b7bec0c2807bf33134158059c2d556cdb228dc5016.png",
    "imagem_reserva": "https://images.gog-statics.com/f0ca7b383c667e27cb44b9092b995faa82d723260e52689378a6ba251aabc2bc.jpg",
    "link": "https://www.gog.com/en/game/beat_cop",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Aventura"
+   ]
   },
   {
    "id": "1309139340",
@@ -901,7 +1226,12 @@
    "imagem": "https://images.gog-statics.com/d2dd57f3c6182429129cbf2172f386129dd050d7afeb97e79040e38d1267b695.png",
    "imagem_reserva": "https://images.gog-statics.com/0e7e35bfca6552035568ad5cadabdf5dacb7ce83c330393928f93e5274eae594.jpg",
    "link": "https://www.gog.com/en/game/bendy_lone_wolf",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1086301307",
@@ -912,7 +1242,11 @@
    "imagem": "https://images.gog-statics.com/7f6033014fd2c8cd3bbb17b2ce6ec1f9e26213ab447ac01d58c9d055e753f6c3.png",
    "imagem_reserva": "https://images.gog-statics.com/af61f79cc515c721499662de991faf75e1838dff441e1e81a63703cb92000f74.jpg",
    "link": "https://www.gog.com/en/game/beyond_the_edge_of_owlsgard",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1249415623",
@@ -923,7 +1257,11 @@
    "imagem": "https://images.gog-statics.com/5e677786cd67ffc7205f246a66e3bbbd2318ea7741c61f197c6f1f0e3e167c92.png",
    "imagem_reserva": "https://images.gog-statics.com/d0e7a8affc8e0f2cfe98cc93c4239520785cee4506061ea9809fd84d7d7b51cd.jpg",
    "link": "https://www.gog.com/en/game/beyond_the_edge_of_owlsgard_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1986644574",
@@ -934,7 +1272,12 @@
    "imagem": "https://images.gog-statics.com/772ab02feb2bea32e935ecaa9c202b15e084142fe444ea474e16dca75140c904.png",
    "imagem_reserva": "https://images.gog-statics.com/bb627865ec4a2d23728f99f7d1913defa12be0b8808013d0ac6767ab3acaf4e9.jpg",
    "link": "https://www.gog.com/en/game/beyond_two_souls",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1111208428",
@@ -945,7 +1288,11 @@
    "imagem": "https://images.gog-statics.com/21ea45df7a589d7671a774a2748e1a0fed48dcc5b713c199b64638b539ace392.png",
    "imagem_reserva": "https://images.gog-statics.com/fdbfaf2539efd0881035a1131b18e3ee9c0e6a2d3a0c7b9db2d39e74be755550.jpg",
    "link": "https://www.gog.com/en/game/bioshock_2_remastered",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Terror"
+   ]
   },
   {
    "id": "1292687435",
@@ -956,7 +1303,11 @@
    "imagem": "https://images.gog-statics.com/ba0a38f70b0d7827e02f82a69e3ceaf5a86c5f9cc20adc67975e1aec6c24884c.png",
    "imagem_reserva": "https://images.gog-statics.com/ba9b03c1c6a93eceab8ec10c31d83cf2c5cea9024fdae1cf3ee48906cf51b839.jpg",
    "link": "https://www.gog.com/en/game/biped",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1159243973",
@@ -967,7 +1318,11 @@
    "imagem": "https://images.gog-statics.com/348b313ec0abef2b70f6a2c458fd75052362131aa806328fe58d9cb3f5987b78.png",
    "imagem_reserva": "https://images.gog-statics.com/6653142e0ea66b6ace6a6211ead0f8e8d2713ae6777ee82066f1f0741ce1d535.jpg",
    "link": "https://www.gog.com/en/game/black_future_88",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1207667233",
@@ -978,7 +1333,10 @@
    "imagem": "https://images.gog-statics.com/a1c21181e8ba9132b9ad5dc39e495e2777b2070d2cd8edb8b3b00657ecab42fc.png",
    "imagem_reserva": "https://images.gog-statics.com/28cb74c680edbfede436f5c1d80d0cc105cfade0b78cc1e96811155907aa48b3.jpg",
    "link": "https://www.gog.com/en/game/blackguards_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1207660493",
@@ -989,7 +1347,11 @@
    "imagem": "https://images.gog-statics.com/6f6ee6eb2aff2e15778aeefadd352cd19e860abe47a696c8cb9a9918bbb311b6.png",
    "imagem_reserva": "https://images.gog-statics.com/24cff82c2831f7d2479c566012b2ef16fc12e96600cca4741f090b1248ff6f63.jpg",
    "link": "https://www.gog.com/en/game/blackguards_special_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Estratégia"
+   ]
   },
   {
    "id": "1838054499",
@@ -1000,7 +1362,12 @@
    "imagem": "https://images.gog-statics.com/b64f18d43cd0e69aed931f94291ab5f03cc29f4919f6b95be62378f2ba1e93a2.png",
    "imagem_reserva": "https://images.gog-statics.com/981876c958205bba92938a62f6d9a500013f40360c557c0dc54eb755818cc445.jpg",
    "link": "https://www.gog.com/en/game/blackhole",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Plataforma",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "2068474256",
@@ -1011,7 +1378,11 @@
    "imagem": "https://images.gog-statics.com/9a314d0f1080d67b2171ddace631337f0a31af8601ef8dc63cb4184f6f9e81b7.png",
    "imagem_reserva": "https://images.gog-statics.com/0097d1bdee3e577520c12d740dcfb573e8ccabbe86a338bb307f5f8f5269e58d.jpg",
    "link": "https://www.gog.com/en/game/blasphemous",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1844816308",
@@ -1022,7 +1393,11 @@
    "imagem": "https://images.gog-statics.com/43d89a5216485481dc560a9d7380c799b12facee7d1ee0f8fc0ede6d7e686f18.png",
    "imagem_reserva": "https://images.gog-statics.com/d09adb695b446a14b4db9a64ae6326dbddac1225224eca951be3765996062c1f.jpg",
    "link": "https://www.gog.com/en/game/blasphemous_digital_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1855748232",
@@ -1033,7 +1408,11 @@
    "imagem": "https://images.gog-statics.com/68bb4f80bbf1123062106c5365b6c4401b643e6524ef41fe9ef12e08367a23c4.png",
    "imagem_reserva": "https://images.gog-statics.com/4fe560bdb09156732de8707872534524f55975a4b0886a8f817a57bd8d66c156.jpg",
    "link": "https://www.gog.com/en/game/blocky_farm",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Estratégia"
+   ]
   },
   {
    "id": "1207660453",
@@ -1044,7 +1423,12 @@
    "imagem": "https://images.gog-statics.com/181e97928b6636a4bb12c24a48ccce24c3b48a29cc39303d3e70e141f22e8001.png",
    "imagem_reserva": "https://images.gog-statics.com/e5d0617ffadbe6d72b77b20038977d2997b3df61c2999149545d60b49b824d7b.jpg",
    "link": "https://www.gog.com/en/game/bloodnet",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "RPG",
+    "Terror"
+   ]
   },
   {
    "id": "1525025499",
@@ -1055,7 +1439,11 @@
    "imagem": "https://images.gog-statics.com/446da885c09351f2415a401e50a47770ae3928b2b8162009a07f05d214635938.png",
    "imagem_reserva": "https://images.gog-statics.com/e8b3428993935259043430fe60c1cd56e41414a252d7b2565e40e43315c9db56.jpg",
    "link": "https://www.gog.com/en/game/bloodshed",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1078993438",
@@ -1066,7 +1454,10 @@
    "imagem": "https://images.gog-statics.com/434c3a3d7e48f694ba0d9b4306b194668f871fd27d5927e0487c505b5e5acc2b.png",
    "imagem_reserva": "https://images.gog-statics.com/dfb1b08dba215764c978d3c84afcd36dc06d1e234bc9422fde928a7afcde8402.jpg",
    "link": "https://www.gog.com/en/game/bonkies_bananas_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1221763948",
@@ -1077,7 +1468,11 @@
    "imagem": "https://images.gog-statics.com/ee4c7f00dbf6c5ec8f356f42842845e5ccb4cd687978b3cf9d0f3527e663f2f5.png",
    "imagem_reserva": "https://images.gog-statics.com/0185ab73f0aaab8468bc47eef609a6e6f48fc55b1a1cef817ae811df414cdba6.jpg",
    "link": "https://www.gog.com/en/game/bound_by_blades",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1455194922",
@@ -1088,7 +1483,11 @@
    "imagem": "https://images.gog-statics.com/415cc6938f3e0a0c38adf641bd3afd1f4890da0de08f56c80359d6e35ea415a6.png",
    "imagem_reserva": "https://images.gog-statics.com/c1e791b45ffc9f7db1032354f7a3e7802c95e2c093523b9d36cb54c0edcb4f37.jpg",
    "link": "https://www.gog.com/en/game/bounty_train",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Simulação"
+   ]
   },
   {
    "id": "1434036647",
@@ -1099,7 +1498,10 @@
    "imagem": "https://images.gog-statics.com/33a53a9f8ef54b09ee3f293af0d30ae45ce1e1e968215b976559333c496a38a9.png",
    "imagem_reserva": "https://images.gog-statics.com/08eadce637773b79b2bd8c7edd2d4e1a16e39f26b7377caa11b46a7293e8c3cc.jpg",
    "link": "https://www.gog.com/en/game/breach_clear_deadline",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1089398960",
@@ -1110,7 +1512,10 @@
    "imagem": "https://images.gog-statics.com/ea6ae0f79beb5c0c4a00122b0a419818a77b33ea276f5cb32c26ffbfb18960d3.png",
    "imagem_reserva": "https://images.gog-statics.com/da6ab0f0cbc445b9e68ea03953b23ce71e99ea8077851ccdc88c4f51e551fbd7.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1633252128",
@@ -1121,7 +1526,10 @@
    "imagem": "https://images.gog-statics.com/2dc4af5012df443cd89c80dcee3a099943ed3d993c55c1933835855f9a0fc924.png",
    "imagem_reserva": "https://images.gog-statics.com/3a08f6498eef97ae864458dfec10423b728d848ba35638d2da0f790ea2a05985.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor_medieval",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1751054287",
@@ -1132,7 +1540,10 @@
    "imagem": "https://images.gog-statics.com/a5e6c394b56db24c39ad9975bf2ff8c7aaef0f82182f1fdd4c7b3960fb050673.png",
    "imagem_reserva": "https://images.gog-statics.com/31cabf11f868b7fb7fa14df375f07ec6885585765f3f1f3203f4fae9c0a77419.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor_playground",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1942942943",
@@ -1143,7 +1554,10 @@
    "imagem": "https://images.gog-statics.com/de38c015ddce2e1b782d4669bb200eca18d196b4f12f510876221364b13cb6f5.png",
    "imagem_reserva": "https://images.gog-statics.com/f8e4091ba9644e98c1b34e4d6df315ce824ed9994b1efa7dd2decf9a99c69fdd.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor_portal",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1827432329",
@@ -1154,7 +1568,10 @@
    "imagem": "https://images.gog-statics.com/2b84cfd1e1fc01b85f9be1f2ca4cb567ea2aa95dd691c28257353d7fdf61d7be.png",
    "imagem_reserva": "https://images.gog-statics.com/5126798d7d981f019df42c167af278eb19c6ebb0159d2c5c82497f254c78bbaf.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor_stunts",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1381086285",
@@ -1165,7 +1582,10 @@
    "imagem": "https://images.gog-statics.com/c02edd112c7865200c69bc1a8c2e9af2a797fe467237e0a99f0203f2587d28ec.png",
    "imagem_reserva": "https://images.gog-statics.com/0b14a18541e308b0d5b124c6c40fb8fe7e311041e97b1fcc17a70119a25fe458.jpg",
    "link": "https://www.gog.com/en/game/bridge_constructor_the_walking_dead",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1633843667",
@@ -1176,7 +1596,10 @@
    "imagem": "https://images.gog-statics.com/fdd3c7304d20759ce236fa7c51998f285397779b25a05ea49a1fdb357a23dbf9.png",
    "imagem_reserva": "https://images.gog-statics.com/b7b0cb7f9f190e9c672cb6cbae9e48a8792e84fad372bb976c797a6ec9c989ad.jpg",
    "link": "https://www.gog.com/en/game/bus_driver_simulator",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1431942210",
@@ -1187,7 +1610,11 @@
    "imagem": "https://images.gog-statics.com/97e1ba60ad31dfb65475aa3794393596f573a531cf938868d337a0c556864a4a.png",
    "imagem_reserva": "https://images.gog-statics.com/caf84455625f8194e437e4d05a93a9e0a5f5790574058832a249f710b7051143.jpg",
    "link": "https://www.gog.com/en/game/call_of_cthulhu_shadow_of_the_comet",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1171767228",
@@ -1198,7 +1625,11 @@
    "imagem": "https://images.gog-statics.com/fd39a1a5fff0f5f7cbe7aff6719ff3e0354a81d1a22be50b97c3d0b35c20fd4c.png",
    "imagem_reserva": "https://images.gog-statics.com/fca64ecdfad4dceb2619cad3c9954dfec0b48c366071af6ad461de7eda3bdc5f.jpg",
    "link": "https://www.gog.com/en/game/cardaclysm_shards_of_the_four",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Estratégia"
+   ]
   },
   {
    "id": "1438597128",
@@ -1209,7 +1640,10 @@
    "imagem": "https://images.gog-statics.com/79f57eff5e791f2d5f9418939098956ed2d2ea87d9e468b6a68193c3e708c7e8.png",
    "imagem_reserva": "https://images.gog-statics.com/8b1bc2dc324f5d735160f2d99f825f840c3871e5e83fc5e731e71b3f583ad37f.jpg",
    "link": "https://www.gog.com/en/game/celestian_tales_old_north",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1875180273",
@@ -1220,7 +1654,10 @@
    "imagem": "https://images.gog-statics.com/36b456ec73307c557720f2d4bdfb5707119a76350e9f041b8ec3555c9372576a.png",
    "imagem_reserva": "https://images.gog-statics.com/99ee389a3bd7aa22d32da28db7b014fca37a426e4c8e0913d885dc60e11fc2d0.jpg",
    "link": "https://www.gog.com/en/game/celestian_tales_realms_beyond",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1207665363",
@@ -1231,7 +1668,11 @@
    "imagem": "https://images.gog-statics.com/223872b004513b80559fbd36b5d19829e399da7cedc20cfb844b283ee62637e6.png",
    "imagem_reserva": "https://images.gog-statics.com/c1d7e79b67fe7ed28d4684f632879a6583c51480082e365c751bf60fb209a095.jpg",
    "link": "https://www.gog.com/en/game/challenge_of_the_five_realms",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1986080547",
@@ -1242,7 +1683,11 @@
    "imagem": "https://images.gog-statics.com/613e93809a2d43e5f6602c696cc14bf4478e9b05bc0b2b63e9feba9c277b14ab.png",
    "imagem_reserva": "https://images.gog-statics.com/5db2adbc8a101b339b19fef9afc0d972a5874961e664a01e7288f86a11ea529d.jpg",
    "link": "https://www.gog.com/en/game/chorus",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1207658955",
@@ -1253,7 +1698,10 @@
    "imagem": "https://images.gog-statics.com/bb1ede9901fa547d48d31f9ce6fdd347d4c597b3f8a496b412190ae2e2a357fb.png",
    "imagem_reserva": "https://images.gog-statics.com/a038d28c8e7bd310be3a533be375a2b148b270b2b249e8c1dc9413d2b7ff89eb.jpg",
    "link": "https://www.gog.com/en/game/chris_sawyers_locomotion",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1381645607",
@@ -1264,7 +1712,11 @@
    "imagem": "https://images.gog-statics.com/67c4b067e17020c4efcbd1831551212308a931eeea7a254d21908d9e60a62175.png",
    "imagem_reserva": "https://images.gog-statics.com/3236f741c27b5e48c038b235dc84a37448c177739ce71a4f7219ce60ac203764.jpg",
    "link": "https://www.gog.com/en/game/clash_artifacts_of_chaos",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1648721368",
@@ -1275,7 +1727,11 @@
    "imagem": "https://images.gog-statics.com/995b28a21d379d0533639f0ee896e9cb00dceebdc16916b2e232caaf7729f70d.png",
    "imagem_reserva": "https://images.gog-statics.com/1a42a17d4df33232c84158ea2e36aa0d4ee400c15f3cb1e7755f3e179e680fe8.jpg",
    "link": "https://www.gog.com/en/game/clash_artifacts_of_chaos_zeno_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1575455721",
@@ -1286,7 +1742,11 @@
    "imagem": "https://images.gog-statics.com/3f740df7f9b3279354ab01b49ced651b4ab9e106de21690c21a76fa76100791b.png",
    "imagem_reserva": "https://images.gog-statics.com/1ac080e82650f5301e4d9c26770a5ce9371e7aae28841de2e59c709361b78dc4.jpg",
    "link": "https://www.gog.com/en/game/clid_the_snail",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1467923822",
@@ -1297,7 +1757,12 @@
    "imagem": "https://images.gog-statics.com/72932f8ae234a3886a7d0b43bdd9c50c589a31f21b673dbcc2561d7615246e18.png",
    "imagem_reserva": "https://images.gog-statics.com/003643398dffaf0ac88473268fda2cfc91c7f44fbeb32ced8ed5b335a6131acf.jpg",
    "link": "https://www.gog.com/en/game/clunky_hero",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Plataforma"
+   ]
   },
   {
    "id": "1964712512",
@@ -1308,7 +1773,11 @@
    "imagem": "https://images.gog-statics.com/2ca3eefe6637f4b90d037ac3a7587a2272bd3804854a161c8d24d3f46d308140.png",
    "imagem_reserva": "https://images.gog-statics.com/cb05ce2f1bd6255d5e0d8a6857af119ad97af3e94c495605f5ca9e98699c1a12.jpg",
    "link": "https://www.gog.com/en/game/colt_canyon",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1262346048",
@@ -1319,7 +1788,10 @@
    "imagem": "https://images.gog-statics.com/3a8ef4d20e41db5b6a84d8bcaa645aa8545b314a928ca70af29d116fcc69834a.png",
    "imagem_reserva": "https://images.gog-statics.com/d8824fb45e48fab6e351e66eeb887e16850165d01f40c889188d8014bcbc212f.jpg",
    "link": "https://www.gog.com/en/game/company_of_crime",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1677559564",
@@ -1330,7 +1802,11 @@
    "imagem": "https://images.gog-statics.com/fc5b76246495aa5079e1b0972e4f46609935c83c5a4f0ddea2203bdbd94955f6.png",
    "imagem_reserva": "https://images.gog-statics.com/f7af42a4c12b36477b7d310fe843adc1260d303803a2bcb2801e3af0616eaa84.jpg",
    "link": "https://www.gog.com/en/game/creatura",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Simulação"
+   ]
   },
   {
    "id": "1390367146",
@@ -1341,7 +1817,10 @@
    "imagem": "https://images.gog-statics.com/1413fc38edde11a7f6c13e6126409b1151f477c6349d530ee3497ef861cdeb4f.png",
    "imagem_reserva": "https://images.gog-statics.com/313cd3da127b6b5b8d6cae4072629b088d7435ab5713ae328c73cb6f4e0ea938.jpg",
    "link": "https://www.gog.com/en/game/crime_oclock",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1716459349",
@@ -1352,7 +1831,10 @@
    "imagem": "https://images.gog-statics.com/2690f2d3be899adc06d99bf0b93662088487b834405881cbb19977224a127082.png",
    "imagem_reserva": "https://images.gog-statics.com/d9e1a518269768e9d222b24c9f7cde286b0684b1d5dd222fb17ea7aa0b452252.jpg",
    "link": "https://www.gog.com/en/game/criminal_expert",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1623867313",
@@ -1363,7 +1845,11 @@
    "imagem": "https://images.gog-statics.com/02e945471692ff2c05902fd561152f8c3ee5e9f36fa19196b7fa4bdb362f0fa0.png",
    "imagem_reserva": "https://images.gog-statics.com/f0171c79dd410786095060a28a7c70ce12371e5a6d361187c6f942eb249e87be.jpg",
    "link": "https://www.gog.com/en/game/cris_tales",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1220700109",
@@ -1374,7 +1860,11 @@
    "imagem": "https://images.gog-statics.com/1c4b70265066ef12aa6362b8a68249797b747c0899e68e3ec098ab93224394d6.png",
    "imagem_reserva": "https://images.gog-statics.com/3f590b1f6b3067add71aefc43389a3fb2ac426384e3c5653ac0769154171db3f.jpg",
    "link": "https://www.gog.com/en/game/cris_tales_original_soundtrack_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1985820356",
@@ -1385,7 +1875,10 @@
    "imagem": "https://images.gog-statics.com/9e52338f583effb2e443224400cbca2cf9823d31ba2f1015042c2dab0cc15ea0.png",
    "imagem_reserva": "https://images.gog-statics.com/f8c7b2ffbe4f85260b6e20bc7227731788042b17ba7c94409083416061404c94.jpg",
    "link": "https://www.gog.com/en/game/crusade_in_europe",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1432297044",
@@ -1396,7 +1889,10 @@
    "imagem": "https://images.gog-statics.com/d7db9becbad8a234b1676ab3f705ea4479b58cbd63c791786d0206e33fb8be00.png",
    "imagem_reserva": "https://images.gog-statics.com/23c40d0904bf7f930aed74aeae99c3721ba2bd902a8a6871a8cf8458a7ad12a0.jpg",
    "link": "https://www.gog.com/en/game/crypt_of_the_necrodancer",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1760883023",
@@ -1407,7 +1903,12 @@
    "imagem": "https://images.gog-statics.com/4d5363efb060d250f363df67d33829c7532a72406e3a41757156412396908b61.png",
    "imagem_reserva": "https://images.gog-statics.com/3dfb45043b2bcc8112af2dbd4cba74a31ec47b6e78b4cde2049171567965ea33.jpg",
    "link": "https://www.gog.com/en/game/crystal_crisis",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Luta",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1453128328",
@@ -1418,7 +1919,11 @@
    "imagem": "https://images.gog-statics.com/e6244220f42eda46f49ac838d4c03306962f38e0a6f252e7c1ae57d096771a54.png",
    "imagem_reserva": "https://images.gog-statics.com/660e7e019cf2a788a0592e740fadf7fd9e1cbef3fc76721c1ed0767f6dfe11ff.jpg",
    "link": "https://www.gog.com/en/game/curious_expedition_the",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura"
+   ]
   },
   {
    "id": "1930721905",
@@ -1429,7 +1934,11 @@
    "imagem": "https://images.gog-statics.com/40c7aa91b69bdf87d8e8d1dcdb8151db0302e67f1d63e9fc3409bc0acf12eb35.png",
    "imagem_reserva": "https://images.gog-statics.com/3baac71fa3ddcd10612df633f461f26fd45b528791bc0bc12ae594877f2a0d64.jpg",
    "link": "https://www.gog.com/en/game/cursed_to_golf",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Esporte"
+   ]
   },
   {
    "id": "1396468236",
@@ -1440,7 +1949,11 @@
    "imagem": "https://images.gog-statics.com/7867f8ef20b3fc07e75898f46dc8fc2f7f965fa289e654ea3d7966004aae3501.png",
    "imagem_reserva": "https://images.gog-statics.com/675602e26db574251bc1d23d997eb62735c066c0fd80ac80cde60ab3be792ba0.jpg",
    "link": "https://www.gog.com/en/game/dark_future_blood_red_states",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1578751181",
@@ -1451,7 +1964,11 @@
    "imagem": "https://images.gog-statics.com/0241303ec5fa8ffc7b7defa8c40b70e0d1a0a3f12fb145f617dcd74014c9f6c3.png",
    "imagem_reserva": "https://images.gog-statics.com/384aff078a42f45c5beaccb051dde51d2b1ab5ed50390282abc1259faaec6899.jpg",
    "link": "https://www.gog.com/en/game/darkwood",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1429174145",
@@ -1462,7 +1979,10 @@
    "imagem": "https://images.gog-statics.com/e929cefd96ac19a530e3aa34dfa148999006e212f220b518744205f9d3d9b1a6.png",
    "imagem_reserva": "https://images.gog-statics.com/f05a440b2ef0e178d0243e45bd0f7240d7168c4241944c9376e00629e2af923d.jpg",
    "link": "https://www.gog.com/en/game/dead_age",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1979865595",
@@ -1473,7 +1993,11 @@
    "imagem": "https://images.gog-statics.com/11df9d69f6815d8fdd74ab99f316ea31a3c9cb86e7d564eee661db1ce9a591e1.png",
    "imagem_reserva": "https://images.gog-statics.com/598e417b19d737ce12af0e2c5136cd420d502d760d3cceac7d2cb71afb4e37c9.jpg",
    "link": "https://www.gog.com/en/game/dead_age_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Terror"
+   ]
   },
   {
    "id": "1863227987",
@@ -1484,7 +2008,10 @@
    "imagem": "https://images.gog-statics.com/a75b75eb8193ab698fe78919298cd5397ebe56899f9e21e100cdde8cb31fb042.png",
    "imagem_reserva": "https://images.gog-statics.com/b3f4d8efa7abf41ea2a71bfb79900c242c0b4d372bfd5cdde3bef3e42f10b9f7.jpg",
    "link": "https://www.gog.com/en/game/dead_in_bermuda",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1990781940",
@@ -1495,7 +2022,11 @@
    "imagem": "https://images.gog-statics.com/38b59bed6594aad09d09cd135c44fda6c9a008dba6531a88889e096c6a8cc36d.png",
    "imagem_reserva": "https://images.gog-statics.com/3ceb2c52819ce058068e6d5ac53d39a2c169a56e2a5e7a38b078f8cd021356ca.jpg",
    "link": "https://www.gog.com/en/game/dead_in_vinland",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Aventura"
+   ]
   },
   {
    "id": "1427188253",
@@ -1506,7 +2037,11 @@
    "imagem": "https://images.gog-statics.com/e67a221d13978d708fef3742c086d4c8144de8ba4bb767d7dfb479dd78a6725e.png",
    "imagem_reserva": "https://images.gog-statics.com/725ef884744fa92824adb5bfb1e8b524e96290fd9155096d58e71f1517c72f6e.jpg",
    "link": "https://www.gog.com/en/game/dead_synchronicity_tomorrow_comes_today",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1207660543",
@@ -1517,7 +2052,10 @@
    "imagem": "https://images.gog-statics.com/5f5eba4ea3c26f48474f112c9a349b60084c9a5e07855db964b8fb2be317058c.png",
    "imagem_reserva": "https://images.gog-statics.com/4148a171d238e36bc56b560742fcef7488726fa7a5dd1ac0c6dbcf0e7b1b03e3.jpg",
    "link": "https://www.gog.com/en/game/deadlock_2_shrine_wars",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1207660533",
@@ -1528,7 +2066,10 @@
    "imagem": "https://images.gog-statics.com/f04369b9e61a31d6f05691c07c0a8e686778ec309cb08d755436dcfe97781d48.png",
    "imagem_reserva": "https://images.gog-statics.com/560961b6621380a30311d798610ea3e80b88986ef82ce93416a14ee86630d3ba.jpg",
    "link": "https://www.gog.com/en/game/deadlock_planetary_conquest",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1438167237",
@@ -1539,7 +2080,11 @@
    "imagem": "https://images.gog-statics.com/704828a1b84793c9479054d5bae0c29669adc57be7f5637c59d0d4d6a7487589.png",
    "imagem_reserva": "https://images.gog-statics.com/f055ad22dbdca2cb613b576e4eac3f280189afa6cc3085006d5f221639aad90d.jpg",
    "link": "https://www.gog.com/en/game/deathtrap",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Ação"
+   ]
   },
   {
    "id": "1207659103",
@@ -1550,7 +2095,10 @@
    "imagem": "https://images.gog-statics.com/55bad7c5bb1a9bdfb34e9ae97e13e674f7d1756ded14370e69a8ebfb561837d7.png",
    "imagem_reserva": "https://images.gog-statics.com/77bb25a8831c558ff6e3e9958918a1e803536e934c07d4dd7362d95174a6f4a3.jpg",
    "link": "https://www.gog.com/en/game/deponia",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1207659124",
@@ -1561,7 +2109,10 @@
    "imagem": "https://images.gog-statics.com/1116e5b988a9f7e566858f0e2cbcc25e11b4c924f0658594a9ae05cb0ce1521d.png",
    "imagem_reserva": "https://images.gog-statics.com/b1967f9ce9859ab12a4e6b9973f1b203ee8045f84644252fd7984e1bd98f1763.jpg",
    "link": "https://www.gog.com/en/game/deponia_2_chaos_on_deponia",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1207660233",
@@ -1572,7 +2123,10 @@
    "imagem": "https://images.gog-statics.com/a44f8e592f5b9d8dcb77e7c48eb15533eaa8b1d550af328f9075dd999f62c06e.png",
    "imagem_reserva": "https://images.gog-statics.com/734860a9b2af7aca120c2bd8599794726c50a35fe1e177c8b1adf0998be4aac5.jpg",
    "link": "https://www.gog.com/en/game/goodbye_deponia",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1439969610",
@@ -1583,7 +2137,10 @@
    "imagem": "https://images.gog-statics.com/0227764b25d04eab1b8d6f63f89c7abdab3adc8357405693e5af1e973b2e4716.png",
    "imagem_reserva": "https://images.gog-statics.com/f7f511083872af9b6b2000ac8392d9839c983e5cde653c5b12495651e1a6e536.jpg",
    "link": "https://www.gog.com/en/game/deponia_doomsday",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1371948460",
@@ -1594,7 +2151,10 @@
    "imagem": "https://images.gog-statics.com/51b1388d23f47c117ff92f16f2a1592d2b07c0eee7dd0a5f9a9f99af3e04d7c5.png",
    "imagem_reserva": "https://images.gog-statics.com/327923c7b4a923f14b687bdf80fcbf8de818d1418ced0bb23ce53d1f96fc0735.jpg",
    "link": "https://www.gog.com/en/game/deponia_full_scrap_collection",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1276899051",
@@ -1605,7 +2165,11 @@
    "imagem": "https://images.gog-statics.com/886658e7e78587ad66b4dc4902aac9adf3763a63826a91c4c1354580bb668540.png",
    "imagem_reserva": "https://images.gog-statics.com/64ca82be10557ec446d33d5e227829aae4c607e30a67eab0e6a30755870e4ec2.jpg",
    "link": "https://www.gog.com/en/game/diluvion",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1928154062",
@@ -1616,7 +2180,10 @@
    "imagem": "https://images.gog-statics.com/a22091039abb3d114f81915a55ac551500de4f6f5d0a1a34a6fbf8b876fa2987.png",
    "imagem_reserva": "https://images.gog-statics.com/8c338063d8c3d2411c63c6f3cfdeabc2cf08b86597e499234479c488492c26db.jpg",
    "link": "https://www.gog.com/en/game/distant_worlds_universe",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1484448851",
@@ -1627,7 +2194,12 @@
    "imagem": "https://images.gog-statics.com/960314181c628e51ab621dce0ae3a229915820322dcdcb280aa2528c76bf4650.png",
    "imagem_reserva": "https://images.gog-statics.com/ee588a9fe0e4fefaaa43dffa610c984d6bd06bdc34efe381217141c2b0ff5dc1.jpg",
    "link": "https://www.gog.com/en/game/distrust",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1207659105",
@@ -1638,7 +2210,10 @@
    "imagem": "https://images.gog-statics.com/9002921c8dbe2d727793f78e2f483a953c252b87ace018f0ae44f508f8b50c10.png",
    "imagem_reserva": "https://images.gog-statics.com/a7cf422a8e21e5d962a0aa57e180bf18bf49c5e0485ada69c9b9cc8383d29b62.jpg",
    "link": "https://www.gog.com/en/game/divinity_2_developers_cut",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1207659263",
@@ -1649,7 +2224,11 @@
    "imagem": "https://images.gog-statics.com/5c9650a8455f6dcb2bc9c84d79c017e82a307b377a868a453b259093474287dc.png",
    "imagem_reserva": "https://images.gog-statics.com/0e37e81256a50f5472a93dfc6cfa4ba8fd6d7f48e43ac0805bfaece6ee5c2654.jpg",
    "link": "https://www.gog.com/en/game/divinity_dragon_commander",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "RPG"
+   ]
   },
   {
    "id": "1207659202",
@@ -1660,7 +2239,11 @@
    "imagem": "https://images.gog-statics.com/d4194b4f09d9be2ecca70f269cae9837a2c973b16a090e4cac615ecedd2334fa.png",
    "imagem_reserva": "https://images.gog-statics.com/8221989474385214d7ba38854c17526bb06c94c0449b4cff4dac1697533d0349.jpg",
    "link": "https://www.gog.com/en/game/divinity_dragon_commander_imperial_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "RPG"
+   ]
   },
   {
    "id": "1902697614",
@@ -1671,7 +2254,11 @@
    "imagem": "https://images.gog-statics.com/cb98c1b8cd4f0bdcc6f5188d1d06accd5beae585804ed10389c37d9572123fb5.png",
    "imagem_reserva": "https://images.gog-statics.com/72da2dfa19083f1a6db25d6fab125427d7d8a09b38e2a4c51d25a7d686a79157.jpg",
    "link": "https://www.gog.com/en/game/dofamine",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1313679424",
@@ -1682,7 +2269,10 @@
    "imagem": "https://images.gog-statics.com/70411763d7f3b9755f29fa9fdcf7b09366018e77e05efb2232edaf55db41d3a7.png",
    "imagem_reserva": "https://images.gog-statics.com/eecdb9f86ef5e1c41ebb9d3796a93a730d5b2bf7b211b39f09d5c477f1b10fae.jpg",
    "link": "https://www.gog.com/en/game/dogfight_80_years_of_aerial_warfare",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1635627436",
@@ -1693,7 +2283,10 @@
    "imagem": "https://images.gog-statics.com/319a7698ed8003c0d1bf6fba09f2c70028c36b8ec58d964a17996010deae5a0b.png",
    "imagem_reserva": "https://images.gog-statics.com/178a907b5f2b13b1b7d64fa418179dc4882e262b3225253c48173a8198dc5705.jpg",
    "link": "https://www.gog.com/en/game/dome_keeper",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1934962728",
@@ -1704,7 +2297,11 @@
    "imagem": "https://images.gog-statics.com/f66a7192cfaf9537ffa2a115e43e33d80c640e174a8258b6fb4fe81962398a97.png",
    "imagem_reserva": "https://images.gog-statics.com/f553ccb8f3e11d6359b1b59d2a3fd76d2cc85a1d3fbe91553ccf50f780ac2aff.jpg",
    "link": "https://www.gog.com/en/game/down_in_bermuda",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1561985671",
@@ -1715,7 +2312,12 @@
    "imagem": "https://images.gog-statics.com/a0a0eb9428885f9dc1b0c26e2cfa5b8e0c7be0d289a047ca026f939732416f92.png",
    "imagem_reserva": "https://images.gog-statics.com/d66592082f66ca0f133171cdba2c7b8fd986d8316a9b5e255982f2356d26e0ff.jpg",
    "link": "https://www.gog.com/en/game/dr_fetus_mean_meat_machine",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Plataforma",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1714446439",
@@ -1726,7 +2328,11 @@
    "imagem": "https://images.gog-statics.com/867b38057ea61daadc9bfea7fcbca37c7c0a65fae85d807fbeae8b726a3e20e6.png",
    "imagem_reserva": "https://images.gog-statics.com/7d42e19c3834f3b027459c57f588180cb8ffb6cfbe648b3fdab3ba6067596b18.jpg",
    "link": "https://www.gog.com/en/game/dracula_origin",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1396287570",
@@ -1737,7 +2343,11 @@
    "imagem": "https://images.gog-statics.com/9a3bbd5168910c52d8c593216c360151056414aeb21a5dc8354303067de9e97c.png",
    "imagem_reserva": "https://images.gog-statics.com/84cdda6e9c33e9b28a17e68d40bfec725c09301520df7e1a21d10da1c92ae713.jpg",
    "link": "https://www.gog.com/en/game/dracula_love_kills",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Terror"
+   ]
   },
   {
    "id": "1207660223",
@@ -1748,7 +2358,10 @@
    "imagem": "https://images.gog-statics.com/71d6c1ef01450270b8c00436fc59a93ce595237bec419bbf81cd0aebbbc75824.png",
    "imagem_reserva": "https://images.gog-statics.com/7bab9d45fb50197390d85182f8054f48f48422f02e7f6aa8addde7ef10580834.jpg",
    "link": "https://www.gog.com/en/game/dragon_lore_the_legend_begins",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "2079740806",
@@ -1759,7 +2372,11 @@
    "imagem": "https://images.gog-statics.com/74a376e858f7cd9413e6306817db2b4865b26d96405e7c23770cc2718e0fd35d.png",
    "imagem_reserva": "https://images.gog-statics.com/93774ad38e92abedd8ba13fa4abcd36dff0d35e6d7826b8d19c6c89580c8df04.jpg",
    "link": "https://www.gog.com/en/game/dragonview",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG"
+   ]
   },
   {
    "id": "1083434718",
@@ -1770,7 +2387,11 @@
    "imagem": "https://images.gog-statics.com/7ffa81aebf334761f74b46c36bc2b35175bf12da7c6de1dc67f4901e4e7e8d64.png",
    "imagem_reserva": "https://images.gog-statics.com/2af917e123d22517598ca986e3efd62b6b38ed66400e7264663d3da35f14e40d.jpg",
    "link": "https://www.gog.com/en/game/drakkhen",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1441869560",
@@ -1781,7 +2402,11 @@
    "imagem": "https://images.gog-statics.com/146f4238388fa4b833156f8621a43c8c0350c3b1f589e83bcef98ff952c1ceff.png",
    "imagem_reserva": "https://images.gog-statics.com/b7d9774595d4526d22b424aa8cd44daaa16bb556797051018896dd87377a602a.jpg",
    "link": "https://www.gog.com/en/game/dropsy",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1203924233",
@@ -1792,7 +2417,10 @@
    "imagem": "https://images.gog-statics.com/6f1e79125b0525eed2f4069dad1e311b90442836542a3e12b3bcf92030c99bd5.png",
    "imagem_reserva": "https://images.gog-statics.com/fd58f26ebd16405dd5cbd8885ecf173d7a9b77d793308b5f888dc062eb8019df.jpg",
    "link": "https://www.gog.com/en/game/drug_dealer_simulator",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1111609338",
@@ -1803,7 +2431,10 @@
    "imagem": "https://images.gog-statics.com/865dee89ad83f57c7df1e3f79a909d8ad96e8e48d0cef3b7bd22e20a8fdc54d2.png",
    "imagem_reserva": "https://images.gog-statics.com/93c71705bf2b24101cb55998af7ad873bfb416eabfa97b61e98c804e49aaacc1.jpg",
    "link": "https://www.gog.com/en/game/dude_where_is_my_beer",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1269391519",
@@ -1814,7 +2445,10 @@
    "imagem": "https://images.gog-statics.com/865dee89ad83f57c7df1e3f79a909d8ad96e8e48d0cef3b7bd22e20a8fdc54d2.png",
    "imagem_reserva": "https://images.gog-statics.com/93c71705bf2b24101cb55998af7ad873bfb416eabfa97b61e98c804e49aaacc1.jpg",
    "link": "https://www.gog.com/en/game/dude_where_is_my_beer_fan_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1135575116",
@@ -1825,7 +2459,11 @@
    "imagem": "https://images.gog-statics.com/eaf3a1fdb7735fec4d3c418de0881778cb02e1a3d9d9e92e6a396febba4bb393.png",
    "imagem_reserva": "https://images.gog-statics.com/f9c6ca859c2acd792637e323f84093cd7a7920b64638b7e3b025379d7197305b.jpg",
    "link": "https://www.gog.com/en/game/dustborn",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1787219975",
@@ -1836,7 +2474,11 @@
    "imagem": "https://images.gog-statics.com/9b153de7597f5197994fd30cc8633d8750d553b8cceac9620e1605c67152184a.png",
    "imagem_reserva": "https://images.gog-statics.com/468f1c47fea95373f44296125ffa812c7951ab2d0818dddc613c164f6df80658.jpg",
    "link": "https://www.gog.com/en/game/dustborn_the_vision_tour_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1468161839",
@@ -1847,7 +2489,10 @@
    "imagem": "https://images.gog-statics.com/9d21d31a1f5bafe1a0ef56bf93adb328355d40e78d9ff9193e5a2d8ad0d940da.png",
    "imagem_reserva": "https://images.gog-statics.com/13f227740695562fed56ac99c31812f7a3e9ac5f60a041b88ff5007c97983b8b.jpg",
    "link": "https://www.gog.com/en/game/edge_of_eternity",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1325467411",
@@ -1858,7 +2503,10 @@
    "imagem": "https://images.gog-statics.com/5fe0759affcc3183a1b16393f557eaef917c520f78a6bb090ee6d7ed9590af21.png",
    "imagem_reserva": "https://images.gog-statics.com/1410ac17087792ab7590faeabfabc90cfa2872937ac2e68880555dfced8b15c6.jpg",
    "link": "https://www.gog.com/en/game/edge_of_eternity_digital_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1207664343",
@@ -1869,7 +2517,11 @@
    "imagem": "https://images.gog-statics.com/947291385c4cdb2130772881ed2d768103183b6b0d24e9b249b4be5a4eeec791.png",
    "imagem_reserva": "https://images.gog-statics.com/33f9fabeef49e8b9d7cf3706bb06acbeeb91bac901fbb317a94d6b186128458d.jpg",
    "link": "https://www.gog.com/en/game/edna_harvey_harveys_new_eyes",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1706173745",
@@ -1880,7 +2532,10 @@
    "imagem": "https://images.gog-statics.com/b51e7c92a820535707b69c226ddb9b9fef707f09a4c4f0db3d129aafe5331c45.png",
    "imagem_reserva": "https://images.gog-statics.com/328fe48bd544866197a97f1dc19c9a913c1378c4feaf86231aafa80f3fe4dc1e.jpg",
    "link": "https://www.gog.com/en/game/edna_harvey_the_breakout_anniversary_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1112497208",
@@ -1891,7 +2546,10 @@
    "imagem": "https://images.gog-statics.com/6ec1e0b4a1124ce462589014743f042849e0366712fcaec0814f7b0b45d9f735.png",
    "imagem_reserva": "https://images.gog-statics.com/250be798cae3913a5b7346d26dfd3d5256e42dcb21d57c85de21072c57555e5f.jpg",
    "link": "https://www.gog.com/en/game/eldest_souls",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1427876514",
@@ -1902,7 +2560,11 @@
    "imagem": "https://images.gog-statics.com/7c72026168240e79c05f89dc9b7346fc78827d7eb5431ae8c857bbbb7e6fb8f6.png",
    "imagem_reserva": "https://images.gog-statics.com/028b7561f0bfe65179e63e1f8a4aa36150bee4ffc55b92d167907ff8d9cf56c6.jpg",
    "link": "https://www.gog.com/en/game/elminage_gothic",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Ação"
+   ]
   },
   {
    "id": "1455891732",
@@ -1913,7 +2575,10 @@
    "imagem": "https://images.gog-statics.com/82f64f3f45fbccfa805aa50306b964ffcdb662602c3b8980d9ad2a73e53ffbac.png",
    "imagem_reserva": "https://images.gog-statics.com/a3bab2ae625ef9d1df9f366f40a1ea624b2cbacf16dd75f2b9e9b5219a3677e4.jpg",
    "link": "https://www.gog.com/en/game/elven_legacy_collection",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1903635931",
@@ -1924,7 +2589,10 @@
    "imagem": "https://images.gog-statics.com/d8220c93177f3d7f54aadf0c4f832c47ec125490ccdcf27071f603a5325d7b2b.png",
    "imagem_reserva": "https://images.gog-statics.com/4bc040a833f8ddcd21a229191e3913c5a627d003d9233aa94a844d1ca26be853.jpg",
    "link": "https://www.gog.com/en/game/encodya",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1999771084",
@@ -1935,7 +2603,10 @@
    "imagem": "https://images.gog-statics.com/950f9195f30a0337072cbd9b8e1005bc74b48f982b19d4a5de345a3c8b2ab952.png",
    "imagem_reserva": "https://images.gog-statics.com/b65a62abb2ca07a0bc0155e87e9944b5d19b6159f6931a592e26ffe63d0eac14.jpg",
    "link": "https://www.gog.com/en/game/encodya_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "1504984627",
@@ -1946,7 +2617,13 @@
    "imagem": "https://images.gog-statics.com/c8b2d97b506c60befbdab6a71d649b3b702b82431f595f84528de75c2117608f.png",
    "imagem_reserva": "https://images.gog-statics.com/2e88c6e03182d15ed994d8ff9a9672c2bc96b57cfc25445453d5353c8e7864e6.jpg",
    "link": "https://www.gog.com/en/game/escape_from_naraka",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Plataforma",
+    "Terror"
+   ]
   },
   {
    "id": "1513949567",
@@ -1957,7 +2634,11 @@
    "imagem": "https://images.gog-statics.com/e5aa16043bc1434164e51299695d6802909228943005f7c331bbe746db1845ac.png",
    "imagem_reserva": "https://images.gog-statics.com/a9d4d69c5c5d17016442e90646a8030735601cae109a0fe77351a44782816db1.jpg",
    "link": "https://www.gog.com/en/game/everspace",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Simulação"
+   ]
   },
   {
    "id": "1861375617",
@@ -1968,7 +2649,11 @@
    "imagem": "https://images.gog-statics.com/8716fa6109157366bad16852c41769dd1b11d69bf66c54b70c55aa6934b84295.png",
    "imagem_reserva": "https://images.gog-statics.com/c1e1426f086c1e7584904b0692f994d540391556b92a86437db1eca91f627719.jpg",
    "link": "https://www.gog.com/en/game/f19_stealth_fighter",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Ação"
+   ]
   },
   {
    "id": "1103453760",
@@ -1979,7 +2664,12 @@
    "imagem": "https://images.gog-statics.com/723c64fd4e602cb01d0a8f4f938c830d6857b47d5633460c74b41a9aad417b0f.png",
    "imagem_reserva": "https://images.gog-statics.com/1ea7bf9c0be55e4c44544182963eead797976255eaebde7deea66c62bff90c81.jpg",
    "link": "https://www.gog.com/en/game/fahrenheit_indigo_prophecy_remastered",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "RPG",
+    "Terror"
+   ]
   },
   {
    "id": "1956203012",
@@ -1990,7 +2680,12 @@
    "imagem": "https://images.gog-statics.com/23c4c1e66220b42172f8e2a13cb59fc0fd5d54a4053cf2f0a61b1de10f00936d.png",
    "imagem_reserva": "https://images.gog-statics.com/5712c424fdd37705cb3cff4922ce08ecc5f89705f5af5e48487e37e7917223dc.jpg",
    "link": "https://www.gog.com/en/game/fall_of_porcupine",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Plataforma",
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1736537203",
@@ -2001,7 +2696,11 @@
    "imagem": "https://images.gog-statics.com/d27152e79189024693bf67cc04995d80e1a2cad7a6ae232ae285a1b47a1fd815.png",
    "imagem_reserva": "https://images.gog-statics.com/f52b36a34180016c64522f6378658d3dbd13247e5bdf9b8778a22fe43e3a014b.jpg",
    "link": "https://www.gog.com/en/game/far_lone_sails",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "2077208216",
@@ -2012,7 +2711,11 @@
    "imagem": "https://images.gog-statics.com/bc1f689a56001790db74a37772b8e6c0b5989fa9696977f561f0f1722352b279.png",
    "imagem_reserva": "https://images.gog-statics.com/b5c75e528826b34a54446c81e9a33f3128b6420cb455a1cb3afe3c9a07cee702.jpg",
    "link": "https://www.gog.com/en/game/faraday_protocol",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1097098068",
@@ -2023,7 +2726,11 @@
    "imagem": "https://images.gog-statics.com/f2e12be9126fc74b89803880dc005c1e1fb4d7ec20c0745a875c8ec8b5115ea7.png",
    "imagem_reserva": "https://images.gog-statics.com/d68f262ead3c1db6bb953bad64eb8a17531392b79a11313f9370fb2f5a637e1e.jpg",
    "link": "https://www.gog.com/en/game/fear_effect_sedna",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1818276569",
@@ -2034,7 +2741,11 @@
    "imagem": "https://images.gog-statics.com/6b13f596bc1ef1aaa5a35570b02fbae19087950733b8a3d511a2e2ae05474253.png",
    "imagem_reserva": "https://images.gog-statics.com/a48eb420c1211d213b8f71349eebcd70374e4602ed6d7c25e617aa2be84c7fbb.jpg",
    "link": "https://www.gog.com/en/game/fear_effect_sedna_collectors_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Ação"
+   ]
   },
   {
    "id": "1826047914",
@@ -2045,7 +2756,11 @@
    "imagem": "https://images.gog-statics.com/7b784b762b59c7382c8a2f0e94641b841a32cb74b7868b5390f605849f68b701.png",
    "imagem_reserva": "https://images.gog-statics.com/854851b807a7563d6ff519618fb575855e64c0bcee26a23333eb38d97db3da1d.jpg",
    "link": "https://www.gog.com/en/game/felix_the_reaper",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "1881585255",
@@ -2056,7 +2771,10 @@
    "imagem": "https://images.gog-statics.com/ab46cc9c6b195a72788a4b32d44873af00fa606179c701b7bc0acaea75629bda.png",
    "imagem_reserva": "https://images.gog-statics.com/4df4b64ded6861cd66cc317a10199b4ac359c2023ad22c651cd36da900fa349f.jpg",
    "link": "https://www.gog.com/en/game/fell_seal_dlc_bundle",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1588524889",
@@ -2067,7 +2785,10 @@
    "imagem": "https://images.gog-statics.com/aba311a357840fdb0acaa112a8ea8dcb20c3a15e0a7cbcef88a389ff360077bb.png",
    "imagem_reserva": "https://images.gog-statics.com/6ea47c62b26fa55a2872d73b082859d27b75d7228a0677853fb4ee892cf2a9d9.jpg",
    "link": "https://www.gog.com/en/game/fell_seal_arbiters_mark",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG"
+   ]
   },
   {
    "id": "1154894688",
@@ -2078,7 +2799,12 @@
    "imagem": "https://images.gog-statics.com/d7450260cbeb3f303a496192fc13ba143159c9948c392d2971ca86928ffeb2d2.png",
    "imagem_reserva": "https://images.gog-statics.com/4b4592b0fe8fa468308a184b05c82378987d0909ae774a4a9d4f848038f57b66.jpg",
    "link": "https://www.gog.com/en/game/firegirl_hack_n_splash_rescue",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura",
+    "Plataforma"
+   ]
   },
   {
    "id": "1548203713",
@@ -2089,7 +2815,10 @@
    "imagem": "https://images.gog-statics.com/21d7d1350b930574077e2a9973c3079fb56d7ed6d25eaef43614e78d1401e5b9.png",
    "imagem_reserva": "https://images.gog-statics.com/c6212ef1c82d83aaf049f8ea307bc15442b584dced4a213174fe98d46677e57f.jpg",
    "link": "https://www.gog.com/en/game/first_feudal",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1410636168",
@@ -2100,7 +2829,11 @@
    "imagem": "https://images.gog-statics.com/bcada8e83dd7cee1428bf4c5f82db93a1a675d810ed7303b4eef1d4b32fb5b8f.png",
    "imagem_reserva": "https://images.gog-statics.com/6a72d8a12c55ba8837c0af53a49a14100447a858183f7f1291b5cb0f11a9cfff.jpg",
    "link": "https://www.gog.com/en/game/first_racer",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Corrida",
+    "Arcade"
+   ]
   },
   {
    "id": "1486529526",
@@ -2111,7 +2844,11 @@
    "imagem": "https://images.gog-statics.com/cfbb26f44012638c90b9649bda0359292cca1e04dd889b862614c232384eacfa.png",
    "imagem_reserva": "https://images.gog-statics.com/44feeb92b5900682fbd4d30b9b257fb0781e0a82d28b7ce180814fe817ae9be9.jpg",
    "link": "https://www.gog.com/en/game/flashback",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1708998465",
@@ -2122,7 +2859,11 @@
    "imagem": "https://images.gog-statics.com/c6345e034f5fd971b5be832e1e3a0b1dfc5d1b6387e0a4be4ca1e105ef133f09.png",
    "imagem_reserva": "https://images.gog-statics.com/7d64ad0acd9c57709e64acbf809fbc3e3f07d6f6c4d1db9fca08b4394323f9f1.jpg",
    "link": "https://www.gog.com/en/game/fleet_defender_the_f14_tomcat_simulation",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Ação"
+   ]
   },
   {
    "id": "1624591191",
@@ -2133,7 +2874,11 @@
    "imagem": "https://images.gog-statics.com/0ba97a4eec1456f57ac7cf4ebc964dd72789981efa66c4d567d94777871be217.png",
    "imagem_reserva": "https://images.gog-statics.com/623e64bb591770360fbd03452c9acf77b814567736b53805065c6e3d90caabc8.jpg",
    "link": "https://www.gog.com/en/game/forsaken",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1756362098",
@@ -2144,7 +2889,11 @@
    "imagem": "https://images.gog-statics.com/486486777724ada4abbc447fc2fa45550cd9ce49a1ba14259b8970f45e84a44d.png",
    "imagem_reserva": "https://images.gog-statics.com/b148963eccf72ce4bacc0e79c5fd08a99786c34eb72f1f3e847d2d3e36d76c8c.jpg",
    "link": "https://www.gog.com/en/game/freedom_fighters",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Tiro",
+    "Ação"
+   ]
   },
   {
    "id": "1648559910",
@@ -2155,7 +2904,11 @@
    "imagem": "https://images.gog-statics.com/5301f0691a8d54feb261a2d5161e4e4202774dabbad8d0147f2e59e98826731e.png",
    "imagem_reserva": "https://images.gog-statics.com/7833b40eba02dfc818c78a6b2444a5b31b2b91d9cafbf0da40cb3d20e93ebf4d.jpg",
    "link": "https://www.gog.com/en/game/frostpunk",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Simulação"
+   ]
   },
   {
    "id": "1559572798",
@@ -2166,7 +2919,10 @@
    "imagem": "https://images.gog-statics.com/ecc3c2ff4ea5b6fff88fe3fdb23e4de5ec713db059436b5cb57752fec961b389.png",
    "imagem_reserva": "https://images.gog-statics.com/e4b71eafba6237a76dc2d2288bece0a75b4cf35a7e5e754824adab5b0b938962.jpg",
    "link": "https://www.gog.com/en/game/fury_unleashed",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1875167847",
@@ -2177,7 +2933,12 @@
    "imagem": "https://images.gog-statics.com/d7d01f3b7ef46b7aa0559490ffafc930e111976d74936074f217f1f366d04f86.png",
    "imagem_reserva": "https://images.gog-statics.com/238e9c2c94ae8a2f3e121c1be0fa116f0ab73a62f952b68c3cd7866f0031acd0.jpg",
    "link": "https://www.gog.com/en/game/ghost_of_a_tale",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "RPG",
+    "Terror"
+   ]
   },
   {
    "id": "2037253096",
@@ -2188,7 +2949,12 @@
    "imagem": "https://images.gog-statics.com/38d15df43e2ad27f17bf775c555b35e6c4b5b2de421097985890fb5b8e25c5a1.png",
    "imagem_reserva": "https://images.gog-statics.com/9856a9464b6e0b169229f87bad29af4bed7ba6a63503b1bd09d38e7c5511ec36.jpg",
    "link": "https://www.gog.com/en/game/gigapocalypse",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Arcade",
+    "Luta"
+   ]
   },
   {
    "id": "1919321830",
@@ -2199,7 +2965,11 @@
    "imagem": "https://images.gog-statics.com/f5954d7e908f2ad4836ce2a3c4f8f4ac0c60dc916113c9ddbe1991c2caa896ce.png",
    "imagem_reserva": "https://images.gog-statics.com/ce1d296a9a17be15e9989c48565190416674a63de3642cb90683b73671ec877c.jpg",
    "link": "https://www.gog.com/en/game/gods_will_fall",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1614367395",
@@ -2210,7 +2980,11 @@
    "imagem": "https://images.gog-statics.com/53acfbb0f9f03ba3323d9163d26566921b954b63e1fae65f0845ef1ceaa3485b.png",
    "imagem_reserva": "https://images.gog-statics.com/b3d43f673d5d267c853f90e9e9f39e88c40826c68be8cd817e91abb02fc0a1a9.jpg",
    "link": "https://www.gog.com/en/game/gods_will_fall_valiant_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1661984551",
@@ -2221,7 +2995,11 @@
    "imagem": "https://images.gog-statics.com/15aa557cee7e1141d879396cbc83ced3d6703ab62f474c15c25471be5a028e4e.png",
    "imagem_reserva": "https://images.gog-statics.com/4d7cb3d019a6c31ceba63a59368cdccfbecb37a6cb217d4ceab0c406a05bf153.jpg",
    "link": "https://www.gog.com/en/game/goetia",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1237168477",
@@ -2232,7 +3010,11 @@
    "imagem": "https://images.gog-statics.com/f277c34c0fb7278c822fcf70e340fcd4d6c17dbfc3193e1be1e7e477f902affe.png",
    "imagem_reserva": "https://images.gog-statics.com/a19ac47fea60f349e1bc6621e82e29044db22d07de8fb0b3029be8c7f3d9139f.jpg",
    "link": "https://www.gog.com/en/game/goetia_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1130617902",
@@ -2243,7 +3025,11 @@
    "imagem": "https://images.gog-statics.com/b256f947ddf5d74420148cec8a542fbf7ac93ef9a5a18af5caa9f00f09ee0056.png",
    "imagem_reserva": "https://images.gog-statics.com/bc6eb763f772ae0908cdd88fd6db30c6e3054f89dcda74aef93a686f812f3cb2.jpg",
    "link": "https://www.gog.com/en/game/golazo_2",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Arcade"
+   ]
   },
   {
    "id": "2029487364",
@@ -2254,7 +3040,11 @@
    "imagem": "https://images.gog-statics.com/e0d97f81702583a7d2671c23c15a8e9ee0249b086e09e5d5f85bcdbba6fff690.png",
    "imagem_reserva": "https://images.gog-statics.com/3fd594374db320b3c4d17cf38fa684c1ad0c5b5305f6ba83cf2c954a58e2a09c.jpg",
    "link": "https://www.gog.com/en/game/golazo_football_league",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Arcade",
+    "Esporte"
+   ]
   },
   {
    "id": "1265338731",
@@ -2265,7 +3055,11 @@
    "imagem": "https://images.gog-statics.com/26d0653c63f6996ad5f85ed2fdb53005aeeae1d1ae89ef0eeadbbeb89ba0c70b.png",
    "imagem_reserva": "https://images.gog-statics.com/ffbef22e85dfda7920b5f5b3005cb88d13650bc1a73a5f0df0b2545d0b50f518.jpg",
    "link": "https://www.gog.com/en/game/golf_with_your_friends",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Esporte"
+   ]
   },
   {
    "id": "1692674658",
@@ -2276,7 +3070,11 @@
    "imagem": "https://images.gog-statics.com/d3b85d8952a258b5ea86cd3d212276322c37c58197ffcc54ce6f2acac9603efb.png",
    "imagem_reserva": "https://images.gog-statics.com/dba1a4ad71c4311f89b32edbe113fd053cd2d644d30876d656e6a2abcc381223.jpg",
    "link": "https://www.gog.com/en/game/golf_with_your_friends_starter_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Esporte"
+   ]
   },
   {
    "id": "1488076718",
@@ -2287,7 +3085,11 @@
    "imagem": "https://images.gog-statics.com/4d73c4bb79574bf63bb41bf666263f26018c69ea9ea707f547a22f751e76eed4.png",
    "imagem_reserva": "https://images.gog-statics.com/ba764f8ac9f3729667d04b232ea3213cbe7035e04f3cccf2cd6643c7180ade19.jpg",
    "link": "https://www.gog.com/en/game/golf_with_your_friends_ultimate_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Esporte"
+   ]
   },
   {
    "id": "1986523815",
@@ -2298,7 +3100,11 @@
    "imagem": "https://images.gog-statics.com/b21219211f82245265aaa2837380fc1ea9109a389f54f074cce499a529e8ab29.png",
    "imagem_reserva": "https://images.gog-statics.com/39b9c2218bb6d58e90fd4903bf2953443f2b718a01879728b654b353e7cc635a.jpg",
    "link": "https://www.gog.com/en/game/gord",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura"
+   ]
   },
   {
    "id": "1450798506",
@@ -2309,7 +3115,11 @@
    "imagem": "https://images.gog-statics.com/f4afb075ff6f942e64c527355b15246d99f5bb48d9f4065511f15f563aeadb2e.png",
    "imagem_reserva": "https://images.gog-statics.com/64dd9b78cd985b64c70c605a1d20229a8c0dec096b87c9c2bfe21ce3d603d77d.jpg",
    "link": "https://www.gog.com/en/game/gord_deluxe_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura"
+   ]
   },
   {
    "id": "2086749380",
@@ -2320,7 +3130,11 @@
    "imagem": "https://images.gog-statics.com/ed4645365e89a41c4ab9abe62b32d17b69ab3bc2fbbadaf427831babd3d7e41a.png",
    "imagem_reserva": "https://images.gog-statics.com/4dd4a30c301549178045ef4a61c793ccc07792a544158ea3b1bfa6048d2deae9.jpg",
    "link": "https://www.gog.com/en/game/gord_ultimate_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Aventura"
+   ]
   },
   {
    "id": "1436394633",
@@ -2331,7 +3145,11 @@
    "imagem": "https://images.gog-statics.com/c069ce7b58dd63d6fe363aca4efa7105b6c7b182015c2f01042b56ef504cf869.png",
    "imagem_reserva": "https://images.gog-statics.com/73d104f913c5eb37c09046f8ac9ff85074aad4b63b7034af0c9e6e07bd588bf1.jpg",
    "link": "https://www.gog.com/en/game/greedfall",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1321172590",
@@ -2342,7 +3160,12 @@
    "imagem": "https://images.gog-statics.com/376e0536ab69b2c95d1316e3cbc0d7235d79e01584410701c77e329a1b42350a.png",
    "imagem_reserva": "https://images.gog-statics.com/1fbe799628f58155e5686cb1332e282f2f2b7d9ba7882ad25f7c588c220f67eb.jpg",
    "link": "https://www.gog.com/en/game/growth",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Estratégia",
+    "Quebra-cabeça"
+   ]
   },
   {
    "id": "2144686838",
@@ -2353,7 +3176,12 @@
    "imagem": "https://images.gog-statics.com/77a30f2986fb0bb4a7bdaa6cb99bca706496cacc81a6789b11e811c96aafc732.png",
    "imagem_reserva": "https://images.gog-statics.com/106867100e03d9586afaee2ce41c3ef017501a0a81b2851c673f9262e369be69.jpg",
    "link": "https://www.gog.com/en/game/guild_of_darksteel",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Plataforma",
+    "Aventura",
+    "RPG"
+   ]
   },
   {
    "id": "1207658759",
@@ -2364,7 +3192,10 @@
    "imagem": "https://images.gog-statics.com/5ed1d511fa798974816576df26939d6b318920b72e277a8de07844a9df8cc90f.png",
    "imagem_reserva": "https://images.gog-statics.com/96fa084861ccecb12026943ad083e0137cafd96133967bcb29cd574e6fb2aeaf.jpg",
    "link": "https://www.gog.com/en/game/haegemonia_gold_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1421848741",
@@ -2375,7 +3206,11 @@
    "imagem": "https://images.gog-statics.com/2f4f5e9fb7e16f059a31dcb9973bba13f8c262a7e013c2b8071b0ba6516e859f.png",
    "imagem_reserva": "https://images.gog-statics.com/3e36afdaf475b0926dafbf5e494c4d9f7bd23209e48b8b1f5c979ca502482859.jpg",
    "link": "https://www.gog.com/en/game/haimrik",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1444308510",
@@ -2386,7 +3221,11 @@
    "imagem": "https://images.gog-statics.com/4f3b88d25e923df172eda894002a38369dbd358a6eacc9effe8f719d8f83bd8c.png",
    "imagem_reserva": "https://images.gog-statics.com/fd0889fd068c5156e80bcb49ea50378d5cc6ade4c4d9daf46435e7cf2f2d4d58.jpg",
    "link": "https://www.gog.com/en/game/hammerting",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Simulação"
+   ]
   },
   {
    "id": "1459790972",
@@ -2397,7 +3236,11 @@
    "imagem": "https://images.gog-statics.com/77d6fa785e54001b38a8a091b4c8821a78cbf14bb5f4ef575685a885b339ec87.png",
    "imagem_reserva": "https://images.gog-statics.com/b8c368c9753a2c2099a57eac26db38a285f72df17efc2dfd018f5d1f2dbebb2e.jpg",
    "link": "https://www.gog.com/en/game/hard_reset_redux",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Terror"
+   ]
   },
   {
    "id": "1442827661",
@@ -2408,7 +3251,11 @@
    "imagem": "https://images.gog-statics.com/bee8b20b5423508e2c3a32b315bfbe9ba556cfb2817bde2675154241cb65df33.png",
    "imagem_reserva": "https://images.gog-statics.com/7d99baf073f8a5652aa3436159bbe7ae1f4153d379fd209a3f87a26de1c04701.jpg",
    "link": "https://www.gog.com/en/game/hard_west",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Terror"
+   ]
   },
   {
    "id": "1445349952",
@@ -2419,7 +3266,11 @@
    "imagem": "https://images.gog-statics.com/4fd7793d4aee85768f7c118d40538158c2fc241af2cfb690019800ef50e47b01.png",
    "imagem_reserva": "https://images.gog-statics.com/8c368f6fe9c9c6909c6f184b14ba05efc57ddfb8c4d7481e082c9d5c356af200.jpg",
    "link": "https://www.gog.com/en/game/hard_west_collectors_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "Terror"
+   ]
   },
   {
    "id": "1248656404",
@@ -2430,7 +3281,10 @@
    "imagem": "https://images.gog-statics.com/cd56b1ffa3e82b7ea1b6f161c27fb96773d59b04c4bfee45831101ac95262bbe.png",
    "imagem_reserva": "https://images.gog-statics.com/597d676f0f53f1dd533f3be7fc74bd3d37d4308eb8cda3e68799dbc066abc667.jpg",
    "link": "https://www.gog.com/en/game/harrier_jump_jet",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "2007792915",
@@ -2441,7 +3295,10 @@
    "imagem": "https://images.gog-statics.com/dbfd828f6afab3388a379e273e944bf5980cad2db86b5e09f75d4fd4626c6307.png",
    "imagem_reserva": "https://images.gog-statics.com/fc3e56ef5eba67f983546d7d1b6fc8c7b715f8ac6a43e999f2611d7e0aa820b1.jpg",
    "link": "https://www.gog.com/en/game/harvest_days_my_dream_farm",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1669856007",
@@ -2452,7 +3309,10 @@
    "imagem": "https://images.gog-statics.com/d0a93c3107a81f1b37af5453aa7e005e89dc63a78997036e354a36f416465ce0.png",
    "imagem_reserva": "https://images.gog-statics.com/4a0ce73a95d848a6ba964b3cc14f73439b8b6ce760933341edbbc73357a0ec05.jpg",
    "link": "https://www.gog.com/en/game/harvest_days_my_dream_farm_digital_supporter_edition",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "1700983035",
@@ -2463,7 +3323,10 @@
    "imagem": "https://images.gog-statics.com/1de35ea93db3aa97146a156e5fddacdc7d8d62650b13a71d73ce23c3869d7813.png",
    "imagem_reserva": "https://images.gog-statics.com/f612c3955cf13accfa14f80e54d36f18d0849cbcd4c1724344d20b3f29999143.jpg",
    "link": "https://www.gog.com/en/game/hauma_a_detective_noir_story",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Aventura"
+   ]
   },
   {
    "id": "2055511884",
@@ -2474,7 +3337,11 @@
    "imagem": "https://images.gog-statics.com/13122da71c5b9e500d76be62924427d9b3a0f09b37d3b53ee298bbe1e0263f7b.png",
    "imagem_reserva": "https://images.gog-statics.com/3cd12713d1f544f8a30a1041b334dd8831d4066db14170eea0719909cdb02feb.jpg",
    "link": "https://www.gog.com/en/game/heavy_rain",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1156382433",
@@ -2485,7 +3352,11 @@
    "imagem": "https://images.gog-statics.com/31d5515d5e281160f628242733b0bcb2a702f9998c0cd55785fea3f9410a16fc.png",
    "imagem_reserva": "https://images.gog-statics.com/37324105361d5f282bd95d46dd0cb6d1280f72dc9c2664fe6987b11d216c420d.jpg",
    "link": "https://www.gog.com/en/game/hell_pie",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Aventura"
+   ]
   },
   {
    "id": "1676836037",
@@ -2496,7 +3367,11 @@
    "imagem": "https://images.gog-statics.com/07de071805ba4a3d3cafb36ef9d4d5e7787f72ce3a5a8bbcddcf0a560d402283.png",
    "imagem_reserva": "https://images.gog-statics.com/596d359b0a56c5e29c4955a9aa6fb2692e4f10874216bd134a93a88a3746ad5b.jpg",
    "link": "https://www.gog.com/en/game/highrisers",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "RPG",
+    "Aventura"
+   ]
   },
   {
    "id": "1207659002",
@@ -2507,7 +3382,11 @@
    "imagem": "https://images.gog-statics.com/a2b90a3c1e0ebc0d294d862ee9992fd9b48f74e3adde6453b76145c7ca413776.png",
    "imagem_reserva": "https://images.gog-statics.com/21ecc627c9b5fe67d1782e6bab770bc469b9ee389a0be0ef585f7c23ce35593a.jpg",
    "link": "https://www.gog.com/en/game/hitman_2_silent_assassin",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Simulação"
+   ]
   },
   {
    "id": "1207660853",
@@ -2518,7 +3397,10 @@
    "imagem": "https://images.gog-statics.com/f4bd6ebdf1b3f3a6a298d0ef3cd12b476eb1a5961c4b54e57f988ecdbc7fbdf9.png",
    "imagem_reserva": "https://images.gog-statics.com/3d03f8b5f5a0395e023f80086f7e4c90f2bd20e8d22827c2df5909f7dddb841f.jpg",
    "link": "https://www.gog.com/en/game/hitman_contracts",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1757179626",
@@ -2529,7 +3411,10 @@
    "imagem": "https://images.gog-statics.com/6f11f7a9ddfa5aca0cdbdeaaa4200e691f2560432d6e9ab555007d0125ac8e77.png",
    "imagem_reserva": "https://images.gog-statics.com/7042dcd0d9532040912f1e139f64dfdbc7486bd7beb1e83bad69eab7dc301950.jpg",
    "link": "https://www.gog.com/en/game/hitman_absolution",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1942346586",
@@ -2540,7 +3425,10 @@
    "imagem": "https://images.gog-statics.com/cec1348b3067dec876242af1a972eedc6e7dad695b724a130914ec85a68ec8b7.png",
    "imagem_reserva": "https://images.gog-statics.com/3b35f426319fa56abfdc7acfd483d47e61c7e995c498af7acd214eda8a871981.jpg",
    "link": "https://www.gog.com/en/game/hitman_blood_money",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1207658996",
@@ -2551,7 +3439,11 @@
    "imagem": "https://images.gog-statics.com/e2f458e5d9f469a604aeb9438df998f74f78bc39c38b77b4c6f05e463ce800d8.png",
    "imagem_reserva": "https://images.gog-statics.com/8960b6a3802be30c125b8a99a6c2c4dbefd35de755eb98806a2a26b80ac1bfdc.jpg",
    "link": "https://www.gog.com/en/game/hitman_codename_47",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação",
+    "Simulação"
+   ]
   },
   {
    "id": "2140593445",
@@ -2562,7 +3454,11 @@
    "imagem": "https://images.gog-statics.com/017fa8c8e4c640ff76e3d8d05a0d32493485e2494e072966a5f3ca8a27ec8510.png",
    "imagem_reserva": "https://images.gog-statics.com/36ac9b05ce589f5d22aa95c23bf15539ccc72ac7ed3174b0c359a600c50d05a9.jpg",
    "link": "https://www.gog.com/en/game/holy_potatoes_a_spy_story",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Estratégia"
+   ]
   },
   {
    "id": "1566993364",
@@ -2573,7 +3469,11 @@
    "imagem": "https://images.gog-statics.com/7eda24322c18bb276ed65e400844aa46d31d39badb9c95dfaf2844ea007f1c41.png",
    "imagem_reserva": "https://images.gog-statics.com/47a4127326400b475d09c2df02da941135df51693db698b17495b224d0150dc3.jpg",
    "link": "https://www.gog.com/en/game/holy_potatoes_a_weapon_shop",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação",
+    "Ação"
+   ]
   },
   {
    "id": "1707144504",
@@ -2584,7 +3484,10 @@
    "imagem": "https://images.gog-statics.com/68cf4699be700f8227f9173dafda3589259d62b7816cdc369f49198dc7c986a2.png",
    "imagem_reserva": "https://images.gog-statics.com/da74558459cb26adf8d66d224a09003f73f138411c74aa4680ab2f0981b9a627.jpg",
    "link": "https://www.gog.com/en/game/holy_potatoes_were_in_space",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Simulação"
+   ]
   },
   {
    "id": "2115713947",
@@ -2595,7 +3498,10 @@
    "imagem": "https://images.gog-statics.com/a2e1cfdd93d57d2a902dfb7176711642ffa6237cd900ba4369481a4f10e0f3ea.png",
    "imagem_reserva": "https://images.gog-statics.com/6b54e7dbb6865712e6d89b8b3765036852e62e7f9746d18a54e7a5cfa0d8bb03.jpg",
    "link": "https://www.gog.com/en/game/homeworld_deserts_of_kharak",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   },
   {
    "id": "1527686190",
@@ -2606,7 +3512,11 @@
    "imagem": "https://images.gog-statics.com/6302876647efe0879123cdf1bdb6fda932b9a7f961213195170dff2a8709002c.png",
    "imagem_reserva": "https://images.gog-statics.com/fb87b65975a57a47f338399e47ce47293ff306850ec2bf1402483fb2a7712dac.jpg",
    "link": "https://www.gog.com/en/game/horror_story_hallowseed",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Terror",
+    "Aventura"
+   ]
   },
   {
    "id": "1599156643",
@@ -2617,7 +3527,10 @@
    "imagem": "https://images.gog-statics.com/f522901246d4b3fc1937070189dc4d524231f228e06c97b09f50a2efd38f1daa.png",
    "imagem_reserva": "https://images.gog-statics.com/c5f2254d09dd4b46c84dfabf3d894e48e53a73c1505df17a5c73af4be2ab38b9.jpg",
    "link": "https://www.gog.com/en/game/hyperparasite",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Ação"
+   ]
   },
   {
    "id": "1286961566",
@@ -2628,7 +3541,11 @@
    "imagem": "https://images.gog-statics.com/8748c80a6e71e557d1b91de9ed6bbb5618737fbdbe37c05a0958982b205eef30.png",
    "imagem_reserva": "https://images.gog-statics.com/7a2096f8e55e7ab29fb541765e9e2686ac5af261cfa2dae8b6010ae76f9ca2d8.jpg",
    "link": "https://www.gog.com/en/game/hyperspeed",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia",
+    "RPG"
+   ]
   },
   {
    "id": "1546940267",
@@ -2639,7 +3556,10 @@
    "imagem": "https://images.gog-statics.com/f71211d7f29e7ea0a5c6b985102cc467f2887aea1a9fb8e52ba9c7feb048f060.png",
    "imagem_reserva": "https://images.gog-statics.com/4ec8bc504d4ef0471a3f749443681a7d6a4c4f79aa6968823a16559c0ebc8b62.jpg",
    "link": "https://www.gog.com/en/game/i_am_not_a_monster_first_contact",
-   "validade": null
+   "validade": null,
+   "generos": [
+    "Estratégia"
+   ]
   }
  ]
 }
