@@ -64,6 +64,9 @@
          data-titulo="{{ oferta.titulo|lower }}"
          data-preco="{{ oferta.preco_novo }}"
          data-desconto="{{ oferta.desconto_pct or 0 }}"
+         data-loja="{{ oferta.loja }}"
+         data-generos="{{ oferta.generos|join('|') }}"
+         data-validade="{{ oferta.validade.isoformat() if oferta.validade else '' }}"
          data-historico="{{ 1 if oferta.historico else 0 }}">
   <figure class="midia midia-{{ oferta.plataforma|lower }}"{% if oferta.video %} data-video="{{ oferta.video }}" tabindex="0" role="button" aria-label="Ver prévia de {{ oferta.titulo }}"{% endif %}>
     {% if oferta.imagem %}
@@ -75,11 +78,12 @@
   </figure>
   <div class="card-topo">
     <span class="selo-plataforma selo-{{ oferta.plataforma|lower }}">{{ oferta.plataforma }}</span>
+    <span class="selo-loja">{{ oferta.loja }}</span>
     {% if oferta.desconto_pct %}<span class="selo-desconto">-{{ oferta.desconto_pct }}%</span>{% endif %}
     {% if oferta.historico %}<span class="selo-historico">🏷️ preço histórico</span>{% endif %}
   </div>
   <h3>{{ oferta.titulo }}</h3>
-  <p class="loja">{{ oferta.loja }}</p>
+  {% if oferta.generos %}<p class="generos">{{ oferta.generos|join(' · ') }}</p>{% endif %}
   <p class="precos">
     {% if oferta.preco_antigo_formatado %}<s>{{ oferta.preco_antigo_formatado }}</s>{% endif %}
     <strong>{{ oferta.preco_formatado }}</strong>
@@ -157,6 +161,24 @@
   {% if pagina not in ('cupons', 'fisicos', 'perifericos') %}
   <section id="ofertas">
     {% if pagina == 'index' %}
+    <nav class="tiles" aria-label="Categorias">
+      {% for rotulo, href, qtd in tiles %}
+      <a class="tile" href="{{ href }}"><strong>{{ rotulo }}</strong><span>{{ qtd }} ofertas</span></a>
+      {% endfor %}
+    </nav>
+    {% if acabando %}
+    <div class="acabando">
+      <h2>⏰ Acabando em breve</h2>
+      <div class="acabando-lista">
+        {% for oferta in acabando %}
+        <a class="acabando-item" href="{{ oferta.link or '#ofertas' }}"{% if oferta.link %} target="_blank" rel="noopener sponsored"{% endif %}>
+          <strong>{{ oferta.titulo }}</strong>
+          <span>{{ oferta.preco_formatado }}{% if oferta.desconto_pct %} · -{{ oferta.desconto_pct }}%{% endif %} · {{ oferta.plataforma }}/{{ oferta.loja }} · até {{ oferta.validade.strftime('%d/%m') }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
     <div class="abas" role="tablist" aria-label="Áreas de ofertas">
       <button class="aba ativa" role="tab" aria-selected="true" data-aba="destaques">⭐ Destaques</button>
       {% for plataforma in plataformas %}
@@ -170,11 +192,36 @@
     <h2>Ofertas {{ rotulo_pagina }} de hoje</h2>
     {% endif %}
     <div class="controles">
-      <input id="busca" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo">
+      <input id="busca" type="search" placeholder="🔎 Buscar jogo pelo nome…" aria-label="Buscar jogo">
+      <select id="filtro-genero" aria-label="Filtrar por gênero">
+        <option value="">Todos os gêneros</option>
+        {% for genero, qtd in generos %}<option value="{{ genero }}">{{ genero }} ({{ qtd }})</option>{% endfor %}
+      </select>
+      <select id="filtro-preco" aria-label="Filtrar por faixa de preço">
+        <option value="">Qualquer preço</option>
+        <option value="20">Até R$ 20</option>
+        <option value="50">Até R$ 50</option>
+        <option value="100">Até R$ 100</option>
+        <option value="200">Até R$ 200</option>
+        <option value="201">R$ 200+</option>
+      </select>
+      <select id="filtro-desconto" aria-label="Filtrar por desconto mínimo">
+        <option value="0">Qualquer desconto</option>
+        <option value="50">50% ou mais</option>
+        <option value="75">75% ou mais</option>
+        <option value="90">90% ou mais</option>
+      </select>
+      <select id="filtro-loja" aria-label="Filtrar por loja">
+        <option value="">Todas as lojas</option>
+        {% for loja in lojas %}<option value="{{ loja }}">{{ loja }}</option>{% endfor %}
+      </select>
       <select id="ordenar" aria-label="Ordenar ofertas">
+        <option value="relevancia">Relevância</option>
         <option value="desconto">Maior desconto</option>
         <option value="preco">Menor preço</option>
+        <option value="validade">Acabando antes</option>
       </select>
+      <span id="resultado-contagem" class="resultado-contagem" aria-live="polite"></span>
     </div>
 
     <div class="grade" id="grade">
@@ -217,7 +264,7 @@
   {% if pagina == 'index' %}
   <section id="sobre">
     <h2>Como funciona</h2>
-    <p>De hora em hora o site varre Steam, GOG e Epic em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto das APIs oficiais da Steam, da GOG e da Epic, em reais, com a fonte marcada no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
+    <p>De hora em hora o site varre Steam, GOG, eShop Brasil e Epic em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): PlayStation, Xbox e os destaques são curadoria minha, conferida na mão; Nintendo e PC vêm direto das lojas (busca pública da eShop BR com preço confirmado na API da Nintendo, Steam, GOG e Epic), em reais, com a fonte marcada no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
     <p>Na aba <strong>📦 Físicos e hardware</strong> ficam os jogos em mídia física, consoles e acessórios, com link de afiliado da Amazon. O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </section>
   {% endif %}
