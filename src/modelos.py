@@ -68,7 +68,7 @@ class Oferta:
     link: str | None = None
     nota: str | None = None
     fonte: str | None = None
-    moeda: str = "BRL"  # APIs de PC (CheapShark) cotam em USD; nunca fingir que é real
+    moeda: str = "BRL"  # site só em reais: outra moeda é rejeitada
     imagem: str | None = None  # capa oficial (cache de mídia da Steam)
     imagem_reserva: str | None = None  # capa menor, se a grande falhar
     video: str | None = None  # trailer oficial p/ prévia no hover
@@ -173,13 +173,13 @@ def _url_midia(valor: object, titulo: str) -> str | None:
     return valor
 
 
-MOEDAS = {"BRL": "R$", "USD": "US$"}
+MOEDAS = {"BRL": "R$"}
 
 
 def _moeda(valor: str, titulo: str) -> str:
     moeda = str(valor or "BRL").upper()
     if moeda not in MOEDAS:
-        raise OfertaInvalida(f"{titulo}: moeda não suportada {valor!r}")
+        raise OfertaInvalida(f"{titulo}: só aceito preço em reais (BRL), veio {valor!r}")
     return moeda
 
 
@@ -207,3 +207,130 @@ def carregar_ofertas(caminho: Path) -> list[Oferta]:
 def carregar_cupons(caminho: Path) -> list[Cupom]:
     brutos = json.loads(Path(caminho).read_text(encoding="utf-8"))
     return [Cupom.de_dict(b) for b in brutos]
+
+
+CATEGORIAS_FISICOS = ("Console", "Controle", "Jogo físico", "Acessório")
+
+
+@dataclass(frozen=True)
+class ItemFisico:
+    """Mídia física/hardware com link de afiliado Amazon.
+
+    Preço só entra com loja e data de conferência. Sem URL de produto
+    registrada, o botão é busca na Amazon com minha tag — rotulado como
+    busca, sem preço inventado ("ver preço na Amazon").
+    """
+
+    titulo: str
+    categoria: str
+    plataforma: str
+    loja: str = "Amazon"
+    preco_novo: float | None = None
+    preco_antigo: float | None = None
+    desconto_pct: int | None = None
+    conferido_em: date | None = None
+    validade: date | None = None
+    link: str | None = None
+    busca: str | None = None
+    nota: str | None = None
+    fonte: str | None = None
+    imagem: str | None = None
+
+    @classmethod
+    def de_dict(cls, bruto: dict) -> "ItemFisico":
+        titulo = str(bruto.get("titulo") or "").strip()
+        if not titulo:
+            raise OfertaInvalida("item físico sem título")
+        categoria = bruto.get("categoria")
+        if categoria not in CATEGORIAS_FISICOS:
+            raise OfertaInvalida(f"{titulo}: categoria inválida {categoria!r}")
+        plataforma = bruto.get("plataforma")
+        if plataforma not in PLATAFORMAS:
+            raise OfertaInvalida(f"{titulo}: plataforma inválida {plataforma!r}")
+        preco = bruto.get("preco_novo")
+        conferido = _data(bruto.get("conferido_em"), "conferido_em", titulo)
+        if preco is not None:
+            if not isinstance(preco, (int, float)) or isinstance(preco, bool) or preco <= 0:
+                raise OfertaInvalida(f"{titulo}: preco_novo inválido {preco!r}")
+            if conferido is None:
+                raise OfertaInvalida(f"{titulo}: preço sem data de conferência")
+        antigo = bruto.get("preco_antigo")
+        if antigo is not None and (preco is None or antigo <= preco):
+            raise OfertaInvalida(f"{titulo}: preco_antigo deve ser maior que o novo")
+        desconto = bruto.get("desconto_pct")
+        if desconto is not None:
+            if not (0 < desconto < 100) or antigo is None or preco is None:
+                raise OfertaInvalida(f"{titulo}: desconto sem preços que o sustentem")
+            calculado = round((1 - preco / antigo) * 100)
+            if abs(calculado - desconto) > 1:
+                raise OfertaInvalida(
+                    f"{titulo}: desconto {desconto}% não bate com os preços ({calculado}%)"
+                )
+        link = aplicar_afiliado(bruto.get("link"), "Amazon")
+        busca = str(bruto.get("busca") or "").strip() or None
+        if not link and not busca:
+            raise OfertaInvalida(f"{titulo}: precisa de link de produto ou termo de busca")
+        return cls(
+            titulo=titulo,
+            categoria=categoria,
+            plataforma=plataforma,
+            loja=str(bruto.get("loja") or "Amazon").strip(),
+            preco_novo=float(preco) if preco is not None else None,
+            preco_antigo=float(antigo) if antigo is not None else None,
+            desconto_pct=desconto,
+            conferido_em=conferido,
+            validade=_data(bruto.get("validade"), "validade", titulo),
+            link=link,
+            busca=busca,
+            nota=bruto.get("nota"),
+            fonte=bruto.get("fonte"),
+            imagem=_url_midia(bruto.get("imagem"), titulo),
+        )
+
+    @property
+    def eh_busca(self) -> bool:
+        return not self.link
+
+    @property
+    def link_final(self) -> str:
+        if self.link:
+            return self.link
+        termo = urlencode({"k": self.busca, "tag": AMAZON_TAG})
+        return f"https://www.amazon.com.br/s?{termo}"
+
+    @property
+    def iniciais(self) -> str:
+        palavras = [p for p in self.titulo.replace(":", " ").split() if p[0].isalnum()]
+        return "".join(p[0].upper() for p in palavras[:2]) or "📦"
+
+    @property
+    def icone(self) -> str:
+        return {
+            "Console": "🕹️",
+            "Controle": "🎮",
+            "Jogo físico": "💿",
+            "Acessório": "🎧",
+        }[self.categoria]
+
+    @property
+    def preco_formatado(self) -> str | None:
+        return formatar_reais(self.preco_novo) if self.preco_novo else None
+
+    @property
+    def preco_antigo_formatado(self) -> str | None:
+        return formatar_reais(self.preco_antigo) if self.preco_antigo else None
+
+
+def carregar_fisicos(caminho: Path) -> list[ItemFisico]:
+    caminho = Path(caminho)
+    if not caminho.exists():
+        return []
+    brutos = json.loads(caminho.read_text(encoding="utf-8"))
+    itens = [ItemFisico.de_dict(b) for b in brutos]
+    vistos: set[str] = set()
+    for item in itens:
+        chave = item.titulo.lower()
+        if chave in vistos:
+            raise OfertaInvalida(f"item físico duplicado: {item.titulo}")
+        vistos.add(chave)
+    return itens

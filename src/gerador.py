@@ -1,11 +1,11 @@
 """Gerador estático do Preço Histórico Games.
 
 Uso:  python -m src.gerador          (offline: curadoria + cache Steam)
-      python -m src.gerador --com-apis  (atualiza Steam/CheapShark/ITAD)
+      python -m src.gerador --com-apis  (varredura Steam BRL + ITAD BRL)
       python -m src.gerador --check  (só valida os dados, sem gerar)
 
 Páginas: index.html (home com abas), nintendo.html, playstation.html,
-xbox.html, pc.html e cupons.html. Capa/trailer vêm do cache commitado
+xbox.html, pc.html, fisicos.html e cupons.html. Capa/trailer vêm do cache commitado
 (data/cache/midia.json, ver src/midia.py) — build nunca usa rede.
 """
 from __future__ import annotations
@@ -22,15 +22,20 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from src.fontes import (
+from src.fontes import (  # noqa: E402
     mesclar,
-    ofertas_cheapshark,
     ofertas_itad,
     ofertas_steam,
     ofertas_steam_cache,
-)  # noqa: E402
+)
 from src.midia import carregar_cache  # noqa: E402
-from src.modelos import PLATAFORMAS, Oferta, carregar_cupons, carregar_ofertas  # noqa: E402
+from src.modelos import (
+    PLATAFORMAS,
+    Oferta,
+    carregar_cupons,
+    carregar_fisicos,
+    carregar_ofertas,
+)  # noqa: E402
 
 LINKS = {
     "youtube": "https://www.youtube.com/@PrecoHistoricoGames",
@@ -45,6 +50,7 @@ AREAS = [
     ("playstation", "PlayStation", "PlayStation"),
     ("xbox", "Xbox", "Xbox"),
     ("pc", "PC", "PC"),
+    ("fisicos", "Físicos e hardware", None),
     ("cupons", "Cupons", None),
 ]
 
@@ -66,23 +72,28 @@ def aplicar_midia(ofertas: list[Oferta], raiz: Path) -> list[Oferta]:
 
 
 def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -> Path:
+    hoje = hoje or date.today()
     ofertas = carregar_ofertas(raiz / "data" / "ofertas.json")
     if com_apis:
-        # Atualiza as fontes de PC; sem rede, cada uma cai pro seu cache.
-        # Steam (BRL) entra antes do CheapShark (USD): no título+loja
-        # repetido, o preço em reais vence e o dólar nem aparece.
-        automaticas = (
-            ofertas_steam(raiz)
-            + ofertas_cheapshark(raiz, hoje)
-            + ofertas_itad(hoje)
-        )
+        # Varredura horária: Steam fresca em reais (sem rede = cache).
+        # Nada em dólar: CheapShark saiu; ITAD só entra se cotar BRL.
+        automaticas = ofertas_steam(raiz) + ofertas_itad(hoje)
     else:
-        # Build padrão/offline: dezenas de ofertas Steam do cache
-        # commitado, sem rede e sem CheapShark em dólar poluindo a home.
         automaticas = ofertas_steam_cache(raiz)
     ofertas = mesclar(ofertas, automaticas)
+    # Promoção vencida sai do site: validade passada não aparece.
+    ofertas = [o for o in ofertas if o.validade is None or o.validade >= hoje]
     ofertas = aplicar_midia(ofertas, raiz)
-    cupons = carregar_cupons(raiz / "data" / "cupons.json")
+    cupons = [
+        c
+        for c in carregar_cupons(raiz / "data" / "cupons.json")
+        if c.validade is None or c.validade >= hoje
+    ]
+    fisicos = [
+        i
+        for i in carregar_fisicos(raiz / "data" / "fisicos.json")
+        if i.validade is None or i.validade >= hoje
+    ]
     # Maior desconto primeiro; sem desconto conhecido vai pro fim.
     ofertas.sort(key=lambda o: (-(o.desconto_pct or 0), o.preco_novo))
     env = Environment(
@@ -92,12 +103,18 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
     template = env.get_template("index.html.j2")
     dist = raiz / "dist"
     dist.mkdir(exist_ok=True)
+    destaques = sorted(
+        (o for o in ofertas if o.imagem),
+        key=lambda o: (not o.historico, -(o.desconto_pct or 0), o.preco_novo),
+    )[:4]
     comum = {
+        "destaques": destaques,
         "cupons": cupons,
+        "fisicos": fisicos,
         "plataformas": PLATAFORMAS,
         "areas": AREAS,
         "links": LINKS,
-        "gerado_em": (hoje or date.today()).strftime("%d/%m/%Y"),
+        "gerado_em": hoje.strftime("%d/%m/%Y"),
         "total_ofertas": len(ofertas),
     }
     for slug, rotulo, plataforma in AREAS:
@@ -127,16 +144,17 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="atualiza Steam/CheapShark (ITAD se ITAD_API_KEY existir) antes de gerar",
+        help="varredura Steam em reais (ITAD BRL se ITAD_API_KEY existir) antes de gerar",
     )
     args = parser.parse_args()
     if args.check:
         ofertas = carregar_ofertas(RAIZ / "data" / "ofertas.json")
         cupons = carregar_cupons(RAIZ / "data" / "cupons.json")
+        fisicos = carregar_fisicos(RAIZ / "data" / "fisicos.json")
         steam = ofertas_steam_cache(RAIZ)
         print(
             f"OK: {len(ofertas)} curadas + {len(steam)} Steam (cache), "
-            f"{len(cupons)} cupons válidos"
+            f"{len(cupons)} cupons, {len(fisicos)} físicos/hardware"
         )
         return 0
     saida = gerar(com_apis=args.com_apis)

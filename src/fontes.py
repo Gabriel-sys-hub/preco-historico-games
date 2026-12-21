@@ -16,11 +16,8 @@ Como eu alimento o site, em ordem de confiança:
    (`data/cache/steam.json`) e o gerador lê o cache: build offline
    continua cheio, e a data do card é a da coleta, não a do build.
    Atualizar: `python -m src.fontes --atualizar-steam`.
-3. **CheapShark** (https://www.cheapshark.com/api/1.0/deals) — API
-   pública e sem chave, só PC, preços em **USD**. Como a Steam já
-   cobre PC em reais, o CheapShark saiu da home/build padrão (dólar
-   duplicando oferta em real só polui); ele continua disponível com
-   `--com-apis`, com cache e fallback offline.
+3. **CheapShark: fora.** A API cota em dólar e o site é só em reais —
+   fonte removida do build e do workflow (nada de US$ na página).
 4. **IsThereAnyDeal** — estrutura pronta, mas **desativada sem chave**:
    só funciona se a variável de ambiente `ITAD_API_KEY` existir. A
    chave é gratuita no cadastro de app deles (docs.isthereanydeal.com);
@@ -45,10 +42,6 @@ from typing import Callable
 
 from src.modelos import Oferta, OfertaInvalida
 
-CHEAPSHARK_URL = (
-    "https://www.cheapshark.com/api/1.0/deals"
-    "?storeID=1&onSale=1&sortBy=Savings&pageSize=20"
-)
 ITAD_URL = "https://api.isthereanydeal.com/deals/v2?limit=20&sort=-cut"
 STEAM_CATEGORIAS_URL = (
     "https://store.steampowered.com/api/featuredcategories?cc=br&l=portuguese"
@@ -59,13 +52,10 @@ STEAM_BUSCA_URL = (
 )
 STEAM_DETALHES_URL = (
     "https://store.steampowered.com/api/appdetails"
-    "?appids={appid}&cc=br&l=portuguese&filters=price_overview"
+    "?appids={appid}&cc=br&l=portuguese&filters=basic,price_overview"
 )
 STEAM_LIMITE = 60  # dezenas de ofertas, sem virar catálogo infinito
 USER_AGENT = "PrecoHistoricoGames/1.0 (site de ofertas; contato via GitHub)"
-
-# Só mapeio loja que eu tenho certeza; o resto fica genérico e honesto.
-LOJAS_CHEAPSHARK = {"1": "Steam"}
 
 BuscarJson = Callable[[str], object]
 
@@ -77,79 +67,6 @@ def buscar_json(url: str, timeout: int = 10) -> object:
         return json.loads(resposta.read().decode("utf-8"))
 
 
-def converter_cheapshark(brutos: object, hoje: date) -> list[Oferta]:
-    """Converte a resposta do CheapShark em Ofertas (PC, USD)."""
-    ofertas: list[Oferta] = []
-    if not isinstance(brutos, list):
-        return ofertas
-    for item in brutos:
-        try:
-            titulo = str(item["title"]).strip()
-            preco = float(item["salePrice"])
-            normal = float(item["normalPrice"])
-            desconto = round(float(item["savings"]))
-            deal_id = str(item["dealID"])
-        except (KeyError, TypeError, ValueError):
-            continue  # item torto da API não derruba o site
-        if preco <= 0 or not titulo:
-            continue
-        loja = LOJAS_CHEAPSHARK.get(str(item.get("storeID")), "Loja de PC")
-        try:
-            ofertas.append(
-                Oferta.de_dict(
-                    {
-                        "titulo": titulo,
-                        "plataforma": "PC",
-                        "loja": loja,
-                        "preco_novo": preco,
-                        "preco_antigo": normal if normal > preco else None,
-                        "desconto_pct": desconto if 0 < desconto < 100 else None,
-                        "historico": desconto >= 90,
-                        "conferido_em": hoje.isoformat(),
-                        "link": f"https://www.cheapshark.com/redirect?dealID={deal_id}",
-                        "nota": "Preço em dólar via CheapShark — confere o valor final em reais na loja.",
-                        "fonte": "CheapShark API",
-                        "moeda": "USD",
-                    }
-                )
-            )
-        except OfertaInvalida:
-            continue
-    return ofertas
-
-
-def ofertas_cheapshark(
-    raiz: Path,
-    hoje: date | None = None,
-    buscar: BuscarJson = buscar_json,
-) -> list[Oferta]:
-    """Busca no CheapShark com cache; offline = cache velho ou nada."""
-    hoje = hoje or date.today()
-    cache = raiz / "data" / "cache" / "cheapshark.json"
-    try:
-        brutos = buscar(CHEAPSHARK_URL)
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(
-            json.dumps(
-                {
-                    "coletado_em": datetime.now(timezone.utc).isoformat(),
-                    "deals": brutos,
-                },
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
-    except Exception:
-        # Sem rede (ou API fora do ar): usa o último cache, se existir.
-        if not cache.exists():
-            return []
-        try:
-            brutos = json.loads(cache.read_text(encoding="utf-8")).get("deals", [])
-        except (ValueError, AttributeError):
-            return []
-    return converter_cheapshark(brutos, hoje)
-
-
 def converter_itad(brutos: object, hoje: date) -> list[Oferta]:
     """Converte deals do IsThereAnyDeal (formato /deals/v2, defensivo)."""
     ofertas: list[Oferta] = []
@@ -159,14 +76,14 @@ def converter_itad(brutos: object, hoje: date) -> list[Oferta]:
             deal = item["deal"]
             titulo = str(item["title"]).strip()
             preco = float(deal["price"]["amount"])
-            moeda = str(deal["price"].get("currency", "USD")).upper()
+            moeda = str(deal["price"].get("currency", "")).upper()
             normal = float(deal["regular"]["amount"])
             desconto = int(deal["cut"])
             loja = str(deal["shop"]["name"])
             link = str(deal["url"])
         except (KeyError, TypeError, ValueError):
             continue
-        if preco <= 0 or moeda not in ("BRL", "USD"):
+        if preco <= 0 or moeda != "BRL":  # site só em reais
             continue
         try:
             ofertas.append(
@@ -305,7 +222,11 @@ def coletar_steam(buscar: BuscarJson = buscar_json) -> list[dict]:
             continue
         try:
             detalhes = buscar(STEAM_DETALHES_URL.format(appid=appid))
-            preco = detalhes[str(appid)]["data"]["price_overview"]
+            dados = detalhes[str(appid)]["data"]
+            preco = dados["price_overview"]
+            # Capa real que a Steam devolve (header com hash nos jogos
+            # novos). Montar capsule_616x353 na mão quebra: 404.
+            capa = dados.get("header_image") or dados.get("capsule_image")
             final = int(preco["final"])
             inicial = int(preco["initial"])
             desconto = int(preco["discount_percent"])
@@ -320,11 +241,7 @@ def coletar_steam(buscar: BuscarJson = buscar_json) -> list[dict]:
             "preco_final_centavos": final,
             "preco_inicial_centavos": inicial,
             "desconto_pct": desconto,
-            # Capa grande canônica do CDN; a pequena da busca é a reserva.
-            "imagem": (
-                "https://shared.akamai.steamstatic.com/store_item_assets/"
-                f"steam/apps/{appid}/capsule_616x353.jpg"
-            ),
+            "imagem": capa,
             "imagem_reserva": candidato.get("logo"),
             "validade": None,  # appdetails não informa; não chuto prazo
         }
