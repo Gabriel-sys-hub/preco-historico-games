@@ -98,3 +98,40 @@ h2 { font-size: 1.5rem; margin: 0 0 16px; }
   border-radius: var(--raio); background: var(--superficie); color: var(--mutado); font-size: .9rem;
 }
 footer { border-top: 1px solid var(--borda); padding: 24px 0 36px; margin-top: 24px; color: var(--mutado); }
+
+/* Áreas, abas e mídia dos cards */
+.topo nav a.atual { color: var(--amarelo); }
+.hero-area { padding: 32px 0 8px; }
+.voltar { margin: 0 0 6px; }
+.abas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.aba {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--borda);
+  background: var(--superficie); color: var(--mutado); font-weight: 800; cursor: pointer;
+}
+.aba:hover { color: var(--amarelo); border-color: var(--amarelo); }
+.aba.ativa { background: var(--amarelo); color: #241a00; border-color: var(--amarelo); }
+.areas-links { color: var(--mutado); margin-top: 18px; }
+.midia {
+  margin: -16px -16px 4px; aspect-ratio: 460 / 215; position: relative;
+  border-radius: var(--raio) var(--raio) 0 0; overflow: hidden; background: var(--superficie-2);
+}
+.midia img, .midia video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.midia video { position: absolute; inset: 0; }
+.arte-fallback {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  font-size: 3rem; font-weight: 900; letter-spacing: .04em; color: rgba(255,255,255,.85);
+}
+.midia-nintendo { background: linear-gradient(135deg, #e60012, #7a000a); }
+.midia-playstation { background: linear-gradient(135deg, #0070d1, #0a2a5e); }
+.midia-xbox { background: linear-gradient(135deg, #107c10, #063d06); }
+.midia-pc { background: linear-gradient(135deg, #4b5563, #17112b); }
+.selo-play {
+  position: absolute; right: 8px; bottom: 8px; font-size: .72rem; font-weight: 800;
+  background: rgba(0,0,0,.65); color: #fff; padding: 3px 9px; border-radius: 999px;
+  pointer-events: none;
+}
+.midia.tocando .selo-play { display: none; }
+.midia:focus-visible { outline: 2px solid var(--amarelo); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .midia video { display: none; }
+}
