@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC</title>
+<meta name="description" content="Promoções de jogos conferidas todo dia: Nintendo Switch, PlayStation, Xbox e PC, com desconto, loja e data da conferência.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="container topo-interno">
+    <a class="marca" href="#">🏷️ Preço Histórico <span>Games</span></a>
+    <nav>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#cupons">Cupons</a>
+      <a href="#sobre">Como funciona</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Jogo bom não precisa custar caro.</h1>
+    <p>Eu confiro promoções de <strong>Nintendo, PlayStation, Xbox e PC</strong> todo dia e posto aqui só o que vale a pena — com preço, desconto, loja e a data em que conferi.</p>
+    <p class="hero-meta">{{ total_ofertas }} ofertas no ar · página gerada em {{ gerado_em }}</p>
+    <div class="hero-botoes">
+      <a class="botao botao-youtube" href="{{ links.youtube }}" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="botao botao-whatsapp" href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp de ofertas</a>
+      <a class="botao botao-instagram" href="{{ links.instagram }}" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <section id="ofertas">
+    <h2>Ofertas de hoje</h2>
+    <div class="controles">
+      <div class="filtros" role="group" aria-label="Filtrar por plataforma">
+        <button class="filtro ativo" data-plataforma="Todas">Todas</button>
+        {% for plataforma in plataformas %}
+        <button class="filtro" data-plataforma="{{ plataforma }}">{{ plataforma }}</button>
+        {% endfor %}
+      </div>
+      <input id="busca" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo">
+      <select id="ordenar" aria-label="Ordenar ofertas">
+        <option value="desconto">Maior desconto</option>
+        <option value="preco">Menor preço</option>
+      </select>
+    </div>
+
+    <div class="grade" id="grade">
+      {% for oferta in ofertas %}
+      <article class="card" data-plataforma="{{ oferta.plataforma }}"
+               data-titulo="{{ oferta.titulo|lower }}"
+               data-preco="{{ oferta.preco_novo }}"
+               data-desconto="{{ oferta.desconto_pct or 0 }}">
+        <div class="card-topo">
+          <span class="selo-plataforma selo-{{ oferta.plataforma|lower }}">{{ oferta.plataforma }}</span>
+          {% if oferta.desconto_pct %}<span class="selo-desconto">-{{ oferta.desconto_pct }}%</span>{% endif %}
+          {% if oferta.historico %}<span class="selo-historico">🏷️ preço histórico</span>{% endif %}
+        </div>
+        <h3>{{ oferta.titulo }}</h3>
+        <p class="loja">{{ oferta.loja }}</p>
+        <p class="precos">
+          {% if oferta.preco_antigo_formatado %}<s>{{ oferta.preco_antigo_formatado }}</s>{% endif %}
+          <strong>{{ oferta.preco_formatado }}</strong>
+        </p>
+        {% if oferta.nota %}<p class="nota">{{ oferta.nota }}</p>{% endif %}
+        <p class="meta">Conferido em {{ oferta.conferido_em.strftime('%d/%m/%Y') }}{% if oferta.validade %} · até {{ oferta.validade.strftime('%d/%m/%Y') }}{% endif %}</p>
+        {% if oferta.link %}
+        <a class="botao botao-comprar" href="{{ oferta.link }}" target="_blank" rel="noopener sponsored">Ver na loja</a>
+        {% else %}
+        <span class="sem-link">Confira direto na {{ oferta.loja }}</span>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <p id="vazio" class="vazio" hidden>Nenhuma oferta nessa plataforma por enquanto — amanhã eu confiro de novo. 👀</p>
+  </section>
+
+  <section id="cupons">
+    <h2>Cupons ativos</h2>
+    {% if cupons %}
+    <div class="grade grade-cupons">
+      {% for cupom in cupons %}
+      <article class="card card-cupom">
+        <p class="cupom-codigo">{{ cupom.codigo }}</p>
+        <p class="loja">{{ cupom.loja }}</p>
+        <p>{{ cupom.descricao }}</p>
+        <p class="meta">Conferido em {{ cupom.conferido_em.strftime('%d/%m/%Y') }}{% if cupom.validade %} · até {{ cupom.validade.strftime('%d/%m/%Y') }}{% endif %}</p>
+        <button class="botao botao-copiar" data-codigo="{{ cupom.codigo }}">Copiar cupom</button>
+        {% if cupom.link %}<a class="botao botao-comprar" href="{{ cupom.link }}" target="_blank" rel="noopener sponsored">Usar na loja</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="vazio">Nenhum cupom ativo conferido hoje. Quando aparecer um que preste, ele entra aqui.</p>
+    {% endif %}
+  </section>
+
+  <section id="sobre">
+    <h2>Como funciona</h2>
+    <p>Todo dia eu varro as lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon), comparo com o preço cheio e só posto desconto de verdade. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
+    <p>O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
+  </section>
+
+  <aside class="disclosure">
+    <strong>#publi</strong> — alguns links deste site são de afiliado: se tu comprar por eles, eu ganho uma comissão sem custo extra pra ti, e isso ajuda a manter o canal no ar. Como associado da Amazon, eu ganho com compras qualificadas.
+  </aside>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Preço Histórico Games · feito por Gabriel Pimentel Fernandes</p>
+    <p>
+      <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube @PrecoHistoricoGames</a> ·
+      <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="{{ links.instagram }}" target="_blank" rel="noopener">Instagram @precohistoricogames</a>
+    </p>
+    <p class="meta">Preços conferidos nas datas de cada card e sujeitos a mudança pelas lojas.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
