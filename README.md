@@ -2,7 +2,7 @@
 
 Eu sou o Gabriel e criei este site como a vitrine do meu canal **Preço Histórico Games**: todo dia eu confiro promoções de jogos de Nintendo, PlayStation, Xbox e PC, e posto aqui só desconto de verdade — com preço antigo, preço novo, loja e a data em que conferi.
 
-A ideia é simples: jogo bom não precisa custar caro, mas promoção boa some rápido. Então eu junto tudo num lugar só, com hero com as melhores ofertas, mini abas por plataforma, busca, ordenação por desconto e paginação, pra tu achar em segundos o que vale a pena hoje. Cada card tem a capa oficial do jogo e, passando o mouse, a box abre um pouco e toca uma prévia do trailer maior — tirou o mouse, o vídeo para e volta a capa. Cada plataforma tem sua área própria (Nintendo, PlayStation, Xbox, PC, Físicos e hardware, Periféricos e Cupons).
+A ideia é simples: jogo bom não precisa custar caro, mas promoção boa some rápido. Então eu junto tudo num lugar só, com hero com as melhores ofertas, tiles de categoria, mini abas por plataforma, busca em destaque, filtros combináveis por gênero, faixa de preço, desconto mínimo e loja, ordenação por relevância/desconto/preço/validade e paginação, pra tu achar em segundos o que vale a pena hoje. Cada card tem a capa oficial do jogo e, passando o mouse, a box abre um pouco e toca uma prévia do trailer maior — tirou o mouse, o vídeo para e volta a capa. Cada plataforma tem sua área própria (Nintendo, PlayStation, Xbox, PC, Físicos e hardware, Periféricos e Cupons).
 
 ## Como funciona
 
@@ -18,7 +18,7 @@ A ideia é simples: jogo bom não precisa custar caro, mas promoção boa some r
 python -m venv .venv
 source .venv/bin/activate   # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.fontes --atualizar-tudo   # Steam + GOG + Epic em reais p/ data/cache/
+python -m src.fontes --atualizar-tudo   # Steam + GOG + Epic + eShop em reais p/ data/cache/
 python -m src.midia         # atualiza capa/trailer no cache (opcional, usa rede)
 python -m src.gerador       # gera dist/ (home + áreas + físicos/hardware + cupons)
 python -m http.server -d dist 8000
@@ -28,7 +28,7 @@ Aí é só abrir http://localhost:8000. Pra só validar os dados sem gerar o sit
 
 ## Publicando
 
-O deploy é automático no GitHub Pages pelo workflow em `.github/workflows/pages.yml`: a cada push na `main`, na mão (workflow_dispatch) e **de hora em hora** ele roda os testes, varre os preços da Steam, da GOG e da Epic em reais (`--com-apis`, com fallback pro cache se a rede falhar), gera o site e publica direto, sem commit automático. Promoção que acabou sai sozinha: oferta e cupom com `validade` passada somem na geração, e as novas da Steam entram na varredura seguinte. Console é curadoria minha em `data/ofertas.json` — entra quando eu registro e expira pela validade que eu cadastro.
+O deploy é automático no GitHub Pages pelo workflow em `.github/workflows/pages.yml`: a cada push na `main`, na mão (workflow_dispatch) e **de hora em hora** ele roda os testes, varre os preços da Steam, da GOG, da eShop Brasil e da Epic em reais (`--com-apis`, com fallback pro cache se a rede falhar), gera o site e publica direto, sem commit automático. Promoção que acabou sai sozinha: oferta e cupom com `validade` passada somem na geração, e as novas da Steam entram na varredura seguinte. Nintendo entra automático da eShop (abaixo); PlayStation/Xbox e destaques são curadoria minha em `data/ofertas.json` e expiram pela validade que eu cadastro.
 
 ## Estrutura
 
@@ -51,14 +51,15 @@ Me acha também no [YouTube](https://www.youtube.com/@PrecoHistoricoGames), no [
 
 Sendo bem direto sobre como esse tipo de site se alimenta:
 
-1. **Curadoria manual — minha fonte principal.** As ofertas de console (Nintendo, PlayStation, Xbox) e as melhores de PC eu confiro na loja e registro em `data/ofertas.json`, com preço, data da conferência e link. Não existe API pública oficial da eShop ou da PS Store pra puxar promoção automaticamente; site de curadoria trabalha assim mesmo, na mão, e é isso que garante que o preço postado é o preço que eu vi.
-2. **Steam oficial (automática, PC em reais).** Pagino a busca de especiais da loja (`cc=br&l=portuguese`, 50 por página) até centenas de jogos e confirmo o preço em `appdetails` em lote — só entra o que a própria Steam cotar em **R$** com desconto, com capa oficial e link comum da loja (Steam não me paga afiliado; o card marca a fonte e a data da coleta). Cache commitado em `data/cache/steam.json`: o build padrão lê o cache e continua offline.
-3. **GOG (automática, PC em reais).** O catálogo público da loja (`catalog.gog.com`) cota em dólar se eu não pedir `currencyCode=BRL` — peço, confiro a moeda item a item e só entra BRL com desconto, paginado. Cache em `data/cache/gog.json`.
-4. **Epic Games Store (automática, rende pouco).** O GraphQL público não responde anônimo; o endpoint público de promoções quase só traz jogo grátis. Fica defensivo: só entra oferta paga com desconto cotada em BRL. Cache em `data/cache/epic.json`.
-5. **CheapShark: fora.** A API cota em dólar e este site é só em reais — fonte removida do build e do workflow, e a validação rejeita qualquer oferta que não seja BRL.
-6. **IsThereAnyDeal (opcional, só PC).** A estrutura tá pronta em `src/fontes.py`, mas desligada: ela só liga se existir a variável de ambiente `ITAD_API_KEY`, e só entra oferta cotada em reais (chave gratuita no cadastro de app em [docs.isthereanydeal.com](https://docs.isthereanydeal.com); no GitHub Actions, ela entra como secret, nunca no código).
-7. **Amazon PA-API: ainda não.** A API de produtos da Amazon exige conta de afiliado com vendas qualificadas recentes pra liberar acesso. Enquanto isso, as áreas **Físicos e hardware** (`data/fisicos.json`) e **Periféricos** (`data/perifericos.json` — mouse, teclado, headset, monitor, cadeira, controle, mousepad, webcam/microfone) juntam jogo em mídia física, console e setup com meu link de afiliado: preço só aparece quando eu conferi (com data); sem link direto do produto, o botão abre a busca na Amazon com minha tag, rotulado como busca, e o preço é o que tiver lá. O código nunca inventa ASIN nem preço.
+1. **Curadoria manual.** PlayStation, Xbox e as melhores ofertas eu confiro na loja e registro em `data/ofertas.json`, com preço, data da conferência e link. Não existe API pública oficial da PS Store pra puxar promoção automaticamente.
+2. **eShop Brasil (automática, Nintendo em reais).** A loja da Nintendo BR usa busca Algolia pública no navegador (índice `store_all_products_pt_br`, chave de busca pública embutida no site) com faceta de promoções — são milhares de itens em oferta. Eu uso essa lista só como catálogo (título, nsuid, capa, gênero), em segmentos de plataforma × faixa de preço pra furar o teto de 1.000 hits da busca, e confirmo cada preço na API de preços da própria Nintendo (`api.ec.nintendo.com/v1/price?country=BR&lang=pt`, lotes de 50): só entra jogo base digital `onsale` com desconto cotado em BRL e validade futura, com link da eShop BR. O índice antigo `ncom_game_pt_br` está congelado em 2022, então preço dele eu não uso. Cache em `data/cache/eshop.json`.
+3. **Steam oficial (automática, PC em reais).** Pagino a busca de especiais da loja (`cc=br&l=portuguese`, 50 por página) até centenas de jogos e confirmo o preço em `appdetails` em lote — só entra o que a própria Steam cotar em **R$** com desconto, com capa oficial e link comum da loja (Steam não me paga afiliado; o card marca a fonte e a data da coleta). Cache commitado em `data/cache/steam.json`: o build padrão lê o cache e continua offline.
+4. **GOG (automática, PC em reais).** O catálogo público da loja (`catalog.gog.com`) cota em dólar se eu não pedir `currencyCode=BRL` — peço, confiro a moeda item a item e só entra BRL com desconto, paginado. Cache em `data/cache/gog.json`.
+5. **Epic Games Store (automática, rende pouco).** O GraphQL público não responde anônimo; o endpoint público de promoções quase só traz jogo grátis. Fica defensivo: só entra oferta paga com desconto cotada em BRL. Cache em `data/cache/epic.json`.
+6. **CheapShark: fora.** A API cota em dólar e este site é só em reais — fonte removida do build e do workflow, e a validação rejeita qualquer oferta que não seja BRL.
+7. **IsThereAnyDeal (opcional, só PC).** A estrutura tá pronta em `src/fontes.py`, mas desligada: ela só liga se existir a variável de ambiente `ITAD_API_KEY`, e só entra oferta cotada em reais (chave gratuita no cadastro de app em [docs.isthereanydeal.com](https://docs.isthereanydeal.com); no GitHub Actions, ela entra como secret, nunca no código).
+8. **Amazon PA-API: ainda não.** A API de produtos da Amazon exige conta de afiliado com vendas qualificadas recentes pra liberar acesso. Enquanto isso, as áreas **Físicos e hardware** (`data/fisicos.json`) e **Periféricos** (`data/perifericos.json` — mouse, teclado, headset, monitor, cadeira, controle, mousepad, webcam/microfone) juntam jogo em mídia física, console e setup com meu link de afiliado: preço só aparece quando eu conferi (com data); sem link direto do produto, o botão abre a busca na Amazon com minha tag, rotulado como busca, e o preço é o que tiver lá. O código nunca inventa ASIN nem preço.
 
-Resumo: curadoria manda no console e nos destaques, Steam e GOG enchem a área de PC em reais (centenas de ofertas), e o build nunca depende de rede pra funcionar — sem rede, ele usa o último cache.
+Resumo: curadoria manda nos destaques, eShop enche a área Nintendo e Steam/GOG a de PC em reais (centenas de ofertas em cada uma), gênero vem da fonte de cada jogo (sem gênero informado, o card só fica fora do filtro de gênero), e o build nunca depende de rede pra funcionar — sem rede, ele usa o último cache.
 
 Repositório: `preco-historico-games` — publicado em https://gabriel-sys-hub.github.io/preco-historico-games/
