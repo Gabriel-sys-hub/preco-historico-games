@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"  # 9h em Brasília: republica com Steam fresca
 
 permissions:
   contents: read
@@ -27,7 +29,7 @@ jobs:
       - name: Rodar testes
         run: python -m pytest -q
       - name: Gerar o site
-        run: python -m src.gerador
+        run: python -m src.gerador --com-apis
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
