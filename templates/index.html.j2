@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if pagina == 'index' %}Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC{% elif pagina == 'cupons' %}Cupons — Preço Histórico Games{% else %}Ofertas {{ rotulo_pagina }} — Preço Histórico Games{% endif %}</title>
+<title>{% if pagina == 'index' %}Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC{% elif pagina == 'cupons' %}Cupons — Preço Histórico Games{% elif pagina == 'fisicos' %}Físicos e hardware — Preço Histórico Games{% else %}Ofertas {{ rotulo_pagina }} — Preço Histórico Games{% endif %}</title>
 <meta name="description" content="Promoções de jogos conferidas todo dia: Nintendo Switch, PlayStation, Xbox e PC, com desconto, loja e data da conferência.">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -25,7 +25,23 @@
   <div class="container">
     <h1>Jogo bom não precisa custar caro.</h1>
     <p>Eu confiro promoções de <strong>Nintendo, PlayStation, Xbox e PC</strong> todo dia e posto aqui só o que vale a pena — com preço, desconto, loja e a data em que conferi. Passa o mouse num card pra ver o trailer. 🎬</p>
-    <p class="hero-meta">{{ total_ofertas }} ofertas no ar · página gerada em {{ gerado_em }}</p>
+    <p class="hero-meta">{{ total_ofertas }} ofertas no ar · {{ fisicos|length }} itens físicos/hardware · preços varridos de hora em hora · página gerada em {{ gerado_em }}</p>
+    {% if destaques %}
+    <div class="hero-ofertas" aria-label="Melhores ofertas agora">
+      {% for oferta in destaques %}
+      <a class="hero-card{% if loop.first %} hero-card-principal{% endif %}" href="{{ oferta.link or '#ofertas' }}"{% if oferta.link %} target="_blank" rel="noopener sponsored"{% endif %}>
+        <img src="{{ oferta.imagem }}" alt="Capa de {{ oferta.titulo }}"{% if not loop.first %} loading="lazy"{% endif %}{% if oferta.imagem_reserva %} data-reserva="{{ oferta.imagem_reserva }}"{% endif %} data-iniciais="{{ oferta.iniciais }}">
+        <span class="hero-card-info">
+          {% if oferta.desconto_pct %}<span class="selo-desconto">-{{ oferta.desconto_pct }}%</span>{% endif %}
+          {% if oferta.historico %}<span class="selo-historico">🏷️ preço histórico</span>{% endif %}
+          <strong class="hero-titulo">{{ oferta.titulo }}</strong>
+          <span class="hero-preco">{% if oferta.preco_antigo_formatado %}<s>{{ oferta.preco_antigo_formatado }}</s> {% endif %}{{ oferta.preco_formatado }}</span>
+          <span class="hero-loja">{{ oferta.plataforma }} · {{ oferta.loja }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
     <div class="hero-botoes">
       <a class="botao botao-youtube" href="{{ links.youtube }}" target="_blank" rel="noopener">▶ YouTube</a>
       <a class="botao botao-whatsapp" href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp de ofertas</a>
@@ -37,8 +53,8 @@
 <section class="hero hero-area">
   <div class="container">
     <p class="voltar"><a href="index.html">← Voltar pros destaques</a></p>
-    <h1>{% if pagina == 'cupons' %}Cupons ativos{% else %}Ofertas {{ rotulo_pagina }}{% endif %}</h1>
-    <p class="hero-meta">{{ ofertas|length if pagina != 'cupons' else cupons|length }} {{ 'cupons' if pagina == 'cupons' else 'ofertas' }} · página gerada em {{ gerado_em }}</p>
+    <h1>{% if pagina == 'cupons' %}Cupons ativos{% elif pagina == 'fisicos' %}Físicos e hardware{% else %}Ofertas {{ rotulo_pagina }}{% endif %}</h1>
+    <p class="hero-meta">{% if pagina == 'cupons' %}{{ cupons|length }} cupons{% elif pagina == 'fisicos' %}{{ fisicos|length }} itens · jogos em mídia física, consoles e acessórios{% else %}{{ ofertas|length }} ofertas{% endif %} · página gerada em {{ gerado_em }}</p>
   </div>
 </section>
 {% endif %}
@@ -51,7 +67,7 @@
          data-historico="{{ 1 if oferta.historico else 0 }}">
   <figure class="midia midia-{{ oferta.plataforma|lower }}"{% if oferta.video %} data-video="{{ oferta.video }}" tabindex="0" role="button" aria-label="Ver prévia de {{ oferta.titulo }}"{% endif %}>
     {% if oferta.imagem %}
-    <img src="{{ oferta.imagem }}" alt="Capa de {{ oferta.titulo }}" loading="lazy"{% if oferta.imagem_reserva %} onerror="this.onerror=null;this.src='{{ oferta.imagem_reserva }}'"{% endif %}>
+    <img src="{{ oferta.imagem }}" alt="Capa de {{ oferta.titulo }}" loading="lazy"{% if oferta.imagem_reserva %} data-reserva="{{ oferta.imagem_reserva }}"{% endif %} data-iniciais="{{ oferta.iniciais }}">
     {% else %}
     <span class="arte-fallback" aria-hidden="true">{{ oferta.iniciais }}</span>
     {% endif %}
@@ -78,6 +94,46 @@
 </article>
 {% endmacro %}
 
+{% macro card_fisico(item) %}
+<article class="card card-fisico" data-categoria="{{ item.categoria }}" data-plataforma="{{ item.plataforma }}">
+  <figure class="midia midia-{{ item.plataforma|lower }}">
+    {% if item.imagem %}
+    <img src="{{ item.imagem }}" alt="Foto de {{ item.titulo }}" loading="lazy" data-iniciais="{{ item.iniciais }}">
+    {% else %}
+    <span class="arte-fallback" aria-hidden="true">{{ item.icone }}</span>
+    {% endif %}
+  </figure>
+  <div class="card-topo">
+    <span class="selo-plataforma selo-{{ item.plataforma|lower }}">{{ item.plataforma }}</span>
+    <span class="selo-categoria">{{ item.categoria }}</span>
+    {% if item.desconto_pct %}<span class="selo-desconto">-{{ item.desconto_pct }}%</span>{% endif %}
+  </div>
+  <h3>{{ item.titulo }}</h3>
+  <p class="loja">{{ item.loja }}{% if item.eh_busca %} · busca com meu link de afiliado{% endif %}</p>
+  {% if item.preco_formatado %}
+  <p class="precos">
+    {% if item.preco_antigo_formatado %}<s>{{ item.preco_antigo_formatado }}</s>{% endif %}
+    <strong>{{ item.preco_formatado }}</strong>
+  </p>
+  {% else %}
+  <p class="precos"><strong class="preco-consultar">Ver preço na Amazon</strong></p>
+  {% endif %}
+  {% if item.nota %}<p class="nota nota-fisico">{{ item.nota }}</p>{% endif %}
+  {% if item.conferido_em %}<p class="meta">Preço conferido em {{ item.conferido_em.strftime('%d/%m/%Y') }}{% if item.fonte %} · {{ item.fonte }}{% endif %}</p>{% endif %}
+  <a class="botao botao-comprar" href="{{ item.link_final }}" target="_blank" rel="noopener sponsored">{% if item.eh_busca %}Buscar na Amazon{% else %}Ver na Amazon{% endif %}</a>
+</article>
+{% endmacro %}
+
+{% macro grade_fisicos() %}
+{% if fisicos %}
+<div class="grade grade-fisicos">
+  {% for item in fisicos %}{{ card_fisico(item) }}{% endfor %}
+</div>
+{% else %}
+<p class="vazio">Nenhum item físico cadastrado por enquanto.</p>
+{% endif %}
+{% endmacro %}
+
 {% macro grade_cupons() %}
 {% if cupons %}
 <div class="grade grade-cupons">
@@ -98,7 +154,7 @@
 {% endmacro %}
 
 <main class="container">
-  {% if pagina != 'cupons' %}
+  {% if pagina not in ('cupons', 'fisicos') %}
   <section id="ofertas">
     {% if pagina == 'index' %}
     <div class="abas" role="tablist" aria-label="Áreas de ofertas">
@@ -106,6 +162,7 @@
       {% for plataforma in plataformas %}
       <button class="aba" role="tab" aria-selected="false" data-aba="{{ plataforma }}">{{ plataforma }}</button>
       {% endfor %}
+      <button class="aba" role="tab" aria-selected="false" data-aba="fisicos">📦 Físicos e hardware</button>
       <button class="aba" role="tab" aria-selected="false" data-aba="cupons">🎟️ Cupons</button>
     </div>
     {% else %}
@@ -122,26 +179,37 @@
     <div class="grade" id="grade">
       {% for oferta in ofertas %}{{ card_oferta(oferta) }}{% endfor %}
     </div>
+    <nav id="paginacao" class="paginacao" aria-label="Páginas de ofertas" hidden></nav>
     <p id="vazio" class="vazio" hidden>Nenhuma oferta nessa área por enquanto — amanhã eu confiro de novo. 👀</p>
     {% if pagina == 'index' %}
     <p class="areas-links">Área completa:
       {% for slug, rotulo, plataforma in areas if plataforma %}<a href="{{ slug }}.html">{{ rotulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-      · <a href="cupons.html">Cupons</a>
+      · <a href="fisicos.html">Físicos e hardware</a> · <a href="cupons.html">Cupons</a>
     </p>
     {% endif %}
   </section>
   {% endif %}
 
+{% if pagina in ('index', 'fisicos') %}
+  <section id="fisicos"{% if pagina == 'index' %} hidden{% endif %}>
+    <h2>Físicos e hardware</h2>
+    <p class="secao-intro">Jogo em mídia física, console e acessório pra quem prefere a caixinha na estante. Os botões levam pra Amazon com meu link de afiliado (#publi): quando eu não tenho o link direto do produto, o botão abre a <strong>busca</strong> na Amazon — aí o preço é o que tiver lá na hora, confere vendedor e valor final antes de fechar.</p>
+    {{ grade_fisicos() }}
+  </section>
+{% endif %}
+
+{% if pagina in ('index', 'cupons') %}
   <section id="cupons"{% if pagina == 'index' %} hidden{% endif %}>
     <h2>Cupons ativos</h2>
     {{ grade_cupons() }}
   </section>
+{% endif %}
 
   {% if pagina == 'index' %}
   <section id="sobre">
     <h2>Como funciona</h2>
-    <p>Todo dia eu varro as lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto da API oficial da Steam, em reais, marcado como “via Steam API” no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
-    <p>O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
+    <p>De hora em hora o site varre a Steam em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto da API oficial da Steam, em reais, marcado como “via Steam API” no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
+    <p>Na aba <strong>📦 Físicos e hardware</strong> ficam os jogos em mídia física, consoles e acessórios, com link de afiliado da Amazon. O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </section>
   {% endif %}
 
