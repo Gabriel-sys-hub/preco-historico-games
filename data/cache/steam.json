@@ -1,0 +1,505 @@
+{
+ "coletado_em": "2026-12-21T13:04:54.420304+00:00",
+ "itens": [
+  {
+   "appid": 534380,
+   "nome": "Dying Light 2 Stay Human: Reloaded Edition",
+   "preco_final_centavos": 2490,
+   "preco_inicial_centavos": 24900,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/e67370be55f518fbfb3dd41a6718e06ddcded4d2/capsule_sm_120.jpg?t=1797615303",
+   "validade": null
+  },
+  {
+   "appid": 2208920,
+   "nome": "Assassin's Creed Valhalla",
+   "preco_final_centavos": 1999,
+   "preco_inicial_centavos": 19999,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/capsule_sm_120.jpg?t=1795528347",
+   "validade": null
+  },
+  {
+   "appid": 990080,
+   "nome": "Hogwarts Legacy",
+   "preco_final_centavos": 2499,
+   "preco_inicial_centavos": 24999,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/4617336bf98ab04289173328838f18303673457f/capsule_sm_120.jpg?t=1790708992",
+   "validade": null
+  },
+  {
+   "appid": 1282100,
+   "nome": "REMNANT II®",
+   "preco_final_centavos": 1999,
+   "preco_inicial_centavos": 19999,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282100/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/capsule_sm_120.jpg?t=1764659459",
+   "validade": null
+  },
+  {
+   "appid": 361420,
+   "nome": "ASTRONEER",
+   "preco_final_centavos": 889,
+   "preco_inicial_centavos": 8899,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/361420/7d4b9d3d63fba4a91535a30dc636e98ba81b7f28/capsule_sm_120_alt_assets_0.jpg?t=1797445319",
+   "validade": null
+  },
+  {
+   "appid": 1149460,
+   "nome": "ICARUS",
+   "preco_final_centavos": 1099,
+   "preco_inicial_centavos": 10999,
+   "desconto_pct": 90,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1149460/a28c2bdd92b1f282815ad66a7beb41b175ae244c/capsule_sm_120.jpg?t=1796853765",
+   "validade": null
+  },
+  {
+   "appid": 1426210,
+   "nome": "It Takes Two",
+   "preco_final_centavos": 3980,
+   "preco_inicial_centavos": 19900,
+   "desconto_pct": 80,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_616x353.jpg?t=1796999535",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_184x69.jpg?t=1796999535",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 2183900,
+   "nome": "Warhammer 40,000: Space Marine 2",
+   "preco_final_centavos": 4797,
+   "preco_inicial_centavos": 19990,
+   "desconto_pct": 76,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2183900/capsule_sm_120.jpg?t=1796377677",
+   "validade": null
+  },
+  {
+   "appid": 1174180,
+   "nome": "Red Dead Redemption 2",
+   "preco_final_centavos": 7497,
+   "preco_inicial_centavos": 29990,
+   "desconto_pct": 75,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg?t=1759502961",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_184x69.jpg?t=1759502961",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 1172620,
+   "nome": "Sea of Thieves: 2026 Edition",
+   "preco_final_centavos": 2749,
+   "preco_inicial_centavos": 10999,
+   "desconto_pct": 75,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/1617656502fd33cb55deaff55fe1ffada0c51e18/capsule_616x353.jpg?t=1793617680",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_184x69.jpg?t=1793617680",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 227300,
+   "nome": "Euro Truck Simulator 2",
+   "preco_final_centavos": 1674,
+   "preco_inicial_centavos": 6699,
+   "desconto_pct": 75,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_sm_120.jpg?t=1797325380",
+   "validade": null
+  },
+  {
+   "appid": 2050650,
+   "nome": "Resident Evil 4",
+   "preco_final_centavos": 4225,
+   "preco_inicial_centavos": 16900,
+   "desconto_pct": 75,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_sm_120.jpg?t=1772502922",
+   "validade": null
+  },
+  {
+   "appid": 2399830,
+   "nome": "ARK: Survival Ascended",
+   "preco_final_centavos": 5500,
+   "preco_inicial_centavos": 22000,
+   "desconto_pct": 75,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/dce348bb9faef2c1973d04aa8a87bff18e29699b/capsule_sm_120.jpg?t=1797457053",
+   "validade": null
+  },
+  {
+   "appid": 1326470,
+   "nome": "Sons Of The Forest",
+   "preco_final_centavos": 2402,
+   "preco_inicial_centavos": 8899,
+   "desconto_pct": 73,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_616x353.jpg?t=1708624856",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_184x69.jpg?t=1708624856",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 2124490,
+   "nome": "SILENT HILL 2",
+   "preco_final_centavos": 7990,
+   "preco_inicial_centavos": 28536,
+   "desconto_pct": 72,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_sm_120.jpg?t=1744248682",
+   "validade": null
+  },
+  {
+   "appid": 1091500,
+   "nome": "Cyberpunk 2077",
+   "preco_final_centavos": 5997,
+   "preco_inicial_centavos": 19990,
+   "desconto_pct": 70,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/a757b56d2078be8b09a04e2ad531f1fefafaa129/capsule_616x353.jpg?t=1794474878",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_184x69.jpg?t=1794474878",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 1771300,
+   "nome": "Kingdom Come: Deliverance II",
+   "preco_final_centavos": 8970,
+   "preco_inicial_centavos": 29900,
+   "desconto_pct": 70,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/ce21314cc82a0f5c19ad1ba80294ad4b04364f66/capsule_sm_120.jpg?t=1796829096",
+   "validade": null
+  },
+  {
+   "appid": 12210,
+   "nome": "Grand Theft Auto IV: The Complete Edition",
+   "preco_final_centavos": 2370,
+   "preco_inicial_centavos": 7900,
+   "desconto_pct": 70,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12210/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/capsule_sm_120.jpg?t=1721061564",
+   "validade": null
+  },
+  {
+   "appid": 1547000,
+   "nome": "Grand Theft Auto: San Andreas – The Definitive Edition",
+   "preco_final_centavos": 9896,
+   "preco_inicial_centavos": 29990,
+   "desconto_pct": 67,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1547000/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1547000/capsule_sm_120.jpg?t=1781138712",
+   "validade": null
+  },
+  {
+   "appid": 1259420,
+   "nome": "Days Gone",
+   "preco_final_centavos": 6583,
+   "preco_inicial_centavos": 19950,
+   "desconto_pct": 67,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259420/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1259420/capsule_sm_120.jpg?t=1750947718",
+   "validade": null
+  },
+  {
+   "appid": 4080220,
+   "nome": "EA SPORTS FC™ 27",
+   "preco_final_centavos": 11960,
+   "preco_inicial_centavos": 29900,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4080220/b2e806003c348d3348774cddb10e5b31cd787ecf/capsule_sm_120.jpg?t=1797596813",
+   "validade": null
+  },
+  {
+   "appid": 381210,
+   "nome": "Dead by Daylight",
+   "preco_final_centavos": 2799,
+   "preco_inicial_centavos": 6999,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/capsule_sm_120.jpg?t=1796752952",
+   "validade": null
+  },
+  {
+   "appid": 1817070,
+   "nome": "Marvel’s Spider-Man Remastered",
+   "preco_final_centavos": 9996,
+   "preco_inicial_centavos": 24990,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_sm_120.jpg?t=1787838689",
+   "validade": null
+  },
+  {
+   "appid": 1551360,
+   "nome": "Forza Horizon 5",
+   "preco_final_centavos": 9960,
+   "preco_inicial_centavos": 24900,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/capsule_sm_120.jpg?t=1788546569",
+   "validade": null
+  },
+  {
+   "appid": 1593500,
+   "nome": "God of War",
+   "preco_final_centavos": 7996,
+   "preco_inicial_centavos": 19990,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/capsule_sm_120.jpg?t=1763059412",
+   "validade": null
+  },
+  {
+   "appid": 4356430,
+   "nome": "NBA 2K27",
+   "preco_final_centavos": 13960,
+   "preco_inicial_centavos": 34900,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4356430/92d7aa92bafdd80d200ef25467a3680cf525836a/capsule_sm_120.jpg?t=1796237638",
+   "validade": null
+  },
+  {
+   "appid": 1144200,
+   "nome": "Ready or Not",
+   "preco_final_centavos": 5279,
+   "preco_inicial_centavos": 13199,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1144200/2f6ca7ad511531beb421122efb376141f068ebbb/capsule_sm_120.jpg?t=1796328284",
+   "validade": null
+  },
+  {
+   "appid": 2668510,
+   "nome": "Red Dead Redemption",
+   "preco_final_centavos": 9980,
+   "preco_inicial_centavos": 24950,
+   "desconto_pct": 60,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2668510/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2668510/c9c0dd50da5b3543c74beb11b6c806fb9fd88a8c/capsule_sm_120.jpg?t=1781132266",
+   "validade": null
+  },
+  {
+   "appid": 3240220,
+   "nome": "Grand Theft Auto V Enhanced",
+   "preco_final_centavos": 7495,
+   "preco_inicial_centavos": 14990,
+   "desconto_pct": 50,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1781187782",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/a318bd9affe8eee32984b18794b273c256e9b2d6/capsule_184x69.jpg?t=1781187782",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 814380,
+   "nome": "Sekiro™: Shadows Die Twice - GOTY Edition",
+   "preco_final_centavos": 13700,
+   "preco_inicial_centavos": 27400,
+   "desconto_pct": 50,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_184x69.jpg?t=1762888662",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 2215430,
+   "nome": "Ghost of Tsushima DIRECTOR'S CUT",
+   "preco_final_centavos": 12495,
+   "preco_inicial_centavos": 24990,
+   "desconto_pct": 50,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/capsule_sm_120.jpg?t=1763409398",
+   "validade": null
+  },
+  {
+   "appid": 1888930,
+   "nome": "The Last of Us™ Parte I",
+   "preco_final_centavos": 12495,
+   "preco_inicial_centavos": 24990,
+   "desconto_pct": 50,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/capsule_sm_120.jpg?t=1750959031",
+   "validade": null
+  },
+  {
+   "appid": 3764200,
+   "nome": "Resident Evil Requiem",
+   "preco_final_centavos": 17043,
+   "preco_inicial_centavos": 29900,
+   "desconto_pct": 43,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/64f506b9b6210df6055136e7017f2082957e5b22/capsule_sm_120.jpg?t=1797557257",
+   "validade": null
+  },
+  {
+   "appid": 2322010,
+   "nome": "God of War Ragnarök",
+   "preco_final_centavos": 14994,
+   "preco_inicial_centavos": 24990,
+   "desconto_pct": 40,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/capsule_sm_120.jpg?t=1776465233",
+   "validade": null
+  },
+  {
+   "appid": 413150,
+   "nome": "Stardew Valley",
+   "preco_final_centavos": 1499,
+   "preco_inicial_centavos": 2499,
+   "desconto_pct": 40,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/capsule_sm_120.jpg?t=1786554168",
+   "validade": null
+  },
+  {
+   "appid": 2138330,
+   "nome": "Cyberpunk 2077: Phantom Liberty",
+   "preco_final_centavos": 5999,
+   "preco_inicial_centavos": 9999,
+   "desconto_pct": 40,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138330/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2138330/3d2b6a051a7e2fc4ff654d95d6876c24d6dda13d/capsule_sm_120.jpg?t=1794474915",
+   "validade": null
+  },
+  {
+   "appid": 1245620,
+   "nome": "ELDEN RING",
+   "preco_final_centavos": 17842,
+   "preco_inicial_centavos": 27450,
+   "desconto_pct": 35,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_184x69.jpg?t=1790290043",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 1086940,
+   "nome": "Baldur's Gate 3",
+   "preco_final_centavos": 12999,
+   "preco_inicial_centavos": 19999,
+   "desconto_pct": 35,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1797422384",
+   "imagem_reserva": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/3dd81008e9c385caf68152450c22353f6a8abec9/capsule_184x69.jpg?t=1797422384",
+   "validade": "2027-01-04"
+  },
+  {
+   "appid": 108600,
+   "nome": "Project Zomboid",
+   "preco_final_centavos": 5627,
+   "preco_inicial_centavos": 8399,
+   "desconto_pct": 33,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108600/capsule_sm_120.jpg?t=1794338497",
+   "validade": null
+  },
+  {
+   "appid": 2651280,
+   "nome": "Marvel's Spider-Man 2",
+   "preco_final_centavos": 16743,
+   "preco_inicial_centavos": 24990,
+   "desconto_pct": 33,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2651280/379bd114fe5c23850555d1eb67fa8ac996bf702b/capsule_sm_120.jpg?t=1763569811",
+   "validade": null
+  },
+  {
+   "appid": 2531310,
+   "nome": "The Last of Us™ Parte II Remastered",
+   "preco_final_centavos": 13393,
+   "preco_inicial_centavos": 19990,
+   "desconto_pct": 33,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2531310/29904ca69ae022479d64207cc40ce549d0a68acb/capsule_sm_120.jpg?t=1750959180",
+   "validade": null
+  },
+  {
+   "appid": 4435490,
+   "nome": "Call of Duty®: Modern Warfare® 4",
+   "preco_final_centavos": 20930,
+   "preco_inicial_centavos": 29900,
+   "desconto_pct": 30,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_sm_120.jpg?t=1797360964",
+   "validade": null
+  },
+  {
+   "appid": 2358720,
+   "nome": "Black Myth: Wukong",
+   "preco_final_centavos": 16099,
+   "preco_inicial_centavos": 22999,
+   "desconto_pct": 30,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/b7f722ddd5e23503f598586aa3700dd4d827bb2d/capsule_sm_120.jpg?t=1760601605",
+   "validade": null
+  },
+  {
+   "appid": 1903340,
+   "nome": "Clair Obscur: Expedition 33",
+   "preco_final_centavos": 13930,
+   "preco_inicial_centavos": 19900,
+   "desconto_pct": 30,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/001d4a5d81e4bb9055b789240e78e04ef6e6da38/capsule_sm_120.jpg?t=1797521634",
+   "validade": null
+  },
+  {
+   "appid": 2483190,
+   "nome": "Forza Horizon 6",
+   "preco_final_centavos": 22425,
+   "preco_inicial_centavos": 29900,
+   "desconto_pct": 25,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2483190/9ebc00142ffce66f708dfdac28cf03959e54ca49/capsule_sm_120_alt_assets_7.jpg?t=1797379308",
+   "validade": null
+  },
+  {
+   "appid": 2406770,
+   "nome": "Bodycam",
+   "preco_final_centavos": 7649,
+   "preco_inicial_centavos": 10199,
+   "desconto_pct": 25,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2406770/2bc46dcf375a61a0a5626bc96aaf09e32436e8cd/capsule_sm_120.jpg?t=1797531809",
+   "validade": null
+  },
+  {
+   "appid": 553850,
+   "nome": "HELLDIVERS™ 2",
+   "preco_final_centavos": 14962,
+   "preco_inicial_centavos": 19950,
+   "desconto_pct": 25,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/063ae2628325b57fdc9d00e59ef19f1244a30821/capsule_sm_120_portuguese.jpg?t=1796723888",
+   "validade": null
+  },
+  {
+   "appid": 1030300,
+   "nome": "Hollow Knight: Silksong",
+   "preco_final_centavos": 4499,
+   "preco_inicial_centavos": 5999,
+   "desconto_pct": 25,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030300/9f502d9a3ac6a5dbf39675285bd6c661c55fb456/capsule_sm_120.jpg?t=1797001238",
+   "validade": null
+  },
+  {
+   "appid": 4019220,
+   "nome": "Dressmaker",
+   "preco_final_centavos": 4277,
+   "preco_inicial_centavos": 5347,
+   "desconto_pct": 20,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4019220/7f07d1dd7a97e00694481ee7747940989dc5820c/capsule_sm_120.jpg?t=1797584132",
+   "validade": null
+  },
+  {
+   "appid": 3321460,
+   "nome": "Crimson Desert Enhanced",
+   "preco_final_centavos": 27999,
+   "preco_inicial_centavos": 34999,
+   "desconto_pct": 20,
+   "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/capsule_616x353.jpg",
+   "imagem_reserva": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3321460/9fef3b5648defc30432d4b3221296350354b8742/capsule_sm_120.jpg?t=1795743151",
+   "validade": null
+  }
+ ]
+}

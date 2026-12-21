@@ -1,0 +1,135 @@
+{
+  "Assassin's Creed Valhalla": {
+    "buscado_em": "2026-12-21",
+    "imagem": null,
+    "steam_appid": null,
+    "steam_nome": null,
+    "video": null
+  },
+  "Citizen Sleeper": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1578650/header.jpg?t=1797545899",
+    "steam_appid": 1578650,
+    "steam_nome": "Citizen Sleeper",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256934033/movie480.mp4"
+  },
+  "Clair Obscur: Expedition 33": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg?t=1797521634",
+    "steam_appid": 1903340,
+    "steam_nome": "Clair Obscur: Expedition 33",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/257129803/movie480.mp4"
+  },
+  "Devil May Cry 5 Special Edition (PS5)": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg?t=1790215341",
+    "steam_appid": 601150,
+    "steam_nome": "Devil May Cry 5",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256814527/movie480.mp4"
+  },
+  "Dome Keeper": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/334439c379674a719de3f12028f76977aeb176c6/header.jpg?t=1793963388",
+    "steam_appid": 1637320,
+    "steam_nome": "Dome Keeper",
+    "video": null
+  },
+  "FINAL FANTASY VII REBIRTH": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/64a1006a85342c7d3e4b1e1b8e562fee2dc86578/header.jpg?t=1793774936",
+    "steam_appid": 2909400,
+    "steam_nome": "FINAL FANTASY VII REBIRTH",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/257091399/movie480.mp4"
+  },
+  "Hades": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg?t=1758127023",
+    "steam_appid": 1145360,
+    "steam_nome": "Hades",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256801252/movie480.mp4"
+  },
+  "Hogwarts Legacy (Switch 2)": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
+    "steam_appid": 990080,
+    "steam_nome": "Hogwarts Legacy",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256930504/movie480.mp4"
+  },
+  "LEGO Jurassic World": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352400/header.jpg?t=1780600160",
+    "steam_appid": 352400,
+    "steam_nome": "LEGO® Jurassic World",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/2040117/movie480.mp4"
+  },
+  "LEGO Star Wars: A Saga Skywalker": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/header.jpg?t=1793839537",
+    "steam_appid": 920210,
+    "steam_nome": "LEGO® Star Wars™: The Skywalker Saga",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256914305/movie480.mp4"
+  },
+  "Marvel's Midnight Suns": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368260/d196b7c7f06339695d602b59f654893bddb11085/header.jpg?t=1797544383",
+    "steam_appid": 368260,
+    "steam_nome": "Marvel's Midnight Suns",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256898566/movie480.mp4"
+  },
+  "Need for Speed Heat": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222680/header.jpg?t=1777414224",
+    "steam_appid": 1222680,
+    "steam_nome": "Need for Speed™ Heat",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256823664/movie480.mp4"
+  },
+  "Octopath Traveler II (PS4/PS5)": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971650/header.jpg?t=1788247720",
+    "steam_appid": 1971650,
+    "steam_nome": "OCTOPATH TRAVELER II",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/257081812/movie480.mp4"
+  },
+  "Overcooked Special Edition": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/header.jpg?t=1797850423",
+    "steam_appid": 448510,
+    "steam_nome": "Overcooked",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256667046/movie480.mp4"
+  },
+  "PS5 Slim com leitor de disco + Astro Bot + Gran Turismo 7": {
+    "buscado_em": "2026-12-21",
+    "imagem": null,
+    "steam_appid": null,
+    "steam_nome": null,
+    "video": null
+  },
+  "Slime Rancher": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/header.jpg?t=1758651509",
+    "steam_appid": 433340,
+    "steam_nome": "Slime Rancher",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/256800963/movie480.mp4"
+  },
+  "Sonic X Shadow Generations Deluxe (PS4/PS5)": {
+    "buscado_em": "2026-12-21",
+    "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2513280/header.jpg?t=1783614811",
+    "steam_appid": 2513280,
+    "steam_nome": "SONIC X SHADOW GENERATIONS",
+    "video": "https://cdn.akamai.steamstatic.com/steam/apps/257068243/movie480.mp4"
+  },
+  "Tomb Raider: Definitive Survivor Trilogy (PS4)": {
+    "buscado_em": "2026-12-21",
+    "imagem": null,
+    "steam_appid": null,
+    "steam_nome": null,
+    "video": null
+  },
+  "UNCHARTED: The Nathan Drake Collection (PS4)": {
+    "buscado_em": "2026-12-21",
+    "imagem": null,
+    "steam_appid": null,
+    "steam_nome": null,
+    "video": null
+  }
+}
