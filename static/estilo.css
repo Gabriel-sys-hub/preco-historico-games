@@ -1,0 +1,100 @@
+/* Preço Histórico Games — CSS original, tema roxo/amarelo do canal */
+:root {
+  --fundo: #17112b;
+  --superficie: #221a3f;
+  --superficie-2: #2b2150;
+  --texto: #f4f1ff;
+  --mutado: #b9b0d9;
+  --amarelo: #ffd23f;
+  --roxo: #7c5cff;
+  --verde: #2ecc71;
+  --borda: #3a2f63;
+  --raio: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.55;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--amarelo); }
+
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(23, 17, 43, .92); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--borda);
+}
+.topo-interno { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.marca { font-weight: 800; font-size: 1.15rem; color: var(--texto); text-decoration: none; }
+.marca span { color: var(--amarelo); }
+.topo nav a { margin-left: 16px; color: var(--mutado); text-decoration: none; font-weight: 600; }
+.topo nav a:hover { color: var(--amarelo); }
+
+.hero { padding: 48px 0 32px; background: radial-gradient(700px 300px at 20% 0%, #35256e, transparent), var(--fundo); }
+.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 0 0 10px; }
+.hero p { max-width: 640px; color: var(--mutado); }
+.hero-meta { font-size: .9rem; }
+.hero-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.botao {
+  display: inline-block; padding: 9px 16px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; border: 1px solid var(--borda);
+  background: var(--superficie-2); color: var(--texto); cursor: pointer; font-size: .95rem;
+}
+.botao:hover { border-color: var(--amarelo); }
+.botao-comprar { background: var(--amarelo); color: #241a00; border-color: var(--amarelo); width: 100%; text-align: center; }
+.botao-copiar { width: 100%; margin-bottom: 8px; }
+
+section { padding: 28px 0 8px; }
+h2 { font-size: 1.5rem; margin: 0 0 16px; }
+
+.controles { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.filtro {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--borda);
+  background: transparent; color: var(--mutado); font-weight: 700; cursor: pointer;
+}
+.filtro.ativo { background: var(--roxo); color: #fff; border-color: var(--roxo); }
+#busca, #ordenar {
+  padding: 9px 12px; border-radius: 10px; border: 1px solid var(--borda);
+  background: var(--superficie); color: var(--texto); font-size: .95rem;
+}
+#busca { flex: 1; min-width: 160px; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.card {
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.card h3 { margin: 4px 0 0; font-size: 1.05rem; }
+.card-topo { display: flex; gap: 6px; flex-wrap: wrap; }
+.selo-plataforma, .selo-desconto, .selo-historico {
+  font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em;
+}
+.selo-nintendo { background: #e60012; color: #fff; }
+.selo-playstation { background: #0070d1; color: #fff; }
+.selo-xbox { background: #107c10; color: #fff; }
+.selo-pc { background: #4b5563; color: #fff; }
+.selo-desconto { background: var(--verde); color: #062b16; }
+.selo-historico { background: var(--amarelo); color: #241a00; }
+.loja { color: var(--mutado); margin: 0; font-size: .9rem; }
+.precos { margin: 6px 0 0; display: flex; align-items: baseline; gap: 10px; }
+.precos s { color: var(--mutado); }
+.precos strong { font-size: 1.6rem; color: var(--amarelo); }
+.nota { margin: 0; font-size: .88rem; color: var(--verde); }
+.meta { color: var(--mutado); font-size: .8rem; margin: 0 0 10px; }
+.card .botao-comprar, .card .sem-link { margin-top: auto; }
+.sem-link { color: var(--mutado); font-size: .88rem; text-align: center; padding: 9px 0; }
+.vazio { color: var(--mutado); padding: 24px 0; }
+
+.card-cupom { border-style: dashed; border-color: var(--amarelo); }
+.cupom-codigo { font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 800; color: var(--amarelo); margin: 0; letter-spacing: .06em; }
+
+.disclosure {
+  margin: 32px 0; padding: 14px 16px; border: 1px solid var(--borda);
+  border-radius: var(--raio); background: var(--superficie); color: var(--mutado); font-size: .9rem;
+}
+footer { border-top: 1px solid var(--borda); padding: 24px 0 36px; margin-top: 24px; color: var(--mutado); }
