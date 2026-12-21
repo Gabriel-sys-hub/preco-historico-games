@@ -18,7 +18,7 @@ def test_gera_html_completo():
         'data-plataforma="Nintendo"',
         'data-plataforma="PlayStation"',
         'data-plataforma="PC"',
-        'data-plataforma="Xbox"',  # botão de filtro existe mesmo sem oferta
+        'data-aba="Xbox"',  # aba existe mesmo sem oferta Xbox
         'id="busca"',
         'id="ordenar"',
         "HOJETEM15",
@@ -37,3 +37,42 @@ def test_gera_html_completo():
     # Assets copiados
     assert (RAIZ / "dist" / "estilo.css").exists()
     assert (RAIZ / "dist" / "app.js").exists()
+
+
+def test_gera_areas_abas_e_midia():
+    gerar(RAIZ, hoje=date(2026, 12, 21))
+    dist = RAIZ / "dist"
+    for pagina in ["index", "nintendo", "playstation", "xbox", "pc", "cupons"]:
+        assert (dist / f"{pagina}.html").exists(), pagina
+    home = (dist / "index.html").read_text(encoding="utf-8")
+    # Mini abas na home + navegação pras áreas
+    for trecho in [
+        'role="tablist"',
+        'data-aba="destaques"',
+        'data-aba="Nintendo"',
+        'data-aba="cupons"',
+        'href="nintendo.html"',
+        'href="playstation.html"',
+        'href="xbox.html"',
+        'href="pc.html"',
+        'href="cupons.html"',
+    ]:
+        assert trecho in home, trecho
+    # Cards com capa oficial e prévia de vídeo (cache, sem rede)
+    assert 'class="midia' in home
+    assert "data-video=" in home
+    assert "movie480.mp4" in home
+    assert 'loading="lazy"' in home
+    # Fallback CSS pra jogo sem capa
+    assert "arte-fallback" in home
+    # Página de área só tem oferta da plataforma e link de volta
+    nintendo = (dist / "nintendo.html").read_text(encoding="utf-8")
+    assert 'data-plataforma="Nintendo"' in nintendo
+    assert 'data-plataforma="PlayStation"' not in nintendo
+    assert "Voltar pros destaques" in nintendo
+    # Xbox sem oferta: página existe com grade vazia honesta
+    xbox = (dist / "xbox.html").read_text(encoding="utf-8")
+    assert "Ofertas Xbox" in xbox
+    # Cupons têm página própria
+    cupons = (dist / "cupons.html").read_text(encoding="utf-8")
+    assert "HOJETEM15" in cupons
