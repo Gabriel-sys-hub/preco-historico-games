@@ -120,11 +120,11 @@
     <strong>{{ item.preco_formatado }}</strong>
   </p>
   {% else %}
-  <p class="precos"><strong class="preco-consultar">Ver preço na Amazon</strong></p>
+  <p class="precos"><strong class="preco-consultar">Ver preço na {{ item.loja }}</strong></p>
   {% endif %}
   {% if item.nota %}<p class="nota nota-fisico">{{ item.nota }}</p>{% endif %}
-  {% if item.conferido_em %}<p class="meta">Preço conferido em {{ item.conferido_em.strftime('%d/%m/%Y') }}{% if item.fonte %} · {{ item.fonte }}{% endif %}</p>{% endif %}
-  <a class="botao botao-comprar" href="{{ item.link_final }}" target="_blank" rel="noopener sponsored">{% if item.eh_busca %}Buscar na Amazon{% else %}Ver na Amazon{% endif %}</a>
+  {% if item.conferido_em %}<p class="meta">Preço conferido em {{ item.conferido_em.strftime('%d/%m/%Y') }} · {{ item.loja }}{% if item.fonte %} · via {{ item.fonte }}{% endif %}</p>{% endif %}
+  <a class="botao botao-comprar" href="{{ item.link_final }}" target="_blank" rel="noopener sponsored">{% if item.eh_busca %}Buscar na Amazon{% else %}Ver na {{ item.loja }}{% endif %}</a>
 </article>
 {% endmacro %}
 
@@ -241,7 +241,7 @@
 {% if pagina in ('index', 'fisicos') %}
   <section id="fisicos"{% if pagina == 'index' %} hidden{% endif %}>
     <h2>Físicos e hardware</h2>
-    <p class="secao-intro">Jogo em mídia física, console e acessório pra quem prefere a caixinha na estante. Os botões levam pra Amazon com meu link de afiliado (#publi): quando eu não tenho o link direto do produto, o botão abre a <strong>busca</strong> na Amazon — aí o preço é o que tiver lá na hora, confere vendedor e valor final antes de fechar.</p>
+    <p class="secao-intro">Jogo em mídia física, console, controle e SSD em promoção de verdade, varridos de hora em hora do catálogo público da KaBuM — produto real, foto, preço no Pix e link direto, com a data da conferência no card. Preço muda sem aviso: confere o valor final na loja antes de fechar.</p>
     {{ grade_itens(fisicos) }}
   </section>
 {% endif %}
@@ -249,7 +249,7 @@
 {% if pagina in ('index', 'perifericos') %}
   <section id="perifericos"{% if pagina == 'index' %} hidden{% endif %}>
     <h2>Periféricos</h2>
-    <p class="secao-intro">Mouse, teclado, headset, monitor, cadeira e o resto do setup. Os botões levam pra Amazon com meu link de afiliado (#publi): quando eu não tenho o link direto do produto, o botão abre a <strong>busca</strong> na Amazon — aí o preço é o que tiver lá na hora, confere vendedor e valor final antes de fechar.</p>
+    <p class="secao-intro">Mouse, teclado, headset, monitor, cadeira e o resto do setup em promoção de verdade, varridos de hora em hora do catálogo público da KaBuM — produto real, foto, preço no Pix e link direto, com a data da conferência no card. Preço muda sem aviso: confere o valor final na loja antes de fechar.</p>
     {{ grade_itens(perifericos) }}
   </section>
 {% endif %}
@@ -265,7 +265,7 @@
   <section id="sobre">
     <h2>Como funciona</h2>
     <p>De hora em hora o site varre Steam, GOG, eShop Brasil e Epic em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): PlayStation, Xbox e os destaques são curadoria minha, conferida na mão; Nintendo e PC vêm direto das lojas (busca pública da eShop BR com preço confirmado na API da Nintendo, Steam, GOG e Epic), em reais, com a fonte marcada no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
-    <p>Na aba <strong>📦 Físicos e hardware</strong> ficam os jogos em mídia física, consoles e acessórios, com link de afiliado da Amazon. O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
+    <p>Nas abas <strong>📦 Físicos e hardware</strong> e <strong>🖱️ Periféricos</strong> ficam console, controle, jogo em mídia física, SSD e setup em promoção, varridos de hora em hora do catálogo público da KaBuM, com preço no Pix e link direto do produto. O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </section>
   {% endif %}
 
