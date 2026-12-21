@@ -2,10 +2,30 @@
 
 Como eu alimento o site, em ordem de confiança:
 
-1. **Curadoria manual** (`data/ofertas.json`) — destaques e a fonte
-   para PlayStation/Xbox. Alguém confere a loja, registra preço, data
-   e link de afiliado. Não existe API pública oficial da PS Store.
-1b. **eShop Brasil (automática, Nintendo em reais).** A loja da
+1. **Curadoria manual** (`data/ofertas.json`) — destaques. Alguém
+   confere a loja, registra preço, data e link de afiliado.
+1a. **PlayStation Store (automática, em reais).** O site da loja usa
+   GraphQL público (`web.np.playstation.com/api/graphql/v1/op`,
+   operação `categoryGridRetrieve` com hash persistido, sem login) —
+   pagino a categoria de ofertas das Américas
+   (`35027334-375e-423b-b500-0d4d85eff784`, WM_AM_DEALS) com locale
+   pt-BR e filtro de jogo completo: só entra preço formatado em R$
+   com desconto real, fora preço exclusivo de assinatura. A grade
+   não informa validade nem gênero por item (gênero eu marco pelas
+   páginas filtradas por gênero da própria grade). Cache em
+   `data/cache/playstation.json`. Se a Sony rotacionar o hash da
+   operação, a coleta falha e o build usa o último cache — o hash
+   novo sai do bundle/devtools da loja.
+1b. **Xbox/Microsoft Store (automática, em reais).** A lista pública
+   de ofertas pt-br (`microsoft.com/pt-br/store/deals/games/xbox`,
+   paginada por `skipitems`) é só o catálogo (título, productId,
+   capa, link); confirmo cada preço no Display Catalog público da
+   Microsoft (`displaycatalog.mp.microsoft.com/v7.0/products`,
+   `market=BR&languages=pt-br`, lotes de bigIds): só entra jogo com
+   disponibilidade de compra cotada em BRL, desconto real e
+   validade quando a fonte informa o fim da oferta. Cache em
+   `data/cache/xbox.json`.
+1c. **eShop Brasil (automática, Nintendo em reais).** A loja da
    Nintendo BR usa busca Algolia pública no navegador (índice
    `store_all_products_pt_br`, chave de busca pública embutida no
    site) com a faceta de promoções; eu uso essa lista só como
@@ -122,6 +142,11 @@ _GENEROS_MAPA = {
     "fighting": "Luta", "luta": "Luta",
     "shooter": "Tiro", "shooting": "Tiro", "tiro": "Tiro",
     "arcade": "Arcade",
+    # Chaves de faceta da PS Store / categoria do Display Catalog Xbox
+    "role_playing_games": "RPG", "role playing": "RPG",
+    "first_person_shooter": "Tiro",
+    "action & adventure": "Ação", "racing & flying": "Corrida",
+    "puzzle & trivia": "Quebra-cabeça",
 }
 
 
@@ -906,6 +931,438 @@ def ofertas_eshop(raiz, buscar_algolia=_algolia_eshop, buscar=buscar_json):
         return ofertas_eshop_cache(raiz)
 
 
+# ---------------------------------------------------------- PlayStation
+# GraphQL público da própria loja (o mesmo que o site chama no
+# navegador, sem login): operação categoryGridRetrieve com hash
+# persistido na categoria de ofertas das Américas, locale pt-BR.
+# Só jogo completo (FULL_GAME) com preço em R$ e desconto real;
+# preço exclusivo de assinatura (PS Plus) fica fora. A grade não
+# informa validade — validade None e a varredura horária tira a
+# oferta quando ela acaba. Gênero: a grade só dá faceta, então marco
+# o gênero pelas páginas filtradas por gênero da própria grade.
+
+PS_GRAPHQL_URL = "https://web.np.playstation.com/api/graphql/v1/op"
+PS_CATEGORIA_OFERTAS = "35027334-375e-423b-b500-0d4d85eff784"  # WM_AM_DEALS
+# Hash persistido da operação categoryGridRetrieve (whitelist da loja).
+# Se a Sony rotacionar a query, a coleta falha e cai pro cache; o hash
+# novo aparece no devtools da loja (extensions.persistedQuery).
+PS_GRID_HASH = "4ce7d410a4db2c8b635a48c1dcec375906ff63b19dadd87e073f8fd0c0481d35"
+PS_LIMITE = 600  # grade inteira paginada; teto só corta o rabo
+PS_PAGINAS_MAX = 14  # 100 por página cobre os ~1.200 FULL_GAME da grade
+PS_GENEROS_FACETA = (
+    "ACTION", "ADVENTURE", "ARCADE", "PLATFORMER", "CASUAL", "SHOOTER",
+    "ROLE_PLAYING_GAMES", "SIMULATION", "STRATEGY", "HORROR",
+    "FIRST_PERSON_SHOOTER", "FIGHTING", "RACING", "SPORTS", "PUZZLE",
+)
+
+
+def _preco_reais_texto(texto) -> float | None:
+    """'R$1.234,56' -> 1234.56; qualquer outra moeda/formato -> None."""
+    achado = re.fullmatch(r"R\$\s*([\d.]+),(\d{2})", str(texto or "").strip())
+    if not achado:
+        return None
+    return float(achado.group(1).replace(".", "") + "." + achado.group(2))
+
+
+def _pagina_playstation(offset: int, filtros: list[str], tamanho: int = 100) -> dict:
+    import urllib.parse
+
+    variaveis = {
+        "id": PS_CATEGORIA_OFERTAS,
+        "pageArgs": {"size": tamanho, "offset": offset},
+        "filterBy": filtros,
+        "facetOptions": [],
+    }
+    params = urllib.parse.urlencode({
+        "operationName": "categoryGridRetrieve",
+        "variables": json.dumps(variaveis),
+        "extensions": json.dumps(
+            {"persistedQuery": {"version": 1, "sha256Hash": PS_GRID_HASH}}),
+    })
+    pedido = urllib.request.Request(
+        f"{PS_GRAPHQL_URL}?{params}",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "x-psn-store-locale-override": "pt-BR",
+            "apollo-require-preflight": "true",
+            "x-apollo-operation-name": "categoryGridRetrieve",
+        },
+    )
+    with urllib.request.urlopen(pedido, timeout=20) as resposta:
+        dados = json.loads(resposta.read().decode("utf-8"))
+    grade = (dados.get("data") or {}).get("categoryGridRetrieve")
+    if not isinstance(grade, dict):
+        raise RuntimeError(f"PS Store sem grade: {str(dados)[:200]}")
+    return grade
+
+
+def _item_playstation(produto: dict) -> dict | None:
+    preco = produto.get("price") or {}
+    final = _preco_reais_texto(preco.get("discountedPrice"))
+    antigo = _preco_reais_texto(preco.get("basePrice"))
+    titulo = str(produto.get("name") or "").strip()
+    pid = str(produto.get("id") or "").strip()
+    if (
+        not titulo or not pid or final is None or antigo is None
+        or final <= 0 or antigo <= final
+        or produto.get("storeDisplayClassification") != "FULL_GAME"
+        or preco.get("isFree") or preco.get("isTiedToSubscription")
+        or preco.get("isExclusive") or not preco.get("discountText")
+    ):
+        return None
+    desconto = round((1 - final / antigo) * 100)
+    if not (0 < desconto < 100):
+        return None
+    capas = {}
+    for midia in produto.get("media") or []:
+        if isinstance(midia, dict) and midia.get("type") == "IMAGE":
+            capas.setdefault(midia.get("role"), midia.get("url"))
+    return {
+        "id": pid,
+        "nome": titulo,
+        "plataformas_loja": produto.get("platforms") or [],
+        "preco_final": final,
+        "preco_inicial": antigo,
+        "desconto_pct": desconto,
+        "imagem": (capas.get("GAMEHUB_COVER_ART") or capas.get("EDITION_KEY_ART")
+                   or capas.get("MASTER") or capas.get("PORTRAIT_BANNER")),
+        "imagem_reserva": capas.get("PORTRAIT_BANNER") or capas.get("MASTER"),
+        "link": f"https://store.playstation.com/pt-br/product/{pid}",
+        "validade": None,  # a grade não informa o fim da oferta
+        "generos": [],
+    }
+
+
+def coletar_playstation(buscar_pagina=_pagina_playstation,
+                        dormir=time.sleep, limite=PS_LIMITE):
+    itens: dict[str, dict] = {}
+    for pagina in range(PS_PAGINAS_MAX):
+        try:
+            grade = buscar_pagina(
+                pagina * 100, ["storeDisplayClassification:FULL_GAME"])
+        except Exception:
+            break
+        produtos = grade.get("products") or []
+        if not produtos:
+            break
+        for produto in produtos:
+            item = _item_playstation(produto) if isinstance(produto, dict) else None
+            if item:
+                itens[item["id"]] = item
+        info = grade.get("pageInfo") or {}
+        if info.get("isLast"):
+            break
+        dormir(0.15)  # respiro entre páginas, sem martelar a loja
+    if not itens:
+        return []
+    # Mesmo título em versões PS4 / PS4+PS5: fica o menor preço.
+    por_titulo: dict[str, dict] = {}
+    for item in itens.values():
+        chave = _chave_oferta_titulo(item["nome"])
+        atual = por_titulo.get(chave)
+        if atual is None or item["preco_final"] < atual["preco_final"]:
+            por_titulo[chave] = item
+    itens = {i["id"]: i for i in por_titulo.values()}
+    # Gênero pelas páginas filtradas da própria grade (1ª página cada).
+    for faceta in PS_GENEROS_FACETA:
+        generos = normalizar_generos([faceta.lower()])
+        if not generos:
+            continue
+        try:
+            grade = buscar_pagina(0, [
+                "storeDisplayClassification:FULL_GAME",
+                f"productGenres:{faceta}",
+            ])
+        except Exception:
+            continue
+        for produto in grade.get("products") or []:
+            item = itens.get(str((produto or {}).get("id") or ""))
+            if item is not None:
+                for genero in generos:
+                    if genero not in item["generos"]:
+                        item["generos"].append(genero)
+        dormir(0.15)
+    ordenados = sorted(
+        itens.values(), key=lambda i: (-i["desconto_pct"], i["preco_final"]))
+    return ordenados[:limite]
+
+
+def _chave_oferta_titulo(titulo: str) -> str:
+    texto = titulo.replace("™", "").replace("®", "").replace("©", "")
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", texto.lower()).strip()
+
+
+def converter_playstation(itens, conferido_em):
+    ofertas = []
+    if not isinstance(itens, list):
+        return ofertas
+    for item in itens:
+        if not isinstance(item, dict):
+            continue
+        try:
+            preco = float(item["preco_final"]); antigo = float(item["preco_inicial"])
+            desconto = int(item["desconto_pct"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if preco <= 0 or not (0 < desconto < 100):
+            continue
+        try:
+            ofertas.append(Oferta.de_dict({
+                "titulo": str(item.get("nome") or "").strip(),
+                "plataforma": "PlayStation", "loja": "PS Store",
+                "preco_novo": preco,
+                "preco_antigo": antigo if antigo > preco else None,
+                "desconto_pct": desconto, "historico": False,
+                "conferido_em": conferido_em.isoformat(),
+                "validade": item.get("validade"),
+                "link": item.get("link"),
+                "fonte": "PS Store API", "moeda": "BRL",
+                "imagem": item.get("imagem"),
+                "imagem_reserva": item.get("imagem_reserva"),
+                "generos": item.get("generos") or [],
+            }))
+        except OfertaInvalida:
+            continue
+    return ofertas
+
+
+def atualizar_cache_playstation(raiz, buscar_pagina=_pagina_playstation):
+    itens = coletar_playstation(buscar_pagina)
+    if not itens:
+        raise RuntimeError("PS Store não retornou oferta confirmada em BRL")
+    cache = raiz / "data" / "cache" / "playstation.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    agora = datetime.now(timezone.utc)
+    cache.write_text(json.dumps(
+        {"coletado_em": agora.isoformat(), "itens": itens},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return converter_playstation(itens, agora.date())
+
+
+def ofertas_playstation_cache(raiz):
+    return _ofertas_cache(raiz, "playstation", converter_playstation)
+
+
+def ofertas_playstation(raiz, buscar_pagina=_pagina_playstation):
+    try:
+        return atualizar_cache_playstation(raiz, buscar_pagina)
+    except Exception:
+        return ofertas_playstation_cache(raiz)
+
+
+# ----------------------------------------------------------------- Xbox
+# Catálogo: lista pública de ofertas Xbox pt-br da Microsoft Store
+# (JSON embutido na página, paginado por skipitems). Preço: Display
+# Catalog público da Microsoft (market=BR, languages=pt-br) em lotes
+# de bigIds — só entra jogo com compra cotada em BRL e desconto
+# real; validade sai do EndDate da disponibilidade quando informado.
+
+XBOX_OFERTAS_URL = (
+    "https://www.microsoft.com/pt-br/store/deals/games/xbox"
+    "?skipitems={offset}"
+)
+XBOX_CATALOGO_URL = (
+    "https://displaycatalog.mp.microsoft.com/v7.0/products"
+    "?bigIds={ids}&market=BR&languages=pt-br"
+)
+XBOX_LIMITE = 300
+XBOX_PAGINAS_MAX = 10  # 50 cards por página da lista de ofertas
+
+
+def _pagina_xbox(offset: int) -> list[dict]:
+    pedido = urllib.request.Request(
+        XBOX_OFERTAS_URL.format(offset=offset),
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html",
+            "Accept-Language": "pt-BR",
+        },
+    )
+    with urllib.request.urlopen(pedido, timeout=30) as resposta:
+        html = resposta.read().decode("utf-8", "replace")
+    achado = re.search(r"window\.__List__=(\{.*?\})\s*;?\s*</script>", html, re.S)
+    if not achado:
+        raise RuntimeError("lista de ofertas Xbox sem JSON embutido")
+    dados = json.loads(achado.group(1))
+    return dados.get("cards") or []
+
+
+def _preco_xbox(produto: dict, agora: datetime) -> dict | None:
+    """Disponibilidade de compra em BRL com desconto, se existir."""
+    melhor = None
+    for sku in produto.get("DisplaySkuAvailabilities") or []:
+        for disp in (sku or {}).get("Availabilities") or []:
+            if "Purchase" not in (disp.get("Actions") or []):
+                continue
+            preco = ((disp.get("OrderManagementData") or {}).get("Price") or {})
+            try:
+                final = float(preco["ListPrice"]); antigo = float(preco["MSRP"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if preco.get("CurrencyCode") != "BRL" or final <= 0 or antigo <= final:
+                continue
+            fim = None
+            bruto_fim = ((disp.get("Conditions") or {}).get("EndDate") or "")
+            try:
+                fim_dt = datetime.fromisoformat(
+                    str(bruto_fim).replace("Z", "+00:00"))
+                if agora < fim_dt < datetime(9000, 1, 1, tzinfo=timezone.utc):
+                    fim = fim_dt.date().isoformat()
+                elif fim_dt <= agora:
+                    continue  # oferta já acabou na fonte
+            except ValueError:
+                fim = None
+            candidato = {"preco_final": final, "preco_inicial": antigo,
+                         "validade": fim}
+            if melhor is None or final < melhor["preco_final"]:
+                melhor = candidato
+    return melhor
+
+
+def coletar_xbox(buscar_pagina=_pagina_xbox, buscar=buscar_json,
+                 dormir=time.sleep, limite=XBOX_LIMITE):
+    candidatos: dict[str, dict] = {}
+    for pagina in range(XBOX_PAGINAS_MAX):
+        if len(candidatos) >= limite + 100:  # folga p/ filtrar add-on etc.
+            break
+        try:
+            cards = buscar_pagina(pagina * 50)
+        except Exception:
+            break
+        if not cards:
+            break
+        for card in cards:
+            if not isinstance(card, dict) or card.get("preOrder"):
+                continue
+            pid = str(card.get("productId") or "").strip().upper()
+            titulo = str(card.get("title") or "").strip()
+            if pid and titulo and pid not in candidatos:
+                candidatos[pid] = card
+        dormir(0.3)  # a lista é página HTML: respiro maior entre páginas
+    if not candidatos:
+        return []
+    agora = datetime.now(timezone.utc)
+    itens = []
+    ids = list(candidatos)
+    for i in range(0, len(ids), 25):
+        lote = ids[i:i + 25]
+        try:
+            dados = buscar(XBOX_CATALOGO_URL.format(ids=",".join(lote)))
+        except Exception:
+            continue
+        for produto in (dados.get("Products") or []) if isinstance(dados, dict) else []:
+            if not isinstance(produto, dict) or produto.get("ProductType") != "Game":
+                continue  # add-on/consumível não é jogo em oferta
+            pid = str(produto.get("ProductId") or "").upper()
+            card = candidatos.get(pid) or {}
+            preco = _preco_xbox(produto, agora)
+            if not preco:
+                continue
+            desconto = round(
+                (1 - preco["preco_final"] / preco["preco_inicial"]) * 100)
+            if not (0 < desconto < 100):
+                continue
+            localizado = (produto.get("LocalizedProperties") or [{}])[0]
+            capas = {}
+            for imagem in localizado.get("Images") or []:
+                if isinstance(imagem, dict) and imagem.get("Uri"):
+                    uri = imagem["Uri"]
+                    capas.setdefault(
+                        imagem.get("ImagePurpose"),
+                        "https:" + uri if uri.startswith("//") else uri)
+            imagem_card = (card.get("image") or {}).get("uri")
+            itens.append({
+                "id": pid,
+                "nome": str(localizado.get("ProductTitle")
+                            or card.get("title") or "").strip(),
+                "preco_final": preco["preco_final"],
+                "preco_inicial": preco["preco_inicial"],
+                "desconto_pct": desconto,
+                "imagem": (capas.get("Poster") or capas.get("BoxArt")
+                           or imagem_card),
+                "imagem_reserva": imagem_card or capas.get("TitledHeroArt"),
+                "link": card.get("pdpUri") or (
+                    "https://www.microsoft.com/pt-br/p/x/" + pid.lower()),
+                "validade": preco["validade"],
+                "generos": normalizar_generos(
+                    [(produto.get("Properties") or {}).get("Category")]),
+            })
+        dormir(0.15)
+    # Mesmo título em edições/versões repetidas: fica o menor preço.
+    por_titulo: dict[str, dict] = {}
+    for item in itens:
+        if not item["nome"]:
+            continue
+        chave = _chave_oferta_titulo(item["nome"])
+        atual = por_titulo.get(chave)
+        if atual is None or item["preco_final"] < atual["preco_final"]:
+            por_titulo[chave] = item
+    itens = sorted(
+        por_titulo.values(), key=lambda i: (-i["desconto_pct"], i["preco_final"]))
+    return itens[:limite]
+
+
+def converter_xbox(itens, conferido_em):
+    ofertas = []
+    if not isinstance(itens, list):
+        return ofertas
+    for item in itens:
+        if not isinstance(item, dict):
+            continue
+        try:
+            preco = float(item["preco_final"]); antigo = float(item["preco_inicial"])
+            desconto = int(item["desconto_pct"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if preco <= 0 or not (0 < desconto < 100):
+            continue
+        try:
+            ofertas.append(Oferta.de_dict({
+                "titulo": str(item.get("nome") or "").strip(),
+                "plataforma": "Xbox", "loja": "Xbox Store",
+                "preco_novo": preco,
+                "preco_antigo": antigo if antigo > preco else None,
+                "desconto_pct": desconto, "historico": False,
+                "conferido_em": conferido_em.isoformat(),
+                "validade": item.get("validade"),
+                "link": item.get("link"),
+                "fonte": "Xbox Store API", "moeda": "BRL",
+                "imagem": item.get("imagem"),
+                "imagem_reserva": item.get("imagem_reserva"),
+                "generos": item.get("generos") or [],
+            }))
+        except OfertaInvalida:
+            continue
+    return ofertas
+
+
+def atualizar_cache_xbox(raiz, buscar_pagina=_pagina_xbox, buscar=buscar_json):
+    itens = coletar_xbox(buscar_pagina, buscar)
+    if not itens:
+        raise RuntimeError("Xbox Store não retornou oferta confirmada em BRL")
+    cache = raiz / "data" / "cache" / "xbox.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    agora = datetime.now(timezone.utc)
+    cache.write_text(json.dumps(
+        {"coletado_em": agora.isoformat(), "itens": itens},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return converter_xbox(itens, agora.date())
+
+
+def ofertas_xbox_cache(raiz):
+    return _ofertas_cache(raiz, "xbox", converter_xbox)
+
+
+def ofertas_xbox(raiz, buscar_pagina=_pagina_xbox, buscar=buscar_json):
+    try:
+        return atualizar_cache_xbox(raiz, buscar_pagina, buscar)
+    except Exception:
+        return ofertas_xbox_cache(raiz)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza caches das fontes")
     parser.add_argument("--atualizar-steam", action="store_true",
@@ -916,8 +1373,12 @@ def main() -> int:
                         help="coleta promoções da Epic em BRL p/ data/cache/epic.json")
     parser.add_argument("--atualizar-eshop", action="store_true",
                         help="coleta promoções da eShop BR p/ data/cache/eshop.json")
+    parser.add_argument("--atualizar-playstation", action="store_true",
+                        help="coleta promoções da PS Store BR p/ data/cache/playstation.json")
+    parser.add_argument("--atualizar-xbox", action="store_true",
+                        help="coleta promoções da Xbox Store BR p/ data/cache/xbox.json")
     parser.add_argument("--atualizar-tudo", action="store_true",
-                        help="Steam + GOG + Epic + eShop")
+                        help="Steam + GOG + Epic + eShop + PlayStation + Xbox")
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent.parent
     fez = False
@@ -932,6 +1393,12 @@ def main() -> int:
         fez = True
     if args.atualizar_eshop or args.atualizar_tudo:
         print(f"eShop: {len(atualizar_cache_eshop(raiz))} ofertas")
+        fez = True
+    if args.atualizar_playstation or args.atualizar_tudo:
+        print(f"PlayStation: {len(atualizar_cache_playstation(raiz))} ofertas")
+        fez = True
+    if args.atualizar_xbox or args.atualizar_tudo:
+        print(f"Xbox: {len(atualizar_cache_xbox(raiz))} ofertas")
         fez = True
     if fez:
         return 0

@@ -31,8 +31,12 @@ from src.fontes import (  # noqa: E402
     ofertas_gog,
     ofertas_gog_cache,
     ofertas_itad,
+    ofertas_playstation,
+    ofertas_playstation_cache,
     ofertas_steam,
     ofertas_steam_cache,
+    ofertas_xbox,
+    ofertas_xbox_cache,
 )
 from src.midia import carregar_cache  # noqa: E402
 from src.modelos import (
@@ -86,12 +90,14 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         # Nada em dólar: CheapShark saiu; ITAD só entra se cotar BRL.
         automaticas = (
             ofertas_steam(raiz) + ofertas_gog(raiz) + ofertas_eshop(raiz)
-            + ofertas_epic(raiz) + ofertas_itad(hoje)
+            + ofertas_epic(raiz) + ofertas_playstation(raiz)
+            + ofertas_xbox(raiz) + ofertas_itad(hoje)
         )
     else:
         automaticas = (
             ofertas_steam_cache(raiz) + ofertas_gog_cache(raiz)
             + ofertas_eshop_cache(raiz) + ofertas_epic_cache(raiz)
+            + ofertas_playstation_cache(raiz) + ofertas_xbox_cache(raiz)
         )
     ofertas = mesclar(ofertas, automaticas)
     # Promoção vencida sai do site: validade passada não aparece.
@@ -191,7 +197,7 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="varredura Steam+GOG+eShop+Epic em reais (ITAD BRL se ITAD_API_KEY existir)",
+        help="varredura Steam+GOG+eShop+Epic+PS Store+Xbox em reais (ITAD BRL se ITAD_API_KEY existir)",
     )
     args = parser.parse_args()
     if args.check:
@@ -202,10 +208,14 @@ def main() -> int:
         gog = ofertas_gog_cache(RAIZ)
         epic = ofertas_epic_cache(RAIZ)
         eshop = ofertas_eshop_cache(RAIZ)
+        playstation = ofertas_playstation_cache(RAIZ)
+        xbox = ofertas_xbox_cache(RAIZ)
         perifericos = carregar_fisicos(RAIZ / "data" / "perifericos.json")
         print(
             f"OK: {len(ofertas)} curadas + {len(steam)} Steam + {len(gog)} GOG "
-            f"+ {len(eshop)} eShop + {len(epic)} Epic (cache), {len(cupons)} cupons, "
+            f"+ {len(eshop)} eShop + {len(epic)} Epic "
+            f"+ {len(playstation)} PS Store + {len(xbox)} Xbox (cache), "
+            f"{len(cupons)} cupons, "
             f"{len(fisicos)} físicos/hardware, {len(perifericos)} periféricos"
         )
         return 0
