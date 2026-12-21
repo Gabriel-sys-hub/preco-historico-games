@@ -2,11 +2,19 @@
 
 Como eu alimento o site, em ordem de confiança:
 
-1. **Curadoria manual** (`data/ofertas.json`) — fonte principal, e a
-   única para console (Nintendo/PlayStation/Xbox). É assim que os sites
-   de curadoria trabalham: alguém confere a loja, registra preço, data
-   e link de afiliado. Não existe API pública oficial da eShop/PS Store
-   para isso.
+1. **Curadoria manual** (`data/ofertas.json`) — destaques e a fonte
+   para PlayStation/Xbox. Alguém confere a loja, registra preço, data
+   e link de afiliado. Não existe API pública oficial da PS Store.
+1b. **eShop Brasil (automática, Nintendo em reais).** A loja da
+   Nintendo BR usa busca Algolia pública no navegador (índice
+   `store_all_products_pt_br`, chave de busca pública embutida no
+   site) com a faceta de promoções; eu uso essa lista só como
+   catálogo (título, nsuid, capa, gênero) e confirmo cada preço na
+   API de preços da própria Nintendo
+   (`api.ec.nintendo.com/v1/price?country=BR&lang=pt`, lotes de 50):
+   só entra `sales_status=onsale` com desconto cotado em BRL e
+   validade futura. O índice antigo `ncom_game_pt_br` está congelado
+   em 2022 — não uso preço dele. Cache em `data/cache/eshop.json`.
 2. **Steam oficial** (store.steampowered.com) — promoções de PC em
    **reais** (cc=br), centenas de ofertas: pagino a busca de especiais
    (start/count) e confirmo o preço em `appdetails` em lote
@@ -46,6 +54,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable
 
+from dataclasses import replace
+
 from src.modelos import Oferta, OfertaInvalida
 
 ITAD_URL = "https://api.isthereanydeal.com/deals/v2?limit=20&sort=-cut"
@@ -74,6 +84,57 @@ EPIC_URL = (
     "freeGamesPromotions?locale=pt-BR&country=BR&allowCountries=BR"
 )
 USER_AGENT = "PrecoHistoricoGames/1.0 (site de ofertas; contato via GitHub)"
+# Busca pública da loja Nintendo BR (Algolia): app + chave search-only
+# embutidos no site nintendo.com/pt-br — não é credencial privada.
+ESHOP_ALGOLIA_URL = (
+    "https://U3B6GR4UA3-dsn.algolia.net/1/indexes/"
+    "store_all_products_pt_br/query"
+)
+ESHOP_ALGOLIA_APP = "U3B6GR4UA3"
+ESHOP_ALGOLIA_KEY = "a29c6927638bfd8cee23993e51e721c9"
+ESHOP_PRECO_URL = "https://api.ec.nintendo.com/v1/price?country=BR&lang=pt&ids={ids}"
+ESHOP_LIMITE = 600
+# Segmentos pra furar o teto de 1.000 hits do Algolia com variedade:
+# plataforma x faixa de preço, 100 por segmento.
+ESHOP_SEGMENTOS = [
+    ["deals:Ofertas", f"platform:{plat}", f"priceRange:{faixa}"]
+    for plat in ("Nintendo Switch", "Nintendo Switch 2")
+    for faixa in (
+        "R$ 0,01 - R$ 49,99", "R$ 50 - R$ 149,99",
+        "R$ 150 - R$ 249,99", "R$ 250+",
+    )
+]
+
+# Gênero canônico do site a partir do rótulo de cada fonte. Só mapeio
+# o que a fonte diz — sem gênero na fonte, o card fica fora do filtro.
+_GENEROS_MAPA = {
+    "action": "Ação", "ação": "Ação",
+    "adventure": "Aventura", "aventura": "Aventura",
+    "rpg": "RPG", "role-playing": "RPG", "role_playing": "RPG",
+    "racing": "Corrida", "corrida": "Corrida", "corridas": "Corrida",
+    "sports": "Esporte", "esporte": "Esporte", "desporto": "Esporte",
+    "horror": "Terror", "terror": "Terror",
+    "strategy": "Estratégia", "estratégia": "Estratégia",
+    "simulation": "Simulação", "simulação": "Simulação",
+    "platformer": "Plataforma", "plataforma": "Plataforma",
+    "indie": "Indie", "casual": "Casual",
+    "puzzle": "Quebra-cabeça", "quebra-cabeça": "Quebra-cabeça",
+    "fighting": "Luta", "luta": "Luta",
+    "shooter": "Tiro", "shooting": "Tiro", "tiro": "Tiro",
+    "arcade": "Arcade",
+}
+
+
+def normalizar_generos(brutos) -> list[str]:
+    generos: list[str] = []
+    for bruto in brutos or []:
+        if isinstance(bruto, dict):
+            bruto = bruto.get("description") or bruto.get("name") or bruto.get("label") or bruto.get("slug")
+        canonico = _GENEROS_MAPA.get(str(bruto or "").strip().lower())
+        if canonico and canonico not in generos:
+            generos.append(canonico)
+    return generos
+
 
 BuscarJson = Callable[[str], object]
 
@@ -164,13 +225,23 @@ def mesclar(curadas: list[Oferta], automaticas: list[Oferta]) -> list[Oferta]:
     O mesmo jogo em outra loja (ex.: Nuuvem curado x Steam automático)
     continua entrando — comparar loja é parte do site.
     """
-    vistos = {_chave_oferta(o) for o in curadas}
     resultado = list(curadas)
+    posicao = {_chave_oferta(o): i for i, o in enumerate(resultado)}
     for oferta in automaticas:
         chave = _chave_oferta(oferta)
-        if chave not in vistos:
+        if chave not in posicao:
+            posicao[chave] = len(resultado)
             resultado.append(oferta)
-            vistos.add(chave)
+        else:
+            # Curadoria vence no preço, mas aproveito gênero/capa da
+            # fonte automática quando o registro manual não tem.
+            atual = resultado[posicao[chave]]
+            resultado[posicao[chave]] = replace(
+                atual,
+                generos=atual.generos or oferta.generos,
+                imagem=atual.imagem or oferta.imagem,
+                imagem_reserva=atual.imagem_reserva or oferta.imagem_reserva,
+            )
     return resultado
 
 
@@ -237,7 +308,7 @@ def _precos_steam_lote(appids, buscar):
     return precos
 
 
-def coletar_steam(buscar=buscar_json, dormir=time.sleep, limite=STEAM_LIMITE):
+def coletar_steam(buscar=buscar_json, dormir=time.sleep, limite=STEAM_LIMITE, generos_conhecidos=None, generos_max=80):
     """Vitrine + busca de especiais paginada, preço confirmado em lote."""
     itens = {}
     try:
@@ -301,7 +372,56 @@ def coletar_steam(buscar=buscar_json, dormir=time.sleep, limite=STEAM_LIMITE):
             "imagem": capa or logo, "imagem_reserva": logo,
             "validade": None,
         }
-    return sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:limite]
+    itens = sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:limite]
+    # Gênero: appdetails só devolve genres em chamada unitária. Reuso o
+    # que já está no cache e busco no máximo `generos_max` novos por
+    # coleta (a varredura horária completa o resto aos poucos).
+    conhecidos = generos_conhecidos or {}
+    buscados = 0
+    for item in itens:
+        if item.get("generos"):
+            continue
+        if conhecidos.get(item["appid"]):
+            item["generos"] = conhecidos[item["appid"]]
+            continue
+        if buscados >= generos_max:
+            item["generos"] = []
+            continue
+        buscados += 1
+        try:
+            detalhes = buscar(
+                "https://store.steampowered.com/api/appdetails"
+                f"?appids={item['appid']}&cc=br&l=portuguese&filters=genres"
+            )
+            dados = detalhes[str(item["appid"])]["data"]
+            item["generos"] = normalizar_generos(dados.get("genres"))
+        except Exception:
+            item["generos"] = []
+        dormir(0.05)
+    # Terror/Plataforma/Corrida/Esporte também vêm das tags oficiais da
+    # busca de especiais da Steam (gênero sozinho não cobre todos).
+    por_appid = {i["appid"]: i for i in itens}
+    for tag, genero in ((699, "Corrida"), (701, "Esporte"),
+                        (1667, "Terror"), (1625, "Plataforma")):
+        for pagina in range(4):
+            try:
+                busca = buscar(
+                    "https://store.steampowered.com/search/results/"
+                    f"?query&start={pagina * 50}&count=50&specials=1"
+                    f"&cc=br&l=portuguese&json=1&tags={tag}"
+                )
+            except Exception:
+                break
+            lista = busca.get("items", []) if isinstance(busca, dict) else []
+            if not lista:
+                break
+            for candidato in lista:
+                appid = _appid_do_logo(str(candidato.get("logo") or ""))
+                item = por_appid.get(appid)
+                if item is not None and genero not in (item.get("generos") or []):
+                    item["generos"] = list(item.get("generos") or []) + [genero]
+            dormir(0.1)
+    return itens
 
 
 def converter_steam(itens: object, conferido_em: date) -> list[Oferta]:
@@ -340,6 +460,7 @@ def converter_steam(itens: object, conferido_em: date) -> list[Oferta]:
                         "moeda": "BRL",
                         "imagem": item.get("imagem"),
                         "imagem_reserva": item.get("imagem_reserva"),
+                        "generos": item.get("generos") or [],
                     }
                 )
             )
@@ -356,7 +477,16 @@ def atualizar_cache_steam(
     raiz: Path, buscar: BuscarJson = buscar_json
 ) -> list[Oferta]:
     """Busca na Steam e grava o cache commitado; retorna as ofertas."""
-    itens = coletar_steam(buscar)
+    conhecidos = {}
+    cache_antigo = _cache_steam(raiz)
+    if cache_antigo.exists():
+        try:
+            for item in json.loads(cache_antigo.read_text(encoding="utf-8")).get("itens", []):
+                if item.get("generos"):
+                    conhecidos[int(item["appid"])] = item["generos"]
+        except Exception:
+            conhecidos = {}
+    itens = coletar_steam(buscar, generos_conhecidos=conhecidos)
     if not itens:
         raise RuntimeError("Steam não retornou nenhuma oferta confirmada")
     cache = _cache_steam(raiz)
@@ -439,6 +569,11 @@ def coletar_gog(buscar=buscar_json, dormir=time.sleep, limite=GOG_LIMITE):
                 "imagem_reserva": produto.get("coverVertical"),
                 "link": link,
                 "validade": None,
+                "generos": normalizar_generos(
+                    list(produto.get("genres") or [])
+                    + [t for t in (produto.get("tags") or [])
+                       if str(t.get("slug") or "").lower() == "horror"]
+                ),
             }
         dormir(0.15)
     return sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:limite]
@@ -472,6 +607,7 @@ def converter_gog(itens, conferido_em):
                 "fonte": "GOG API", "moeda": "BRL",
                 "imagem": item.get("imagem"),
                 "imagem_reserva": item.get("imagem_reserva"),
+                "generos": item.get("generos") or [],
             }))
         except OfertaInvalida:
             continue
@@ -606,6 +742,170 @@ def ofertas_epic(raiz, buscar=buscar_json):
 
 
 
+# --------------------------------------------------------------- eShop
+# Catálogo: busca Algolia pública da loja Nintendo BR (chave search-only
+# embutida no site). Preço: API de preços da própria Nintendo, em
+# lotes de 50 nsuids — só entra onsale em BRL com desconto e validade
+# futura. Sem login, sem contornar bloqueio, respiro entre chamadas.
+
+
+def _algolia_eshop(corpo: dict, timeout: int = 15) -> dict:
+    pedido = urllib.request.Request(
+        ESHOP_ALGOLIA_URL,
+        data=json.dumps(corpo).encode("utf-8"),
+        headers={
+            "X-Algolia-API-Key": ESHOP_ALGOLIA_KEY,
+            "X-Algolia-Application-Id": ESHOP_ALGOLIA_APP,
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+    )
+    with urllib.request.urlopen(pedido, timeout=timeout) as resposta:
+        return json.loads(resposta.read().decode("utf-8"))
+
+
+def coletar_eshop(buscar_algolia=_algolia_eshop, buscar=buscar_json,
+                  dormir=time.sleep, limite=ESHOP_LIMITE):
+    candidatos: dict[str, dict] = {}
+    atributos = [
+        "title", "nsuid", "url", "platform", "productImageSquare",
+        "gameGenreLabels", "editions", "isOnlyDlc", "dlcType",
+        "availability", "popularityRank",
+    ]
+    for segmento in ESHOP_SEGMENTOS:
+        try:
+            dados = buscar_algolia({
+                "query": "", "hitsPerPage": 100, "page": 0,
+                "facetFilters": segmento,
+                "attributesToRetrieve": atributos,
+            })
+        except Exception:
+            continue
+        for hit in dados.get("hits", []) if isinstance(dados, dict) else []:
+            if not isinstance(hit, dict):
+                continue
+            nsuid = str(hit.get("nsuid") or "").strip()
+            titulo = str(hit.get("title") or "").strip()
+            edicoes = hit.get("editions") or []
+            if not nsuid or not titulo or nsuid in candidatos:
+                continue
+            if hit.get("isOnlyDlc") or "Digital" not in edicoes:
+                continue  # DLC/pacote de melhoria não é jogo em oferta
+            if hit.get("dlcType") in ("Individual", "Pacote de melhoria"):
+                continue
+            candidatos[nsuid] = hit
+        dormir(0.15)
+    if not candidatos:
+        return []
+    # Confirma preço atual na Nintendo (lotes de 50, teto da API).
+    precos: dict[str, dict] = {}
+    ids = list(candidatos)
+    for i in range(0, len(ids), 50):
+        lote = ids[i:i + 50]
+        try:
+            dados = buscar(ESHOP_PRECO_URL.format(ids=",".join(lote)))
+        except Exception:
+            continue
+        for preco in dados.get("prices", []) if isinstance(dados, dict) else []:
+            precos[str(preco.get("title_id"))] = preco
+        dormir(0.15)
+    agora = datetime.now(timezone.utc)
+    itens = []
+    for nsuid, hit in candidatos.items():
+        preco = precos.get(nsuid) or {}
+        desconto = preco.get("discount_price") or {}
+        regular = preco.get("regular_price") or {}
+        try:
+            final = float(desconto["raw_value"])
+            antigo = float(regular["raw_value"])
+            fim = datetime.fromisoformat(
+                str(desconto["end_datetime"]).replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (
+            preco.get("sales_status") != "onsale"
+            or desconto.get("currency") != "BRL"
+            or regular.get("currency") != "BRL"
+            or final <= 0 or antigo <= final or fim <= agora
+        ):
+            continue
+        url = str(hit.get("url") or "")
+        itens.append({
+            "nsuid": nsuid,
+            "nome": str(hit["title"]).strip(),
+            "plataforma_loja": hit.get("platform"),
+            "preco_final": final,
+            "preco_inicial": antigo,
+            "desconto_pct": round((1 - final / antigo) * 100),
+            "imagem": hit.get("productImageSquare"),
+            "imagem_reserva": None,
+            "link": ("https://www.nintendo.com" + url) if url.startswith("/") else url,
+            "validade": fim.date().isoformat(),
+            "generos": normalizar_generos(hit.get("gameGenreLabels")),
+            "popularidade": hit.get("popularityRank") or 999999,
+        })
+    itens.sort(key=lambda i: (-i["desconto_pct"], i["popularidade"], i["preco_final"]))
+    return itens[:limite]
+
+
+def converter_eshop(itens, conferido_em):
+    ofertas = []
+    if not isinstance(itens, list):
+        return ofertas
+    for item in itens:
+        if not isinstance(item, dict):
+            continue
+        try:
+            preco = float(item["preco_final"]); antigo = float(item["preco_inicial"])
+            desconto = int(item["desconto_pct"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if preco <= 0 or not (0 < desconto < 100):
+            continue
+        try:
+            ofertas.append(Oferta.de_dict({
+                "titulo": str(item.get("nome") or "").strip(),
+                "plataforma": "Nintendo", "loja": "eShop Brasil",
+                "preco_novo": preco,
+                "preco_antigo": antigo if antigo > preco else None,
+                "desconto_pct": desconto, "historico": False,
+                "conferido_em": conferido_em.isoformat(),
+                "validade": item.get("validade"),
+                "link": item.get("link"),
+                "fonte": "eShop API", "moeda": "BRL",
+                "imagem": item.get("imagem"),
+                "imagem_reserva": item.get("imagem_reserva"),
+                "generos": item.get("generos") or [],
+            }))
+        except OfertaInvalida:
+            continue
+    return ofertas
+
+
+def atualizar_cache_eshop(raiz, buscar_algolia=_algolia_eshop, buscar=buscar_json):
+    itens = coletar_eshop(buscar_algolia, buscar)
+    if not itens:
+        raise RuntimeError("eShop não retornou oferta confirmada em BRL")
+    cache = raiz / "data" / "cache" / "eshop.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    agora = datetime.now(timezone.utc)
+    cache.write_text(json.dumps(
+        {"coletado_em": agora.isoformat(), "itens": itens},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return converter_eshop(itens, agora.date())
+
+
+def ofertas_eshop_cache(raiz):
+    return _ofertas_cache(raiz, "eshop", converter_eshop)
+
+
+def ofertas_eshop(raiz, buscar_algolia=_algolia_eshop, buscar=buscar_json):
+    try:
+        return atualizar_cache_eshop(raiz, buscar_algolia, buscar)
+    except Exception:
+        return ofertas_eshop_cache(raiz)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza caches das fontes")
     parser.add_argument("--atualizar-steam", action="store_true",
@@ -614,8 +914,10 @@ def main() -> int:
                         help="coleta promoções da GOG em BRL p/ data/cache/gog.json")
     parser.add_argument("--atualizar-epic", action="store_true",
                         help="coleta promoções da Epic em BRL p/ data/cache/epic.json")
+    parser.add_argument("--atualizar-eshop", action="store_true",
+                        help="coleta promoções da eShop BR p/ data/cache/eshop.json")
     parser.add_argument("--atualizar-tudo", action="store_true",
-                        help="Steam + GOG + Epic")
+                        help="Steam + GOG + Epic + eShop")
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent.parent
     fez = False
@@ -627,6 +929,9 @@ def main() -> int:
         fez = True
     if args.atualizar_epic or args.atualizar_tudo:
         print(f"Epic: {len(atualizar_cache_epic(raiz))} ofertas")
+        fez = True
+    if args.atualizar_eshop or args.atualizar_tudo:
+        print(f"eShop: {len(atualizar_cache_eshop(raiz))} ofertas")
         fez = True
     if fez:
         return 0

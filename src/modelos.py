@@ -72,6 +72,7 @@ class Oferta:
     imagem: str | None = None  # capa oficial (cache de mídia da Steam)
     imagem_reserva: str | None = None  # capa menor, se a grande falhar
     video: str | None = None  # trailer oficial p/ prévia no hover
+    generos: tuple[str, ...] = ()  # da fonte/curadoria; vazio = não sei
 
     @classmethod
     def de_dict(cls, bruto: dict) -> "Oferta":
@@ -119,6 +120,7 @@ class Oferta:
             imagem=_url_midia(bruto.get("imagem"), titulo),
             imagem_reserva=_url_midia(bruto.get("imagem_reserva"), titulo),
             video=_url_midia(bruto.get("video"), titulo),
+            generos=_generos(bruto.get("generos"), titulo),
         )
 
     @property
@@ -163,6 +165,19 @@ class Cupom:
             link=aplicar_afiliado(bruto.get("link"), str(bruto.get("loja") or "")),
             fonte=bruto.get("fonte"),
         )
+
+
+def _generos(valor: object, titulo: str) -> tuple[str, ...]:
+    if valor is None:
+        return ()
+    if not isinstance(valor, (list, tuple)):
+        raise OfertaInvalida(f"{titulo}: generos deve ser lista")
+    limpos: list[str] = []
+    for genero in valor:
+        texto = str(genero or "").strip()
+        if texto and texto not in limpos:
+            limpos.append(texto)
+    return tuple(limpos)
 
 
 def _url_midia(valor: object, titulo: str) -> str | None:

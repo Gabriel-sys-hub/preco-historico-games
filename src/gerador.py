@@ -25,6 +25,8 @@ sys.path.insert(0, str(RAIZ))
 from src.fontes import (  # noqa: E402
     mesclar,
     ofertas_epic,
+    ofertas_eshop,
+    ofertas_eshop_cache,
     ofertas_epic_cache,
     ofertas_gog,
     ofertas_gog_cache,
@@ -83,13 +85,13 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         # Varredura horária: Steam fresca em reais (sem rede = cache).
         # Nada em dólar: CheapShark saiu; ITAD só entra se cotar BRL.
         automaticas = (
-            ofertas_steam(raiz) + ofertas_gog(raiz)
+            ofertas_steam(raiz) + ofertas_gog(raiz) + ofertas_eshop(raiz)
             + ofertas_epic(raiz) + ofertas_itad(hoje)
         )
     else:
         automaticas = (
             ofertas_steam_cache(raiz) + ofertas_gog_cache(raiz)
-            + ofertas_epic_cache(raiz)
+            + ofertas_eshop_cache(raiz) + ofertas_epic_cache(raiz)
         )
     ofertas = mesclar(ofertas, automaticas)
     # Promoção vencida sai do site: validade passada não aparece.
@@ -123,8 +125,36 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         (o for o in ofertas if o.imagem),
         key=lambda o: (not o.historico, -(o.desconto_pct or 0), o.preco_novo),
     )[:4]
+    from collections import Counter
+
+    contagem_generos = Counter(g for o in ofertas for g in o.generos)
+    ordem_generos = [
+        "RPG", "Ação", "Aventura", "Corrida", "Esporte", "Terror",
+        "Estratégia", "Simulação", "Plataforma", "Indie", "Casual",
+        "Quebra-cabeça", "Luta", "Tiro", "Arcade",
+    ]
+    generos = [
+        (g, contagem_generos[g]) for g in ordem_generos if contagem_generos[g]
+    ]
+    lojas = sorted({o.loja for o in ofertas})
+    acabando = sorted(
+        (o for o in ofertas if o.validade and hoje <= o.validade),
+        key=lambda o: (o.validade, -(o.desconto_pct or 0)),
+    )[:12]
+    tiles = (
+        [(rotulo, slug + ".html", sum(1 for o in ofertas if o.plataforma == plat))
+         for slug, rotulo, plat in AREAS if plat]
+        + [(g, f"index.html?genero={g}", n) for g, n in generos[:6]]
+        + [("Físicos", "fisicos.html", len(fisicos)),
+           ("Periféricos", "perifericos.html", len(perifericos)),
+           ("Cupons", "cupons.html", len(cupons))]
+    )
     comum = {
         "destaques": destaques,
+        "generos": generos,
+        "lojas": lojas,
+        "acabando": acabando,
+        "tiles": tiles,
         "cupons": cupons,
         "fisicos": fisicos,
         "perifericos": perifericos,
@@ -161,7 +191,7 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="varredura Steam+GOG+Epic em reais (ITAD BRL se ITAD_API_KEY existir)",
+        help="varredura Steam+GOG+eShop+Epic em reais (ITAD BRL se ITAD_API_KEY existir)",
     )
     args = parser.parse_args()
     if args.check:
@@ -171,10 +201,11 @@ def main() -> int:
         steam = ofertas_steam_cache(RAIZ)
         gog = ofertas_gog_cache(RAIZ)
         epic = ofertas_epic_cache(RAIZ)
+        eshop = ofertas_eshop_cache(RAIZ)
         perifericos = carregar_fisicos(RAIZ / "data" / "perifericos.json")
         print(
             f"OK: {len(ofertas)} curadas + {len(steam)} Steam + {len(gog)} GOG "
-            f"+ {len(epic)} Epic (cache), {len(cupons)} cupons, "
+            f"+ {len(eshop)} eShop + {len(epic)} Epic (cache), {len(cupons)} cupons, "
             f"{len(fisicos)} físicos/hardware, {len(perifericos)} periféricos"
         )
         return 0
