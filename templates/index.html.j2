@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if pagina == 'index' %}Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC{% elif pagina == 'cupons' %}Cupons — Preço Histórico Games{% elif pagina == 'fisicos' %}Físicos e hardware — Preço Histórico Games{% else %}Ofertas {{ rotulo_pagina }} — Preço Histórico Games{% endif %}</title>
+<title>{% if pagina == 'index' %}Preço Histórico Games — ofertas de Nintendo, PlayStation, Xbox e PC{% elif pagina == 'cupons' %}Cupons — Preço Histórico Games{% elif pagina == 'fisicos' %}Físicos e hardware — Preço Histórico Games{% elif pagina == 'perifericos' %}Periféricos — Preço Histórico Games{% else %}Ofertas {{ rotulo_pagina }} — Preço Histórico Games{% endif %}</title>
 <meta name="description" content="Promoções de jogos conferidas todo dia: Nintendo Switch, PlayStation, Xbox e PC, com desconto, loja e data da conferência.">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -25,7 +25,7 @@
   <div class="container">
     <h1>Jogo bom não precisa custar caro.</h1>
     <p>Eu confiro promoções de <strong>Nintendo, PlayStation, Xbox e PC</strong> todo dia e posto aqui só o que vale a pena — com preço, desconto, loja e a data em que conferi. Passa o mouse num card pra ver o trailer. 🎬</p>
-    <p class="hero-meta">{{ total_ofertas }} ofertas no ar · {{ fisicos|length }} itens físicos/hardware · preços varridos de hora em hora · página gerada em {{ gerado_em }}</p>
+    <p class="hero-meta">{{ total_ofertas }} ofertas no ar · {{ fisicos|length }} itens físicos/hardware · {{ perifericos|length }} periféricos · preços varridos de hora em hora · página gerada em {{ gerado_em }}</p>
     {% if destaques %}
     <div class="hero-ofertas" aria-label="Melhores ofertas agora">
       {% for oferta in destaques %}
@@ -53,8 +53,8 @@
 <section class="hero hero-area">
   <div class="container">
     <p class="voltar"><a href="index.html">← Voltar pros destaques</a></p>
-    <h1>{% if pagina == 'cupons' %}Cupons ativos{% elif pagina == 'fisicos' %}Físicos e hardware{% else %}Ofertas {{ rotulo_pagina }}{% endif %}</h1>
-    <p class="hero-meta">{% if pagina == 'cupons' %}{{ cupons|length }} cupons{% elif pagina == 'fisicos' %}{{ fisicos|length }} itens · jogos em mídia física, consoles e acessórios{% else %}{{ ofertas|length }} ofertas{% endif %} · página gerada em {{ gerado_em }}</p>
+    <h1>{% if pagina == 'cupons' %}Cupons ativos{% elif pagina == 'fisicos' %}Físicos e hardware{% elif pagina == 'perifericos' %}Periféricos{% else %}Ofertas {{ rotulo_pagina }}{% endif %}</h1>
+    <p class="hero-meta">{% if pagina == 'cupons' %}{{ cupons|length }} cupons{% elif pagina == 'fisicos' %}{{ fisicos|length }} itens · jogos em mídia física, consoles e acessórios{% elif pagina == 'perifericos' %}{{ perifericos|length }} itens · mouse, teclado, headset, monitor e mais{% else %}{{ ofertas|length }} ofertas{% endif %} · página gerada em {{ gerado_em }}</p>
   </div>
 </section>
 {% endif %}
@@ -124,13 +124,13 @@
 </article>
 {% endmacro %}
 
-{% macro grade_fisicos() %}
-{% if fisicos %}
+{% macro grade_itens(itens) %}
+{% if itens %}
 <div class="grade grade-fisicos">
-  {% for item in fisicos %}{{ card_fisico(item) }}{% endfor %}
+  {% for item in itens %}{{ card_fisico(item) }}{% endfor %}
 </div>
 {% else %}
-<p class="vazio">Nenhum item físico cadastrado por enquanto.</p>
+<p class="vazio">Nenhum item cadastrado por enquanto.</p>
 {% endif %}
 {% endmacro %}
 
@@ -154,7 +154,7 @@
 {% endmacro %}
 
 <main class="container">
-  {% if pagina not in ('cupons', 'fisicos') %}
+  {% if pagina not in ('cupons', 'fisicos', 'perifericos') %}
   <section id="ofertas">
     {% if pagina == 'index' %}
     <div class="abas" role="tablist" aria-label="Áreas de ofertas">
@@ -163,6 +163,7 @@
       <button class="aba" role="tab" aria-selected="false" data-aba="{{ plataforma }}">{{ plataforma }}</button>
       {% endfor %}
       <button class="aba" role="tab" aria-selected="false" data-aba="fisicos">📦 Físicos e hardware</button>
+      <button class="aba" role="tab" aria-selected="false" data-aba="perifericos">🖱️ Periféricos</button>
       <button class="aba" role="tab" aria-selected="false" data-aba="cupons">🎟️ Cupons</button>
     </div>
     {% else %}
@@ -184,7 +185,7 @@
     {% if pagina == 'index' %}
     <p class="areas-links">Área completa:
       {% for slug, rotulo, plataforma in areas if plataforma %}<a href="{{ slug }}.html">{{ rotulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-      · <a href="fisicos.html">Físicos e hardware</a> · <a href="cupons.html">Cupons</a>
+      · <a href="fisicos.html">Físicos e hardware</a> · <a href="perifericos.html">Periféricos</a> · <a href="cupons.html">Cupons</a>
     </p>
     {% endif %}
   </section>
@@ -194,7 +195,15 @@
   <section id="fisicos"{% if pagina == 'index' %} hidden{% endif %}>
     <h2>Físicos e hardware</h2>
     <p class="secao-intro">Jogo em mídia física, console e acessório pra quem prefere a caixinha na estante. Os botões levam pra Amazon com meu link de afiliado (#publi): quando eu não tenho o link direto do produto, o botão abre a <strong>busca</strong> na Amazon — aí o preço é o que tiver lá na hora, confere vendedor e valor final antes de fechar.</p>
-    {{ grade_fisicos() }}
+    {{ grade_itens(fisicos) }}
+  </section>
+{% endif %}
+
+{% if pagina in ('index', 'perifericos') %}
+  <section id="perifericos"{% if pagina == 'index' %} hidden{% endif %}>
+    <h2>Periféricos</h2>
+    <p class="secao-intro">Mouse, teclado, headset, monitor, cadeira e o resto do setup. Os botões levam pra Amazon com meu link de afiliado (#publi): quando eu não tenho o link direto do produto, o botão abre a <strong>busca</strong> na Amazon — aí o preço é o que tiver lá na hora, confere vendedor e valor final antes de fechar.</p>
+    {{ grade_itens(perifericos) }}
   </section>
 {% endif %}
 
@@ -208,7 +217,7 @@
   {% if pagina == 'index' %}
   <section id="sobre">
     <h2>Como funciona</h2>
-    <p>De hora em hora o site varre a Steam em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto da API oficial da Steam, em reais, marcado como “via Steam API” no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
+    <p>De hora em hora o site varre Steam, GOG e Epic em reais e republica: promoção que acabou sai, nova entra. Console eu confiro nas lojas oficiais (eShop, PS Store, Xbox Store, Steam, Nuuvem e Amazon): console e os destaques de PC são curadoria minha, conferida na mão; o restante das promoções de PC vem direto das APIs oficiais da Steam, da GOG e da Epic, em reais, com a fonte marcada no card. Cada card mostra a data em que conferi — preço muda sem aviso, então confere o valor final na loja antes de fechar a compra.</p>
     <p>Na aba <strong>📦 Físicos e hardware</strong> ficam os jogos em mídia física, consoles e acessórios, com link de afiliado da Amazon. O selo <strong>🏷️ preço histórico</strong> marca as quedas mais fortes que eu já registrei no canal. As capas e prévias em vídeo são o material oficial dos jogos. Ofertas relâmpago saem primeiro no <a href="{{ links.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> e nos vídeos do <a href="{{ links.youtube }}" target="_blank" rel="noopener">YouTube</a>.</p>
   </section>
   {% endif %}
