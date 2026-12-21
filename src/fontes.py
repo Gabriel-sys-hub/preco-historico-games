@@ -8,17 +8,22 @@ Como eu alimento o site, em ordem de confiança:
    e link de afiliado. Não existe API pública oficial da eShop/PS Store
    para isso.
 2. **Steam oficial** (store.steampowered.com) — promoções de PC em
-   **reais** (cc=br), dezenas de ofertas com capa e link comum da loja
-   (Steam não tem afiliado pra mim). A vitrine `featuredcategories`
-   só traz 10 especiais, então junto a busca de especiais da loja
-   (50 itens) e confirmo o preço de cada um em `appdetails`
-   (price_overview). O resultado fica em cache commitado
-   (`data/cache/steam.json`) e o gerador lê o cache: build offline
-   continua cheio, e a data do card é a da coleta, não a do build.
-   Atualizar: `python -m src.fontes --atualizar-steam`.
-3. **CheapShark: fora.** A API cota em dólar e o site é só em reais —
+   **reais** (cc=br), centenas de ofertas: pagino a busca de especiais
+   (start/count) e confirmo o preço em `appdetails` em lote
+   (price_overview, vários appids por chamada). Cache commitado em
+   `data/cache/steam.json`; build offline lê o cache.
+3. **GOG** (catalog.gog.com) — catálogo público com
+   countryCode=BR&currencyCode=BRL: só entra o que vier cotado em
+   BRL com desconto, paginado por `page`. Cache em
+   `data/cache/gog.json`.
+4. **Epic Games Store** — o GraphQL público não responde anônimo
+   (404/conexão fechada nos testes); uso o endpoint público de
+   promoções e só entra oferta paga com desconto cotada em BRL.
+   Na prática ele quase só traz jogo grátis, então rende pouco —
+   fica defensivo, com cache e fallback.
+5. **CheapShark: fora.** A API cota em dólar e o site é só em reais —
    fonte removida do build e do workflow (nada de US$ na página).
-4. **IsThereAnyDeal** — estrutura pronta, mas **desativada sem chave**:
+6. **IsThereAnyDeal** — estrutura pronta, mas **desativada sem chave**:
    só funciona se a variável de ambiente `ITAD_API_KEY` existir. A
    chave é gratuita no cadastro de app deles (docs.isthereanydeal.com);
    sem ela, nem tento chamar. Nunca coloco chave no código nem no Git —
@@ -34,6 +39,7 @@ import argparse
 import json
 import os
 import re
+import time
 import unicodedata
 import urllib.request
 from datetime import date, datetime, timezone
@@ -48,13 +54,25 @@ STEAM_CATEGORIAS_URL = (
 )
 STEAM_BUSCA_URL = (
     "https://store.steampowered.com/search/results/"
-    "?query&start=0&count=50&specials=1&cc=br&l=portuguese&json=1"
+    "?query&start={start}&count=50&specials=1&cc=br&l=portuguese&json=1"
 )
 STEAM_DETALHES_URL = (
     "https://store.steampowered.com/api/appdetails"
-    "?appids={appid}&cc=br&l=portuguese&filters=basic,price_overview"
+    "?appids={appids}&cc=br&l=portuguese&filters=price_overview"
 )
-STEAM_LIMITE = 60  # dezenas de ofertas, sem virar catálogo infinito
+STEAM_LIMITE = 400  # centenas de ofertas confirmadas por coleta
+STEAM_PAGINAS_MAX = 14  # teto de páginas da busca (50 por página)
+GOG_URL = (
+    "https://catalog.gog.com/v1/catalog?limit=48&page={pagina}"
+    "&order=desc:discount&discounted=true&productType=in:game,pack"
+    "&countryCode=BR&currencyCode=BRL"
+)
+GOG_LIMITE = 240
+GOG_PAGINAS = 5
+EPIC_URL = (
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/"
+    "freeGamesPromotions?locale=pt-BR&country=BR&allowCountries=BR"
+)
 USER_AGENT = "PrecoHistoricoGames/1.0 (site de ofertas; contato via GitHub)"
 
 BuscarJson = Callable[[str], object]
@@ -195,10 +213,37 @@ def _appid_do_logo(logo: str) -> int | None:
     return int(achado.group(1)) if achado else None
 
 
-def coletar_steam(buscar: BuscarJson = buscar_json) -> list[dict]:
-    """Coleta especiais da Steam BR; item sem preço confirmado fica fora."""
-    itens: dict[int, dict] = {}
-    categorias = buscar(STEAM_CATEGORIAS_URL)
+def _precos_steam_lote(appids, buscar):
+    """price_overview em lote; lote que falha cai pra chamada unitária."""
+    precos = {}
+    for i in range(0, len(appids), 50):
+        lote = appids[i : i + 50]
+        try:
+            detalhes = buscar(STEAM_DETALHES_URL.format(appids=",".join(map(str, lote))))
+            if not isinstance(detalhes, dict):
+                raise ValueError("resposta inesperada")
+            for appid in lote:
+                dados = (detalhes.get(str(appid)) or {}).get("data") or {}
+                if dados.get("price_overview"):
+                    precos[appid] = dados["price_overview"]
+        except Exception:
+            for appid in lote:  # sem confirmação da Steam, não invento
+                try:
+                    detalhes = buscar(STEAM_DETALHES_URL.format(appids=appid))
+                    dados = detalhes[str(appid)]["data"]
+                    precos[appid] = dados["price_overview"]
+                except Exception:
+                    continue
+    return precos
+
+
+def coletar_steam(buscar=buscar_json, dormir=time.sleep, limite=STEAM_LIMITE):
+    """Vitrine + busca de especiais paginada, preço confirmado em lote."""
+    itens = {}
+    try:
+        categorias = buscar(STEAM_CATEGORIAS_URL)
+    except Exception:
+        categorias = {}
     especiais = (
         categorias.get("specials", {}).get("items", [])
         if isinstance(categorias, dict)
@@ -209,43 +254,54 @@ def coletar_steam(buscar: BuscarJson = buscar_json) -> list[dict]:
         if item and item["nome"]:
             itens[item["appid"]] = item
 
-    busca = buscar(STEAM_BUSCA_URL)
-    candidatos = busca.get("items", []) if isinstance(busca, dict) else []
-    for candidato in candidatos:
-        if len(itens) >= STEAM_LIMITE:
+    candidatos = {}  # appid -> (nome, logo)
+    for pagina in range(STEAM_PAGINAS_MAX):
+        if len(itens) + len(candidatos) >= limite:
             break
-        if not isinstance(candidato, dict):
-            continue
-        appid = _appid_do_logo(str(candidato.get("logo") or ""))
-        nome = str(candidato.get("name") or "").strip()
-        if not appid or not nome or appid in itens:
-            continue
         try:
-            detalhes = buscar(STEAM_DETALHES_URL.format(appid=appid))
-            dados = detalhes[str(appid)]["data"]
-            preco = dados["price_overview"]
-            # Capa real que a Steam devolve (header com hash nos jogos
-            # novos). Montar capsule_616x353 na mão quebra: 404.
-            capa = dados.get("header_image") or dados.get("capsule_image")
-            final = int(preco["final"])
-            inicial = int(preco["initial"])
-            desconto = int(preco["discount_percent"])
-            moeda = preco["currency"]
+            busca = buscar(STEAM_BUSCA_URL.format(start=pagina * 50))
         except Exception:
-            continue  # sem confirmação da Steam, não invento preço
+            break
+        lista = busca.get("items", []) if isinstance(busca, dict) else []
+        if not lista:
+            break
+        novos = 0
+        for candidato in lista:
+            if not isinstance(candidato, dict):
+                continue
+            appid = _appid_do_logo(str(candidato.get("logo") or ""))
+            nome = str(candidato.get("name") or "").strip()
+            if appid and nome and appid not in itens and appid not in candidatos:
+                candidatos[appid] = (nome, candidato.get("logo"))
+                novos += 1
+        if novos == 0:  # página repetida/vazia: acabou a promoção nova
+            break
+        dormir(0.15)  # respiro entre páginas, sem martelar a loja
+
+    precos = _precos_steam_lote(list(candidatos), buscar)
+    for appid, (nome, logo) in candidatos.items():
+        preco = precos.get(appid) or {}
+        try:
+            final = int(preco["final"]); inicial = int(preco["initial"])
+            desconto = int(preco["discount_percent"]); moeda = preco["currency"]
+        except (KeyError, TypeError, ValueError):
+            continue
         if final <= 0 or desconto <= 0 or moeda != "BRL":
             continue
+        # Capa grande derivada do logo oficial; se der 404 (jogo novo
+        # com hash), o cliente cai pra reserva (o próprio logo).
+        capa = None
+        if logo and "capsule_sm_120.jpg" in logo:
+            capa = logo.split("capsule_sm_120.jpg")[0] + "header.jpg"
         itens[appid] = {
-            "appid": appid,
-            "nome": nome,
+            "appid": appid, "nome": nome,
             "preco_final_centavos": final,
             "preco_inicial_centavos": inicial,
             "desconto_pct": desconto,
-            "imagem": capa,
-            "imagem_reserva": candidato.get("logo"),
-            "validade": None,  # appdetails não informa; não chuto prazo
+            "imagem": capa or logo, "imagem_reserva": logo,
+            "validade": None,
         }
-    return sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:STEAM_LIMITE]
+    return sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:limite]
 
 
 def converter_steam(itens: object, conferido_em: date) -> list[Oferta]:
@@ -338,18 +394,241 @@ def ofertas_steam(raiz: Path, buscar: BuscarJson = buscar_json) -> list[Oferta]:
         return ofertas_steam_cache(raiz)
 
 
+# ----------------------------------------------------------------- GOG
+# Catálogo público da própria loja. Sem currencyCode=BRL ele cota em
+# dólar mesmo com countryCode=BR — por isso a moeda é conferida item
+# a item e só BRL entra. Paginação por `page` (limit máx. 48).
+
+
+def coletar_gog(buscar=buscar_json, dormir=time.sleep, limite=GOG_LIMITE):
+    itens = {}
+    for pagina in range(1, GOG_PAGINAS + 1):
+        if len(itens) >= limite:
+            break
+        try:
+            dados = buscar(GOG_URL.format(pagina=pagina))
+        except Exception:
+            break
+        produtos = dados.get("products", []) if isinstance(dados, dict) else []
+        if not produtos:
+            break
+        for produto in produtos:
+            if not isinstance(produto, dict):
+                continue
+            preco = produto.get("price") or {}
+            final = (preco.get("finalMoney") or {})
+            base = (preco.get("baseMoney") or {})
+            try:
+                valor = float(final["amount"]); antigo = float(base["amount"])
+                desconto = int(str(preco.get("discount", "")).strip("-%"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if final.get("currency") != "BRL" or valor <= 0 or desconto <= 0:
+                continue
+            titulo = str(produto.get("title") or "").strip()
+            link = str(produto.get("storeLink") or "").strip()
+            if not titulo or not link:
+                continue
+            itens[str(produto.get("id") or titulo)] = {
+                "id": str(produto.get("id") or ""),
+                "nome": titulo,
+                "preco_final": valor,
+                "preco_inicial": antigo,
+                "desconto_pct": desconto,
+                "imagem": produto.get("coverHorizontal") or produto.get("coverVertical"),
+                "imagem_reserva": produto.get("coverVertical"),
+                "link": link,
+                "validade": None,
+            }
+        dormir(0.15)
+    return sorted(itens.values(), key=lambda i: -i["desconto_pct"])[:limite]
+
+
+def converter_gog(itens, conferido_em):
+    ofertas = []
+    if not isinstance(itens, list):
+        return ofertas
+    for item in itens:
+        if not isinstance(item, dict):
+            continue
+        try:
+            preco = float(item["preco_final"]); antigo = float(item["preco_inicial"])
+            desconto = int(item["desconto_pct"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if preco <= 0 or desconto <= 0:
+            continue
+        try:
+            ofertas.append(Oferta.de_dict({
+                "titulo": str(item.get("nome") or "").strip(),
+                "plataforma": "PC", "loja": "GOG",
+                "preco_novo": preco,
+                "preco_antigo": antigo if antigo > preco else None,
+                "desconto_pct": desconto if desconto < 100 else None,
+                "historico": False,
+                "conferido_em": conferido_em.isoformat(),
+                "validade": item.get("validade"),
+                "link": item.get("link"),
+                "fonte": "GOG API", "moeda": "BRL",
+                "imagem": item.get("imagem"),
+                "imagem_reserva": item.get("imagem_reserva"),
+            }))
+        except OfertaInvalida:
+            continue
+    return ofertas
+
+
+# ---------------------------------------------------------------- Epic
+# GraphQL público não responde anônimo (404/conexão fechada). O
+# endpoint de promoções responde, mas quase só traz jogo grátis:
+# só entra oferta paga com desconto cotada em BRL.
+
+
+def coletar_epic(buscar=buscar_json):
+    dados = buscar(EPIC_URL)
+    elementos = (
+        dados.get("data", {}).get("Catalog", {}).get("searchStore", {}).get("elements", [])
+        if isinstance(dados, dict) else []
+    )
+    itens = []
+    for elemento in elementos:
+        if not isinstance(elemento, dict):
+            continue
+        total = ((elemento.get("price") or {}).get("totalPrice") or {})
+        try:
+            final = int(total["discountPrice"]) / 100
+            antigo = int(total["originalPrice"]) / 100
+        except (KeyError, TypeError, ValueError):
+            continue
+        if total.get("currencyCode") != "BRL" or final <= 0 or antigo <= final:
+            continue
+        slug = elemento.get("productSlug") or elemento.get("urlSlug")
+        imagens = elemento.get("keyImages") or []
+        capa = next((i.get("url") for i in imagens if i.get("type") in ("OfferImageWide", "DieselStoreFrontWide")), None)
+        itens.append({
+            "nome": str(elemento.get("title") or "").strip(),
+            "preco_final": final, "preco_inicial": antigo,
+            "desconto_pct": round((1 - final / antigo) * 100),
+            "imagem": capa, "imagem_reserva": None,
+            "link": f"https://store.epicgames.com/pt-BR/p/{slug}" if slug else None,
+            "validade": None,
+        })
+    return [i for i in itens if i["nome"] and i["link"]]
+
+
+def converter_epic(itens, conferido_em):
+    ofertas = []
+    if not isinstance(itens, list):
+        return ofertas
+    for item in itens:
+        if not isinstance(item, dict):
+            continue
+        try:
+            preco = float(item["preco_final"]); antigo = float(item["preco_inicial"])
+            desconto = int(item["desconto_pct"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if preco <= 0 or not (0 < desconto < 100):
+            continue
+        try:
+            ofertas.append(Oferta.de_dict({
+                "titulo": str(item.get("nome") or "").strip(),
+                "plataforma": "PC", "loja": "Epic Games Store",
+                "preco_novo": preco,
+                "preco_antigo": antigo if antigo > preco else None,
+                "desconto_pct": desconto, "historico": False,
+                "conferido_em": conferido_em.isoformat(),
+                "validade": item.get("validade"),
+                "link": item.get("link"),
+                "fonte": "Epic API", "moeda": "BRL",
+                "imagem": item.get("imagem"),
+                "imagem_reserva": item.get("imagem_reserva"),
+            }))
+        except OfertaInvalida:
+            continue
+    return ofertas
+
+
+def _atualizar_cache(raiz, nome, coletar, converter, buscar):
+    itens = coletar(buscar)
+    cache = raiz / "data" / "cache" / f"{nome}.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    agora = datetime.now(timezone.utc)
+    cache.write_text(json.dumps(
+        {"coletado_em": agora.isoformat(), "itens": itens},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    return converter(itens, agora.date())
+
+
+def _ofertas_cache(raiz, nome, converter):
+    cache = raiz / "data" / "cache" / f"{nome}.json"
+    if not cache.exists():
+        return []
+    try:
+        dados = json.loads(cache.read_text(encoding="utf-8"))
+        coletado = datetime.fromisoformat(dados["coletado_em"]).date()
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return []
+    return converter(dados.get("itens", []), coletado)
+
+
+def atualizar_cache_gog(raiz, buscar=buscar_json):
+    ofertas = _atualizar_cache(raiz, "gog", coletar_gog, converter_gog, buscar)
+    if not ofertas:
+        raise RuntimeError("GOG não retornou oferta em BRL")
+    return ofertas
+
+
+def ofertas_gog_cache(raiz):
+    return _ofertas_cache(raiz, "gog", converter_gog)
+
+
+def ofertas_gog(raiz, buscar=buscar_json):
+    try:
+        return atualizar_cache_gog(raiz, buscar)
+    except Exception:
+        return ofertas_gog_cache(raiz)
+
+
+def atualizar_cache_epic(raiz, buscar=buscar_json):
+    return _atualizar_cache(raiz, "epic", coletar_epic, converter_epic, buscar)
+
+
+def ofertas_epic_cache(raiz):
+    return _ofertas_cache(raiz, "epic", converter_epic)
+
+
+def ofertas_epic(raiz, buscar=buscar_json):
+    try:
+        return atualizar_cache_epic(raiz, buscar)
+    except Exception:
+        return ofertas_epic_cache(raiz)
+
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza caches das fontes")
-    parser.add_argument(
-        "--atualizar-steam",
-        action="store_true",
-        help="coleta promoções da Steam BR e grava data/cache/steam.json",
-    )
+    parser.add_argument("--atualizar-steam", action="store_true",
+                        help="coleta promoções da Steam BR p/ data/cache/steam.json")
+    parser.add_argument("--atualizar-gog", action="store_true",
+                        help="coleta promoções da GOG em BRL p/ data/cache/gog.json")
+    parser.add_argument("--atualizar-epic", action="store_true",
+                        help="coleta promoções da Epic em BRL p/ data/cache/epic.json")
+    parser.add_argument("--atualizar-tudo", action="store_true",
+                        help="Steam + GOG + Epic")
     args = parser.parse_args()
     raiz = Path(__file__).resolve().parent.parent
-    if args.atualizar_steam:
-        ofertas = atualizar_cache_steam(raiz)
-        print(f"Steam: {len(ofertas)} ofertas em data/cache/steam.json")
+    fez = False
+    if args.atualizar_steam or args.atualizar_tudo:
+        print(f"Steam: {len(atualizar_cache_steam(raiz))} ofertas")
+        fez = True
+    if args.atualizar_gog or args.atualizar_tudo:
+        print(f"GOG: {len(atualizar_cache_gog(raiz))} ofertas")
+        fez = True
+    if args.atualizar_epic or args.atualizar_tudo:
+        print(f"Epic: {len(atualizar_cache_epic(raiz))} ofertas")
+        fez = True
+    if fez:
         return 0
     parser.print_help()
     return 0

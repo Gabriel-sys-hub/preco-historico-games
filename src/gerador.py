@@ -24,6 +24,10 @@ sys.path.insert(0, str(RAIZ))
 
 from src.fontes import (  # noqa: E402
     mesclar,
+    ofertas_epic,
+    ofertas_epic_cache,
+    ofertas_gog,
+    ofertas_gog_cache,
     ofertas_itad,
     ofertas_steam,
     ofertas_steam_cache,
@@ -51,6 +55,7 @@ AREAS = [
     ("xbox", "Xbox", "Xbox"),
     ("pc", "PC", "PC"),
     ("fisicos", "Físicos e hardware", None),
+    ("perifericos", "Periféricos", None),
     ("cupons", "Cupons", None),
 ]
 
@@ -77,9 +82,15 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
     if com_apis:
         # Varredura horária: Steam fresca em reais (sem rede = cache).
         # Nada em dólar: CheapShark saiu; ITAD só entra se cotar BRL.
-        automaticas = ofertas_steam(raiz) + ofertas_itad(hoje)
+        automaticas = (
+            ofertas_steam(raiz) + ofertas_gog(raiz)
+            + ofertas_epic(raiz) + ofertas_itad(hoje)
+        )
     else:
-        automaticas = ofertas_steam_cache(raiz)
+        automaticas = (
+            ofertas_steam_cache(raiz) + ofertas_gog_cache(raiz)
+            + ofertas_epic_cache(raiz)
+        )
     ofertas = mesclar(ofertas, automaticas)
     # Promoção vencida sai do site: validade passada não aparece.
     ofertas = [o for o in ofertas if o.validade is None or o.validade >= hoje]
@@ -92,6 +103,11 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
     fisicos = [
         i
         for i in carregar_fisicos(raiz / "data" / "fisicos.json")
+        if i.validade is None or i.validade >= hoje
+    ]
+    perifericos = [
+        i
+        for i in carregar_fisicos(raiz / "data" / "perifericos.json")
         if i.validade is None or i.validade >= hoje
     ]
     # Maior desconto primeiro; sem desconto conhecido vai pro fim.
@@ -111,6 +127,7 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         "destaques": destaques,
         "cupons": cupons,
         "fisicos": fisicos,
+        "perifericos": perifericos,
         "plataformas": PLATAFORMAS,
         "areas": AREAS,
         "links": LINKS,
@@ -144,7 +161,7 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="varredura Steam em reais (ITAD BRL se ITAD_API_KEY existir) antes de gerar",
+        help="varredura Steam+GOG+Epic em reais (ITAD BRL se ITAD_API_KEY existir)",
     )
     args = parser.parse_args()
     if args.check:
@@ -152,9 +169,13 @@ def main() -> int:
         cupons = carregar_cupons(RAIZ / "data" / "cupons.json")
         fisicos = carregar_fisicos(RAIZ / "data" / "fisicos.json")
         steam = ofertas_steam_cache(RAIZ)
+        gog = ofertas_gog_cache(RAIZ)
+        epic = ofertas_epic_cache(RAIZ)
+        perifericos = carregar_fisicos(RAIZ / "data" / "perifericos.json")
         print(
-            f"OK: {len(ofertas)} curadas + {len(steam)} Steam (cache), "
-            f"{len(cupons)} cupons, {len(fisicos)} físicos/hardware"
+            f"OK: {len(ofertas)} curadas + {len(steam)} Steam + {len(gog)} GOG "
+            f"+ {len(epic)} Epic (cache), {len(cupons)} cupons, "
+            f"{len(fisicos)} físicos/hardware, {len(perifericos)} periféricos"
         )
         return 0
     saida = gerar(com_apis=args.com_apis)

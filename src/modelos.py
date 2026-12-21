@@ -209,7 +209,11 @@ def carregar_cupons(caminho: Path) -> list[Cupom]:
     return [Cupom.de_dict(b) for b in brutos]
 
 
-CATEGORIAS_FISICOS = ("Console", "Controle", "Jogo físico", "Acessório")
+CATEGORIAS_FISICOS = (
+    "Console", "Controle", "Jogo físico", "Acessório",
+    "Mouse", "Teclado", "Headset", "Monitor", "Cadeira",
+    "Mousepad", "Webcam/Microfone",
+)
 
 
 @dataclass(frozen=True)
@@ -310,6 +314,13 @@ class ItemFisico:
             "Controle": "🎮",
             "Jogo físico": "💿",
             "Acessório": "🎧",
+            "Mouse": "🖱️",
+            "Teclado": "⌨️",
+            "Headset": "🎧",
+            "Monitor": "🖥️",
+            "Cadeira": "🪑",
+            "Mousepad": "🟦",
+            "Webcam/Microfone": "🎙️",
         }[self.categoria]
 
     @property
