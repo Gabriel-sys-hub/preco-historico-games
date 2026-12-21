@@ -11,6 +11,7 @@
   var secaoOfertas = document.getElementById("ofertas");
   var secaoCupons = document.getElementById("cupons");
   var secaoFisicos = document.getElementById("fisicos");
+  var secaoPerifericos = document.getElementById("perifericos");
   var abaAtual = "destaques";
   var paginaAtual = 1;
   var cards = grade
@@ -109,9 +110,11 @@
       botao.setAttribute("aria-selected", "true");
       abaAtual = botao.dataset.aba;
       paginaAtual = 1;
-      var ehEspecial = abaAtual === "cupons" || abaAtual === "fisicos";
+      var ehEspecial =
+        abaAtual === "cupons" || abaAtual === "fisicos" || abaAtual === "perifericos";
       if (secaoCupons) secaoCupons.hidden = abaAtual !== "cupons";
       if (secaoFisicos) secaoFisicos.hidden = abaAtual !== "fisicos";
+      if (secaoPerifericos) secaoPerifericos.hidden = abaAtual !== "perifericos";
       if (grade) grade.style.display = ehEspecial ? "none" : "";
       if (paginacao && ehEspecial) paginacao.hidden = true;
       if (vazio && ehEspecial) vazio.hidden = true;
