@@ -203,7 +203,7 @@ def test_steam_pagina_busca_e_confirma_em_lote():
     itens = coletar_steam(buscar=buscar, dormir=lambda _: None)
     assert [i["appid"] for i in itens] == [1, 2, 3]
     # Preço confirmado em UMA chamada em lote, não uma por jogo
-    assert sum("appdetails" in u for u in chamadas) == 1
+    assert sum("filters=price_overview" in u for u in chamadas) == 1
     assert itens[0]["imagem"].endswith("header.jpg")
     assert itens[0]["imagem_reserva"].endswith("capsule_sm_120.jpg")
 
@@ -254,3 +254,53 @@ def test_epic_so_oferta_paga_em_brl():
     assert [o.titulo for o in ofertas] == ["Pago"]
     assert ofertas[0].loja == "Epic Games Store"
     assert ofertas[0].link == "https://store.epicgames.com/pt-BR/p/pago"
+
+
+def test_eshop_catalogo_algolia_preco_confirmado_na_nintendo():
+    from src.fontes import coletar_eshop, converter_eshop
+
+    hit = {
+        "title": "Jogo Switch", "nsuid": "70010000000001",
+        "url": "/pt-br/store/products/jogo-switch/",
+        "platform": "Nintendo Switch",
+        "productImageSquare": "https://assets.nintendo.com/capa.jpg",
+        "gameGenreLabels": ["RPG", "Ação"], "editions": ["Digital"],
+        "isOnlyDlc": False, "dlcType": None, "popularityRank": 10,
+    }
+    dlc = dict(hit, title="DLC", nsuid="70050000000002", isOnlyDlc=True)
+    sem_desconto = dict(hit, title="Cheio", nsuid="70010000000003")
+
+    def algolia(corpo):
+        assert "deals:Ofertas" in corpo["facetFilters"]
+        return {"hits": [hit, dlc, sem_desconto]}
+
+    def precos(url):
+        assert "country=BR" in url and "lang=pt" in url
+        return {"prices": [
+            {"title_id": 70010000000001, "sales_status": "onsale",
+             "regular_price": {"currency": "BRL", "raw_value": "100"},
+             "discount_price": {"currency": "BRL", "raw_value": "25",
+                                "end_datetime": "2099-01-01T00:00:00Z"}},
+            {"title_id": 70010000000003, "sales_status": "onsale",
+             "regular_price": {"currency": "BRL", "raw_value": "50"},
+             "discount_price": None},
+        ]}
+
+    itens = coletar_eshop(algolia, precos, dormir=lambda _: None)
+    assert [i["nome"] for i in itens] == ["Jogo Switch"]  # DLC e preço cheio fora
+    ofertas = converter_eshop(itens, HOJE)
+    assert ofertas[0].plataforma == "Nintendo"
+    assert ofertas[0].loja == "eShop Brasil" and ofertas[0].fonte == "eShop API"
+    assert ofertas[0].preco_formatado == "R$ 25,00"
+    assert ofertas[0].desconto_pct == 75
+    assert ofertas[0].generos == ("RPG", "Ação")
+    assert ofertas[0].link.startswith("https://www.nintendo.com/pt-br/store/products/")
+
+
+def test_generos_normalizados_das_fontes():
+    from src.fontes import normalizar_generos
+
+    assert normalizar_generos([{"description": "RPG"}, {"name": "Action"},
+                               {"label": "Corrida"}, {"slug": "horror"},
+                               {"slug": "platformer"}, "desconhecido"]) == [
+        "RPG", "Ação", "Corrida", "Terror", "Plataforma"]

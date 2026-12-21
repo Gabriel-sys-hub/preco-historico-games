@@ -91,3 +91,32 @@ def test_sem_dolar_hero_paginacao_e_vencidas_fora():
     home23 = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
     assert "Overcooked Special Edition" not in home23
     gerar(RAIZ, hoje=date(2026, 12, 21))  # restaura dist de hoje
+
+
+def test_filtros_genero_preco_desconto_loja_e_tiles():
+    gerar(RAIZ, hoje=date(2026, 12, 21))
+    home = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
+    for trecho in [
+        'class="tiles"', 'id="filtro-genero"', 'id="filtro-preco"',
+        'id="filtro-desconto"', 'id="filtro-loja"', 'value="relevancia"',
+        'data-generos="', 'data-loja="eShop Brasil"', 'class="selo-loja"',
+        "Acabando em breve",
+    ]:
+        assert trecho in home, trecho
+    assert home.count('data-plataforma="Nintendo"') > 100  # eShop automática
+    app = (RAIZ / "dist" / "app.js").read_text(encoding="utf-8")
+    for trecho in ["filtroGenero", "filtroPreco", "filtroDesconto",
+                   "filtroLoja", "relevancia", "generoUrl"]:
+        assert trecho in app, trecho
+
+
+def test_abas_especiais_home_renderizam_fisicos_e_perifericos():
+    gerar(RAIZ, hoje=date(2026, 12, 21))
+    home = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
+    # Seções próprias com cards na home (aba não cai no filtro de ofertas)
+    assert '<section id="fisicos" hidden>' in home
+    assert '<section id="perifericos" hidden>' in home
+    assert home.count('class="card card-fisico"') >= 20
+    app = (RAIZ / "dist" / "app.js").read_text(encoding="utf-8")
+    assert "controles.style.display" in app
+    assert "vazio.hidden = true" in app
