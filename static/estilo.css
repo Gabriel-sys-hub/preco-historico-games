@@ -198,3 +198,19 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 36px; margin-top: 2
 .secao-intro { color: var(--mutado); max-width: 760px; margin: 0 0 18px; }
 .precos .preco-consultar { font-size: 1.15rem; }
 .nota-fisico { color: var(--mutado); }
+
+/* Tiles de categoria, filtros combináveis e acabando em breve */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 6px 0 20px; }
+.tile { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px; text-decoration: none; color: var(--texto); display: flex; flex-direction: column; gap: 2px; }
+.tile strong { font-size: 1.02rem; }
+.tile span { color: var(--mutado); font-size: .85rem; }
+.tile:hover, .tile:focus-visible { border-color: var(--amarelo); outline: none; }
+.acabando { margin: 0 0 22px; }
+.acabando-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.acabando-item { background: var(--superficie); border: 1px solid var(--amarelo); border-radius: var(--raio); padding: 12px 14px; text-decoration: none; color: var(--texto); display: flex; flex-direction: column; gap: 3px; }
+.acabando-item span { color: var(--mutado); font-size: .88rem; }
+.controles select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font-size: .95rem; }
+#busca { font-size: 1.05rem; padding: 12px 16px; border: 2px solid var(--roxo); border-radius: 999px; }
+.resultado-contagem { color: var(--mutado); font-weight: 700; }
+.selo-loja { font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; background: var(--superficie-2); color: var(--amarelo); border: 1px solid var(--borda); }
+.generos { color: var(--mutado); margin: 0; font-size: .85rem; }

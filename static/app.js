@@ -6,12 +6,23 @@
   var grade = document.getElementById("grade");
   var busca = document.getElementById("busca");
   var ordenar = document.getElementById("ordenar");
+  var filtroGenero = document.getElementById("filtro-genero");
+  var filtroPreco = document.getElementById("filtro-preco");
+  var filtroDesconto = document.getElementById("filtro-desconto");
+  var filtroLoja = document.getElementById("filtro-loja");
+  var contagem = document.getElementById("resultado-contagem");
+  // Tile de gênero chega como ?genero=RPG e já abre filtrado.
+  try {
+    var generoUrl = new URLSearchParams(window.location.search).get("genero");
+    if (generoUrl && filtroGenero) filtroGenero.value = generoUrl;
+  } catch (e) {}
   var vazio = document.getElementById("vazio");
   var paginacao = document.getElementById("paginacao");
   var secaoOfertas = document.getElementById("ofertas");
   var secaoCupons = document.getElementById("cupons");
   var secaoFisicos = document.getElementById("fisicos");
   var secaoPerifericos = document.getElementById("perifericos");
+  var controles = document.querySelector(".controles");
   var abaAtual = "destaques";
   var paginaAtual = 1;
   var cards = grade
@@ -29,7 +40,19 @@
             parseInt(card.dataset.desconto, 10) >= 75
           : card.dataset.plataforma === abaAtual;
       var okBusca = !termo || card.dataset.titulo.indexOf(termo) !== -1;
-      return okAba && okBusca;
+      var genero = filtroGenero ? filtroGenero.value : "";
+      var okGenero =
+        !genero ||
+        (card.dataset.generos || "").split("|").indexOf(genero) !== -1;
+      var faixa = filtroPreco ? filtroPreco.value : "";
+      var preco = parseFloat(card.dataset.preco);
+      var okPreco =
+        !faixa || (faixa === "201" ? preco > 200 : preco <= parseFloat(faixa));
+      var descontoMin = filtroDesconto ? parseInt(filtroDesconto.value, 10) : 0;
+      var okDesconto = parseInt(card.dataset.desconto, 10) >= descontoMin;
+      var loja = filtroLoja ? filtroLoja.value : "";
+      var okLoja = !loja || card.dataset.loja === loja;
+      return okAba && okBusca && okGenero && okPreco && okDesconto && okLoja;
     });
   }
 
@@ -44,6 +67,9 @@
       card.style.display = daPagina.indexOf(card) !== -1 ? "" : "none";
     });
     if (vazio) vazio.hidden = lista.length !== 0;
+    if (contagem)
+      contagem.textContent =
+        lista.length + (lista.length === 1 ? " oferta" : " ofertas");
     desenharPaginacao(totalPaginas);
   }
 
@@ -84,10 +110,24 @@
   function reordenar() {
     if (!grade) return;
     var criterio = ordenar.value;
+    function relevancia(card) {
+      // Histórico pesa mais, depois desconto; preço baixo desempata.
+      return (
+        (card.dataset.historico === "1" ? 1000 : 0) +
+        parseInt(card.dataset.desconto, 10) * 10 -
+        Math.min(parseFloat(card.dataset.preco), 300) / 10
+      );
+    }
     cards.sort(function (a, b) {
       if (criterio === "preco") {
         return parseFloat(a.dataset.preco) - parseFloat(b.dataset.preco);
       }
+      if (criterio === "validade") {
+        var va = a.dataset.validade || "9999-12-31";
+        var vb = b.dataset.validade || "9999-12-31";
+        return va < vb ? -1 : va > vb ? 1 : relevancia(b) - relevancia(a);
+      }
+      if (criterio === "relevancia") return relevancia(b) - relevancia(a);
       return (
         parseInt(b.dataset.desconto, 10) - parseInt(a.dataset.desconto, 10) ||
         parseFloat(a.dataset.preco) - parseFloat(b.dataset.preco)
@@ -115,7 +155,11 @@
       if (secaoCupons) secaoCupons.hidden = abaAtual !== "cupons";
       if (secaoFisicos) secaoFisicos.hidden = abaAtual !== "fisicos";
       if (secaoPerifericos) secaoPerifericos.hidden = abaAtual !== "perifericos";
+      // Áreas especiais (físicos/periféricos/cupons) têm grade própria
+      // renderizada na home: esconde grade de ofertas, filtros,
+      // paginação e o aviso de vazio — nunca "nenhuma oferta" aqui.
       if (grade) grade.style.display = ehEspecial ? "none" : "";
+      if (controles) controles.style.display = ehEspecial ? "none" : "";
       if (paginacao && ehEspecial) paginacao.hidden = true;
       if (vazio && ehEspecial) vazio.hidden = true;
       if (!ehEspecial) aplicar();
@@ -127,7 +171,14 @@
       aplicar();
     });
   if (ordenar) ordenar.addEventListener("change", reordenar);
-  aplicar();
+  [filtroGenero, filtroPreco, filtroDesconto, filtroLoja].forEach(function (el) {
+    if (el)
+      el.addEventListener("change", function () {
+        paginaAtual = 1;
+        aplicar();
+      });
+  });
+  reordenar();
 
   // Imagem que falhar: tenta a reserva; se falhar também, arte CSS.
   document.querySelectorAll("img[data-iniciais]").forEach(function (img) {
