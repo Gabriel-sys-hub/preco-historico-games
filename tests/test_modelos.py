@@ -79,3 +79,8 @@ def test_outra_loja_nao_mexe_no_link():
 def test_link_invalido_rejeita():
     with pytest.raises(OfertaInvalida):
         aplicar_afiliado("javascript:alert(1)", "Steam")
+
+
+def test_moeda_diferente_de_real_rejeita():
+    with pytest.raises(OfertaInvalida):
+        Oferta.de_dict({**BASE, "moeda": "USD"})

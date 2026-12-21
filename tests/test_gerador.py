@@ -76,3 +76,18 @@ def test_gera_areas_abas_e_midia():
     # Cupons têm página própria
     cupons = (dist / "cupons.html").read_text(encoding="utf-8")
     assert "HOJETEM15" in cupons
+
+
+def test_sem_dolar_hero_paginacao_e_vencidas_fora():
+    gerar(RAIZ, hoje=date(2026, 12, 21))
+    home = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
+    assert "US$" not in home
+    assert 'class="hero-ofertas"' in home and "hero-card-principal" in home
+    assert 'id="paginacao"' in home
+    app = (RAIZ / "dist" / "app.js").read_text(encoding="utf-8")
+    assert "POR_PAGINA = 24" in app
+    # Depois da validade, curadoria vencida some (Overcooked até 22/12)
+    gerar(RAIZ, hoje=date(2026, 12, 23))
+    home23 = (RAIZ / "dist" / "index.html").read_text(encoding="utf-8")
+    assert "Overcooked Special Edition" not in home23
+    gerar(RAIZ, hoje=date(2026, 12, 21))  # restaura dist de hoje
