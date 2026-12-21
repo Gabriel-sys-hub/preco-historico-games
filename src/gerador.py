@@ -1,14 +1,19 @@
 """Gerador estático do Preço Histórico Games.
 
-Uso:  python -m src.gerador          (gera dist/index.html + assets, offline)
-      python -m src.gerador --com-apis  (soma deals de PC das APIs)
+Uso:  python -m src.gerador          (offline: curadoria + cache Steam)
+      python -m src.gerador --com-apis  (atualiza Steam/CheapShark/ITAD)
       python -m src.gerador --check  (só valida os dados, sem gerar)
+
+Páginas: index.html (home com abas), nintendo.html, playstation.html,
+xbox.html, pc.html e cupons.html. Capa/trailer vêm do cache commitado
+(data/cache/midia.json, ver src/midia.py) — build nunca usa rede.
 """
 from __future__ import annotations
 
 import argparse
 import shutil
 import sys
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -17,8 +22,15 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from src.fontes import mesclar, ofertas_cheapshark, ofertas_itad  # noqa: E402
-from src.modelos import PLATAFORMAS, carregar_cupons, carregar_ofertas  # noqa: E402
+from src.fontes import (
+    mesclar,
+    ofertas_cheapshark,
+    ofertas_itad,
+    ofertas_steam,
+    ofertas_steam_cache,
+)  # noqa: E402
+from src.midia import carregar_cache  # noqa: E402
+from src.modelos import PLATAFORMAS, Oferta, carregar_cupons, carregar_ofertas  # noqa: E402
 
 LINKS = {
     "youtube": "https://www.youtube.com/@PrecoHistoricoGames",
@@ -26,14 +38,50 @@ LINKS = {
     "instagram": "https://www.instagram.com/precohistoricogames/",
 }
 
+# Abas/áreas do site: (slug da página, rótulo, plataforma ou None)
+AREAS = [
+    ("index", "Destaques", None),
+    ("nintendo", "Nintendo", "Nintendo"),
+    ("playstation", "PlayStation", "PlayStation"),
+    ("xbox", "Xbox", "Xbox"),
+    ("pc", "PC", "PC"),
+    ("cupons", "Cupons", None),
+]
+
+
+def aplicar_midia(ofertas: list[Oferta], raiz: Path) -> list[Oferta]:
+    """Anexa capa/trailer do cache; oferta já com mídia no dado vence."""
+    cache = carregar_cache(raiz)
+    resultado = []
+    for oferta in ofertas:
+        midia = cache.get(oferta.titulo) or {}
+        resultado.append(
+            replace(
+                oferta,
+                imagem=oferta.imagem or midia.get("imagem"),
+                video=oferta.video or midia.get("video"),
+            )
+        )
+    return resultado
+
 
 def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -> Path:
     ofertas = carregar_ofertas(raiz / "data" / "ofertas.json")
     if com_apis:
-        # Fontes automáticas de PC são opcionais e nunca derrubam o build:
-        # sem rede, o CheapShark cai pro cache e o ITAD fica desligado.
-        automaticas = ofertas_cheapshark(raiz, hoje) + ofertas_itad(hoje)
-        ofertas = mesclar(ofertas, automaticas)
+        # Atualiza as fontes de PC; sem rede, cada uma cai pro seu cache.
+        # Steam (BRL) entra antes do CheapShark (USD): no título+loja
+        # repetido, o preço em reais vence e o dólar nem aparece.
+        automaticas = (
+            ofertas_steam(raiz)
+            + ofertas_cheapshark(raiz, hoje)
+            + ofertas_itad(hoje)
+        )
+    else:
+        # Build padrão/offline: dezenas de ofertas Steam do cache
+        # commitado, sem rede e sem CheapShark em dólar poluindo a home.
+        automaticas = ofertas_steam_cache(raiz)
+    ofertas = mesclar(ofertas, automaticas)
+    ofertas = aplicar_midia(ofertas, raiz)
     cupons = carregar_cupons(raiz / "data" / "cupons.json")
     # Maior desconto primeiro; sem desconto conhecido vai pro fim.
     ofertas.sort(key=lambda o: (-(o.desconto_pct or 0), o.preco_novo))
@@ -41,17 +89,31 @@ def gerar(raiz: Path = RAIZ, hoje: date | None = None, com_apis: bool = False) -
         loader=FileSystemLoader(raiz / "templates"),
         autoescape=select_autoescape(["html"]),
     )
-    html = env.get_template("index.html.j2").render(
-        ofertas=ofertas,
-        cupons=cupons,
-        plataformas=PLATAFORMAS,
-        links=LINKS,
-        gerado_em=(hoje or date.today()).strftime("%d/%m/%Y"),
-        total_ofertas=len(ofertas),
-    )
+    template = env.get_template("index.html.j2")
     dist = raiz / "dist"
     dist.mkdir(exist_ok=True)
-    (dist / "index.html").write_text(html, encoding="utf-8")
+    comum = {
+        "cupons": cupons,
+        "plataformas": PLATAFORMAS,
+        "areas": AREAS,
+        "links": LINKS,
+        "gerado_em": (hoje or date.today()).strftime("%d/%m/%Y"),
+        "total_ofertas": len(ofertas),
+    }
+    for slug, rotulo, plataforma in AREAS:
+        da_area = (
+            [o for o in ofertas if o.plataforma == plataforma]
+            if plataforma
+            else ofertas
+        )
+        html = template.render(
+            ofertas=da_area,
+            pagina=slug,
+            rotulo_pagina=rotulo,
+            plataforma_pagina=plataforma,
+            **comum,
+        )
+        (dist / f"{slug}.html").write_text(html, encoding="utf-8")
     for asset in (raiz / "static").iterdir():
         if asset.is_file():
             shutil.copy2(asset, dist / asset.name)
@@ -65,16 +127,20 @@ def main() -> int:
     parser.add_argument(
         "--com-apis",
         action="store_true",
-        help="inclui deals automáticos de PC (CheapShark; ITAD se ITAD_API_KEY existir)",
+        help="atualiza Steam/CheapShark (ITAD se ITAD_API_KEY existir) antes de gerar",
     )
     args = parser.parse_args()
     if args.check:
         ofertas = carregar_ofertas(RAIZ / "data" / "ofertas.json")
         cupons = carregar_cupons(RAIZ / "data" / "cupons.json")
-        print(f"OK: {len(ofertas)} ofertas, {len(cupons)} cupons válidos")
+        steam = ofertas_steam_cache(RAIZ)
+        print(
+            f"OK: {len(ofertas)} curadas + {len(steam)} Steam (cache), "
+            f"{len(cupons)} cupons válidos"
+        )
         return 0
     saida = gerar(com_apis=args.com_apis)
-    print(f"Site gerado em {saida}")
+    print(f"Site gerado em {saida} (+ áreas por plataforma e cupons)")
     return 0
 
 

@@ -69,6 +69,9 @@ class Oferta:
     nota: str | None = None
     fonte: str | None = None
     moeda: str = "BRL"  # APIs de PC (CheapShark) cotam em USD; nunca fingir que é real
+    imagem: str | None = None  # capa oficial (cache de mídia da Steam)
+    imagem_reserva: str | None = None  # capa menor, se a grande falhar
+    video: str | None = None  # trailer oficial p/ prévia no hover
 
     @classmethod
     def de_dict(cls, bruto: dict) -> "Oferta":
@@ -113,7 +116,16 @@ class Oferta:
             nota=bruto.get("nota"),
             fonte=bruto.get("fonte"),
             moeda=_moeda(bruto.get("moeda", "BRL"), titulo),
+            imagem=_url_midia(bruto.get("imagem"), titulo),
+            imagem_reserva=_url_midia(bruto.get("imagem_reserva"), titulo),
+            video=_url_midia(bruto.get("video"), titulo),
         )
+
+    @property
+    def iniciais(self) -> str:
+        """Iniciais p/ arte CSS quando não há capa oficial."""
+        palavras = [p for p in self.titulo.replace(":", " ").split() if p[0].isalnum()]
+        return "".join(p[0].upper() for p in palavras[:2]) or "🎮"
 
     @property
     def preco_formatado(self) -> str:
@@ -151,6 +163,14 @@ class Cupom:
             link=aplicar_afiliado(bruto.get("link"), str(bruto.get("loja") or "")),
             fonte=bruto.get("fonte"),
         )
+
+
+def _url_midia(valor: object, titulo: str) -> str | None:
+    if valor is None:
+        return None
+    if not isinstance(valor, str) or not valor.startswith(("http://", "https://")):
+        raise OfertaInvalida(f"{titulo}: URL de mídia inválida {valor!r}")
+    return valor
 
 
 MOEDAS = {"BRL": "R$", "USD": "US$"}
