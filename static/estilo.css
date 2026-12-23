@@ -39,6 +39,12 @@ a { color: var(--amarelo); }
 .faixa-social a:hover { text-decoration: underline; }
 .faixa-social-links { color: var(--mutado); white-space: nowrap; }
 
+.faixa-kit { background: linear-gradient(90deg, #3d2c05, #221a3f); border-bottom: 1px solid var(--borda); font-size: .95rem; }
+.faixa-kit-interno { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
+.faixa-kit strong { color: var(--amarelo); }
+.faixa-kit-publi { color: var(--mutado); font-size: .82rem; font-weight: 700; }
+.botao-kit { background: var(--amarelo); color: #1a1400; border-color: var(--amarelo); white-space: nowrap; }
+
 .hero { padding: 48px 0 32px; background: radial-gradient(700px 300px at 20% 0%, #35256e, transparent), var(--fundo); }
 .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 0 0 10px; }
 .hero p { max-width: 640px; color: var(--mutado); }
